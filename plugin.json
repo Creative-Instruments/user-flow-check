@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "user-flow-check",
+  "version": "1.0.0",
+  "description": "Check an app idea, spec, mockups or build plan for missing user flows before it is built: actions with no screen or button, one-sided links, screens nothing leads to, things nobody asked for, and split plans that no longer add up.",
+  "author": {
+    "name": "Creative Instruments",
+    "url": "https://github.com/Creative-Instruments"
+  },
+  "homepage": "https://github.com/Creative-Instruments/user-flow-check",
+  "repository": "https://github.com/Creative-Instruments/user-flow-check",
+  "license": "MIT",
+  "keywords": ["user-flows", "ux-audit", "spec-review", "prd", "mockup-review", "crud", "agent-skill"]
+}

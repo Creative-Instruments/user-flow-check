@@ -1,6 +1,6 @@
 # user-flow-check
 
-An agent skill for **Claude Code** and **OpenAI Codex** that plans and checks user flows before you build an app. Give your AI coding agent an app idea, spec, PRD, mockups or build plan, and it finds missing screens, missing CRUD actions, dead-end links and scope drift before you write code.
+An agent skill for **Claude Code**, **OpenAI Codex** and **Gemini CLI** that plans and checks user flows before you build an app. Give your AI coding agent an app idea, spec, PRD, mockups or build plan, and it finds missing screens, missing CRUD actions, dead-end links and scope drift before you write code.
 
 Code review and automated tests check the code that exists. They don't notice a "New" button that was never planned. This repository exists because a real CRM build passed code review and automated tests, yet most records couldn't be created, edited or deleted, a person couldn't be added to a list, and three record types nobody asked for appeared in the menu.
 
@@ -84,6 +84,20 @@ cp -R user-flow-check/skills/user-flow-check ~/.agents/skills/
 
 Older Codex versions read `~/.codex/skills/` instead.
 
+### Gemini CLI
+
+```
+gemini skills install https://github.com/Creative-Instruments/user-flow-check.git --path skills/user-flow-check
+```
+
+Then run `/skills list` in Gemini CLI to check it is there.
+
+### Other agents (Agent Plugins)
+
+The repository is also an [Agent Plugins 1.0](https://agent-plugins.org) plugin: `plugin.json` at the top and the skill in `skills/`. Tools that read that format can install the repository as a plugin. Tools that read Agent Skills (`SKILL.md`) folders can use a copy of `skills/user-flow-check/`.
+
+If your tool can't start subagents, the skill runs its three checker passes one after another instead.
+
 ## Requirements
 
 - Python 3, standard library only. The skill runs `scripts/flowmap.py` to check the action list and write the report and diagrams.
@@ -91,7 +105,7 @@ Older Codex versions read `~/.codex/skills/` instead.
 
 ## How to run it
 
-Point Claude Code or Codex at your planning documents: an app idea, a written spec or PRD, mockups (HTML or images), a build plan, or several of these together. For example:
+Point your coding agent at your planning documents: an app idea, a written spec or PRD, mockups (HTML or images), a build plan, or several of these together. For example:
 
 - "Check the user flows in docs/spec.md and the mockups folder."
 - "Here's the build plan split into PRs. Do the PRs still cover everything the spec asks for?"
