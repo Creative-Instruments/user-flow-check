@@ -1,8 +1,20 @@
 # user-flow-check
 
-A skill for Claude Code and Codex that checks an app's plan before it is built. It lists each kind of user, the records the app stores, and the everyday jobs people do with them (create, view, edit, link, delete, restore, find). Then it checks that every job has a way in, a screen, a button and somewhere to land. It flags jobs nobody planned a screen for, links you can make but never see, screens nothing leads to, records nobody asked for, and plans split into pieces that no longer add up to the original.
+An agent skill for **Claude Code** and **OpenAI Codex** that plans and checks user flows before you build an app. Give your AI coding agent an app idea, spec, PRD, mockups or build plan, and it finds missing screens, missing CRUD actions, dead-end links and scope drift before you write code.
 
-Code review and automated tests check the code that exists. They don't notice a "New" button that was never planned. This skill does.
+Code review and automated tests check the code that exists. They don't notice a "New" button that was never planned. This repository exists because a real CRM build passed code review and automated tests, yet most records couldn't be created, edited or deleted, a person couldn't be added to a list, and three record types nobody asked for appeared in the menu.
+
+## How it works
+
+Use `user-flow-check` for spec review, PRD review, mockup review (HTML or images), or checking a build plan split into pull requests.
+
+1. **Lists users, records and everyday actions.** Maps each kind of user, the records the app stores, and the everyday CRUD jobs people do with them: create, view, edit, link to other records, delete, restore and find.
+2. **Checks every step and link.** Verifies that every job has a way in, a screen, a button and somewhere to land. It flags missing features, actions with no screen or button, one-sided links, screens nothing leads to, knock-on effects from deleting or restoring data, things nobody asked for, and split PR plans that no longer add up to the original spec.
+3. **Runs three checker passes.** Reviews the plan from three points of view (as subagents where the tool supports them):
+   - A **new user** trying to finish each job from start to finish.
+   - The **owner** comparing what was asked for against what was drawn or planned.
+   - A **data check** inspecting stored details, record links, and delete or restore effects.
+4. **Asks instead of guessing.** When your spec or user stories are ambiguous, it asks questions with a recommended answer and remembers your answers on later runs.
 
 ## What it produces
 
@@ -11,9 +23,9 @@ Each run writes a `user-flows/` folder beside your spec or plan:
 | File | What it is |
 |---|---|
 | `report-YYYY-MM-DD.md` | A plain summary, questions for you with a recommended answer, then every gap ranked from "blocks everyday use" down to minor, each with a suggested fix |
-| `user-flows.html` | A diagrams page with four tabs: **Map** (records and the links between them), **Flows** (step-by-step jobs, missing steps in red), **Grid** (every record type against every job, per user) and **Gaps** |
-| `user-flows.md` | The same diagrams as Mermaid in Markdown |
-| `action-list.json` | The saved action list: users, records, links, screens, actions, flows and gaps. Later runs update it, and once the app is built you can hand it to a testing step |
+| `user-flows.html` | An offline diagrams page with four tabs: **Map** (records and the links between them), **Flows** (step-by-step jobs, missing steps in red), **Grid** (every record type against every job, per user) and **Gaps** |
+| `user-flows.md` | The same user flow diagrams as Mermaid in Markdown |
+| `action-list.json` | The reusable action list: users, records, links, screens, actions, flows and gaps. Later runs update it, and once the app is built you can hand it to a testing step |
 
 ## Example: a CRM plan
 
@@ -47,14 +59,14 @@ To see the full page, download [`examples/crm/user-flows.html`](examples/crm/use
 
 ### Claude Code
 
-As a plugin:
+Install as a Claude Code plugin:
 
 ```
 /plugin marketplace add Creative-Instruments/user-flow-check
 /plugin install user-flow-check@user-flow-check
 ```
 
-Or copy the skill folder into your skills folder:
+Or copy the skill folder into your Claude Code skills folder:
 
 ```
 git clone https://github.com/Creative-Instruments/user-flow-check.git
@@ -63,7 +75,7 @@ cp -R user-flow-check/skills/user-flow-check ~/.claude/skills/
 
 ### Codex
 
-Copy the skill folder into your Codex skills folder:
+Copy the skill folder into your OpenAI Codex skills folder:
 
 ```
 git clone https://github.com/Creative-Instruments/user-flow-check.git
@@ -75,11 +87,11 @@ Older Codex versions read `~/.codex/skills/` instead.
 ## Requirements
 
 - Python 3, standard library only. The skill runs `scripts/flowmap.py` to check the action list and write the report and diagrams.
-- Nothing else. Mermaid is bundled, so the diagrams page needs no internet connection.
+- Nothing else. Mermaid is bundled, so the HTML diagrams page works offline with no internet connection.
 
 ## How to run it
 
-Point it at your planning documents: an idea, a spec, mockups, a build plan, or several of these. For example:
+Point Claude Code or Codex at your planning documents: an app idea, a written spec or PRD, mockups (HTML or images), a build plan, or several of these together. For example:
 
 - "Check the user flows in docs/spec.md and the mockups folder."
 - "Here's the build plan split into PRs. Do the PRs still cover everything the spec asks for?"
@@ -87,11 +99,16 @@ Point it at your planning documents: an idea, a spec, mockups, a build plan, or 
 - "Can users do their everyday jobs with what's in these mockups? What's missing?"
 - "Run the user flow check again; I've updated the plan."
 
-If you only have an idea, it asks a few questions first. When it can't tell what you meant, it asks you, with a recommended answer. When you run it again, it updates the same action list and doesn't ask the questions you already answered.
+If you only have an idea, it asks a few questions first. When it can't tell what you meant, it asks you, with a recommended answer. When you run it again, it updates `action-list.json` and doesn't repeat questions you already answered.
+
+## Who it's for
+
+- **Developers using AI coding agents** who want a pre-build UX audit on a build plan or PR breakdown before generating code.
+- **Founders, PMs and designers** turning an idea, PRD, user stories or mockups into a complete screen and action list without missing everyday CRUD steps.
 
 ## What it doesn't do
 
-- It doesn't read a built app's code or try the live app. Once the app is built, give the saved `action-list.json` to a verify or browser-testing step that tries each job, for each kind of user, in the real app.
+- It doesn't check an app that is already built, read app code or test a live app. Once the app is built, give the saved `action-list.json` to a verify or browser-testing step that tries each job, for each kind of user, in the real app.
 - It doesn't review visual design.
 
 ## License
