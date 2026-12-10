@@ -2,7 +2,19 @@
 
 An agent skill for **Claude Code**, **OpenAI Codex** and **Gemini CLI** that plans and checks user flows before you build an app. Give your AI coding agent an app idea, spec, PRD, mockups or build plan, and it finds missing screens, missing CRUD actions, dead-end links and scope drift before you write code.
 
-AI coding agents build what the plan says. If the plan never mentions a "New" button, an Edit form, a way to add a person to a list or a way to get back something deleted, the agent won't build it. Code review and automated tests won't catch it either, because they only check the code that exists. You find out when someone tries to use the app. This skill checks the plan for those holes first.
+AI coding agents build what the plan says. If the plan never mentions a "New" button, an Edit form, a way to cancel a booking, or a way to get back something deleted, the agent won't build it. Code review and automated tests won't catch it either, because they only check the code that exists. You find out when someone tries to use the app. This skill checks the plan for those holes first.
+
+## Works for any kind of app
+
+The check starts from the jobs nearly every app needs for each kind of thing it stores (create, view, edit, move, change status, delete, restore, find, link, bulk actions, export, history, permissions) and app-wide (sign in, invite users, empty states, error messages, undo, notifications, import and export). It then adds the jobs for your kind of app, for example:
+
+- Online stores: change the cart, guest checkout, order status, cancel and return
+- Booking and scheduling: see availability, reschedule, cancel, reminders, time zones
+- Content management: drafts, preview, publish and unpublish, schedule, revert
+- Projects and tasks, messaging and communities, dashboards and reports, forms and surveys
+- Marketplaces (buyer and seller jobs checked separately), internal admin tools, courses, billing and invoicing, CRMs
+
+Anything your own spec asks for is added on top.
 
 ## How it works
 
@@ -28,6 +40,8 @@ Each run writes a `user-flows/` folder beside your spec or plan:
 | `action-list.json` | The reusable action list: users, records, links, screens, actions, flows and gaps. Later runs update it, and once the app is built you can hand it to a testing step |
 
 ## Example: a CRM plan
+
+One example run, on a CRM. The same check works on any of the kinds of app above.
 
 [`examples/crm/`](examples/crm/) is a real run on the plan for stage 2 of a small agency's CRM: a written spec, 11 mockup screens and a build plan split into 10 pull requests. Company and people names are changed; everything else is as the skill wrote it.
 
