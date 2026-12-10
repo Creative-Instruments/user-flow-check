@@ -1,0 +1,3531 @@
+{
+  "schema": "user-flow-check/1",
+  "app": "Acme Tutors",
+  "stage": "idea",
+  "updated": "2026-12-10",
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "idea",
+      "path": "user-flows/work/idea.md",
+      "note": "One-sentence brief from the requester, 2026-12-10. Nobody available to answer questions."
+    }
+  ],
+  "users": [
+    {
+      "id": "staff",
+      "name": "Office staff",
+      "note": "Run the office: add tutors and families, match them, oversee the schedule. Assumed to also manage logins (no separate admin named)."
+    },
+    {
+      "id": "family",
+      "name": "Family",
+      "note": "A parent or guardian. Books weekly sessions with their matched tutor."
+    },
+    {
+      "id": "tutor",
+      "name": "Tutor",
+      "note": "Teaches the sessions and logs notes after each one."
+    }
+  ],
+  "things": [
+    {
+      "id": "account",
+      "name": "Login account",
+      "asked_for": "yes",
+      "evidence": "inferred from user-flows/work/idea.md:3: all three kinds of user act in the app, so each needs to sign in",
+      "fields": [
+        {
+          "name": "email",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "role",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "linked tutor or family",
+          "shown": "unknown",
+          "changeable": "unknown",
+          "system_set": true
+        },
+        {
+          "name": "last signed in",
+          "shown": "unknown",
+          "changeable": "unknown",
+          "system_set": true
+        }
+      ]
+    },
+    {
+      "id": "tutor",
+      "name": "Tutor",
+      "asked_for": "yes",
+      "evidence": "user-flows/work/idea.md:3",
+      "fields": [
+        {
+          "name": "first name",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "last name",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "email",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "phone",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "subjects",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "levels taught",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "weekly availability",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "max families",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "bio",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "status",
+          "shown": "unknown",
+          "changeable": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "name": "Family",
+      "asked_for": "yes",
+      "evidence": "user-flows/work/idea.md:3",
+      "fields": [
+        {
+          "name": "parent first name",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "parent last name",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "email",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "phone",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "address",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "needs (subjects, level, preferred times, in person or online)",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "office notes",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "status",
+          "shown": "unknown",
+          "changeable": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "student",
+      "name": "Student (child)",
+      "asked_for": "unclear",
+      "evidence": "implied by user-flows/work/idea.md:3: tutoring is for a child, and a family may have several",
+      "fields": [
+        {
+          "name": "first name",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "last name",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "school year",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "subjects needing help",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "learning notes",
+          "shown": "unknown",
+          "changeable": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "name": "Match (tutor with family)",
+      "asked_for": "yes",
+      "evidence": "user-flows/work/idea.md:3: 'Office staff match tutors with families'",
+      "fields": [
+        {
+          "name": "subject",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "start date",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "end date",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "status",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "matched by",
+          "shown": "unknown",
+          "changeable": "unknown",
+          "system_set": true
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "name": "Weekly booking",
+      "asked_for": "yes",
+      "evidence": "user-flows/work/idea.md:3: 'families book weekly sessions'",
+      "fields": [
+        {
+          "name": "weekday",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "start time",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "length",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "place (home, online, centre)",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "first week",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "last week",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "status",
+          "shown": "unknown",
+          "changeable": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "name": "Session (one dated week)",
+      "asked_for": "yes",
+      "evidence": "user-flows/work/idea.md:3: 'each session's notes' implies a record per dated session",
+      "fields": [
+        {
+          "name": "date",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "start time",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "length",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "place",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "status",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "cancel reason",
+          "shown": "unknown",
+          "changeable": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "name": "Session notes",
+      "asked_for": "yes",
+      "evidence": "user-flows/work/idea.md:3: 'tutors log each session's notes'",
+      "fields": [
+        {
+          "name": "topics covered",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "homework set",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "progress comment",
+          "shown": "unknown",
+          "changeable": "unknown"
+        },
+        {
+          "name": "written by",
+          "shown": "unknown",
+          "changeable": "unknown",
+          "system_set": true
+        },
+        {
+          "name": "logged at",
+          "shown": "unknown",
+          "changeable": "unknown",
+          "system_set": true
+        },
+        {
+          "name": "last edited at",
+          "shown": "unknown",
+          "changeable": "unknown",
+          "system_set": true
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "C1",
+      "from": "student",
+      "to": "family",
+      "label": "child in",
+      "make": "unknown",
+      "see_from_a": "unknown",
+      "see_from_b": "unknown",
+      "undo": "unknown",
+      "evidence": "implied",
+      "gaps": [
+        "G-18"
+      ]
+    },
+    {
+      "id": "C2",
+      "from": "match",
+      "to": "tutor",
+      "label": "tutor",
+      "make": "present",
+      "see_from_a": "unknown",
+      "see_from_b": "unknown",
+      "undo": "unknown",
+      "evidence": "user-flows/work/idea.md:3",
+      "gaps": [
+        "G-05",
+        "G-10"
+      ]
+    },
+    {
+      "id": "C3",
+      "from": "match",
+      "to": "family",
+      "label": "family",
+      "make": "present",
+      "see_from_a": "unknown",
+      "see_from_b": "unknown",
+      "undo": "unknown",
+      "evidence": "user-flows/work/idea.md:3",
+      "gaps": [
+        "G-05",
+        "G-10"
+      ]
+    },
+    {
+      "id": "C4",
+      "from": "match",
+      "to": "student",
+      "label": "for student",
+      "make": "unknown",
+      "see_from_a": "unknown",
+      "see_from_b": "unknown",
+      "undo": "unknown",
+      "evidence": "implied",
+      "gaps": [
+        "G-18"
+      ]
+    },
+    {
+      "id": "C5",
+      "from": "booking",
+      "to": "match",
+      "label": "weekly slot for",
+      "make": "unknown",
+      "see_from_a": "unknown",
+      "see_from_b": "unknown",
+      "undo": "unknown",
+      "evidence": "inferred from user-flows/work/idea.md:3: families book after staff match them",
+      "gaps": [
+        "G-20"
+      ]
+    },
+    {
+      "id": "C6",
+      "from": "session",
+      "to": "booking",
+      "label": "one week of",
+      "make": "unknown",
+      "see_from_a": "unknown",
+      "see_from_b": "unknown",
+      "undo": "unknown",
+      "evidence": "inferred from user-flows/work/idea.md:3: 'weekly sessions'",
+      "gaps": [
+        "G-14"
+      ]
+    },
+    {
+      "id": "C7",
+      "from": "note",
+      "to": "session",
+      "label": "notes for",
+      "make": "present",
+      "see_from_a": "unknown",
+      "see_from_b": "unknown",
+      "undo": "unknown",
+      "evidence": "user-flows/work/idea.md:3",
+      "gaps": [
+        "G-12",
+        "G-13"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "sign-in",
+      "name": "Sign in (and set password from invite, reset password)",
+      "leads_to": [
+        "staff-home",
+        "family-home",
+        "tutor-home"
+      ],
+      "asked_for": "yes",
+      "thing": "account",
+      "entry": true,
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "staff-home",
+      "name": "Staff home: families waiting for a tutor, today's sessions, sessions missing notes",
+      "leads_to": [
+        "families",
+        "tutors",
+        "matches",
+        "schedule",
+        "session-page",
+        "users"
+      ],
+      "asked_for": "yes",
+      "entry": true,
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "users",
+      "name": "Logins (staff): invite, change role, switch off",
+      "leads_to": [
+        "staff-home"
+      ],
+      "asked_for": "yes",
+      "thing": "account",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "families",
+      "name": "Families list",
+      "leads_to": [
+        "family-page",
+        "family-form",
+        "staff-home"
+      ],
+      "asked_for": "yes",
+      "thing": "family",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "family-form",
+      "name": "Add or edit family",
+      "leads_to": [
+        "family-page"
+      ],
+      "asked_for": "yes",
+      "thing": "family",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "family-page",
+      "name": "Family page: contacts, needs, children, tutor(s), weekly bookings",
+      "leads_to": [
+        "family-form",
+        "student-form",
+        "match-form",
+        "match-page",
+        "booking-page",
+        "booking-form",
+        "families"
+      ],
+      "asked_for": "yes",
+      "thing": "family",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "student-form",
+      "name": "Add or edit child",
+      "leads_to": [
+        "family-page"
+      ],
+      "asked_for": "unclear",
+      "thing": "student",
+      "evidence": "implied by user-flows/work/idea.md:3; see the student question"
+    },
+    {
+      "id": "tutors",
+      "name": "Tutors list (filter by subject, level, free time)",
+      "leads_to": [
+        "tutor-page",
+        "tutor-form",
+        "staff-home"
+      ],
+      "asked_for": "yes",
+      "thing": "tutor",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "tutor-form",
+      "name": "Add or edit tutor",
+      "leads_to": [
+        "tutor-page"
+      ],
+      "asked_for": "yes",
+      "thing": "tutor",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "tutor-page",
+      "name": "Tutor page: profile, free times, families, upcoming sessions",
+      "leads_to": [
+        "tutor-form",
+        "match-page",
+        "schedule",
+        "tutors"
+      ],
+      "asked_for": "yes",
+      "thing": "tutor",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "matches",
+      "name": "Matches list, with a 'Waiting for a tutor' view",
+      "leads_to": [
+        "match-page",
+        "family-page",
+        "match-form",
+        "staff-home"
+      ],
+      "asked_for": "yes",
+      "thing": "match",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "match-form",
+      "name": "Match a family with a tutor (suggested tutors)",
+      "leads_to": [
+        "match-page",
+        "family-page"
+      ],
+      "asked_for": "yes",
+      "thing": "match",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "match-page",
+      "name": "Match page: tutor, family, child, weekly bookings, notes history",
+      "leads_to": [
+        "tutor-page",
+        "family-page",
+        "booking-page",
+        "booking-form",
+        "session-page"
+      ],
+      "asked_for": "yes",
+      "thing": "match",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "booking-form",
+      "name": "Book or change a weekly session",
+      "leads_to": [
+        "booking-page"
+      ],
+      "asked_for": "yes",
+      "thing": "booking",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "booking-page",
+      "name": "Weekly booking page: slot, upcoming and past sessions",
+      "leads_to": [
+        "booking-form",
+        "session-page",
+        "match-page"
+      ],
+      "asked_for": "yes",
+      "thing": "booking",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "schedule",
+      "name": "Sessions list / calendar (own sessions for tutors and families, all for staff)",
+      "leads_to": [
+        "session-page"
+      ],
+      "asked_for": "yes",
+      "thing": "session",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "session-page",
+      "name": "Session page: time, place, status, notes",
+      "leads_to": [
+        "note-form",
+        "booking-page",
+        "schedule"
+      ],
+      "asked_for": "yes",
+      "thing": "session",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "note-form",
+      "name": "Log or edit session notes",
+      "leads_to": [
+        "session-page"
+      ],
+      "asked_for": "yes",
+      "thing": "note",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "family-home",
+      "name": "Family home: your tutor, upcoming sessions, recent notes",
+      "leads_to": [
+        "booking-form",
+        "booking-page",
+        "session-page",
+        "match-page",
+        "my-account",
+        "schedule"
+      ],
+      "asked_for": "yes",
+      "entry": true,
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "tutor-home",
+      "name": "Tutor home: today's sessions, sessions waiting for notes",
+      "leads_to": [
+        "schedule",
+        "session-page",
+        "match-page",
+        "my-account"
+      ],
+      "asked_for": "yes",
+      "entry": true,
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    },
+    {
+      "id": "my-account",
+      "name": "My details (contact details; tutors also free times), sign out",
+      "leads_to": [
+        "family-home",
+        "tutor-home",
+        "sign-in"
+      ],
+      "asked_for": "yes",
+      "thing": "account",
+      "evidence": "proposed at idea stage; serves a job in user-flows/work/idea.md:3"
+    }
+  ],
+  "actions": [
+    {
+      "id": "A01",
+      "thing": "account",
+      "action": "create",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "users",
+      "control": "Invite to sign in (from tutor or family page, or Logins)",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "effects": [
+        "Sends an email with a link to set a password"
+      ],
+      "gaps": [
+        "G-01"
+      ]
+    },
+    {
+      "id": "A02",
+      "thing": "account",
+      "action": "view list",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "users",
+      "control": "Logins menu",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-01"
+      ]
+    },
+    {
+      "id": "A03",
+      "thing": "account",
+      "action": "view one",
+      "users": [
+        "staff",
+        "family",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "my-account",
+      "control": "Row in Logins; My details for own",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-01"
+      ]
+    },
+    {
+      "id": "A04",
+      "thing": "account",
+      "action": "edit",
+      "users": [
+        "staff",
+        "family",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "my-account",
+      "control": "Change email or password; staff change role",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-01"
+      ]
+    },
+    {
+      "id": "A05",
+      "thing": "account",
+      "action": "delete",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "users",
+      "control": "Switch off sign-in",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "effects": [
+        "Archiving a tutor or family should also switch off their sign-in"
+      ],
+      "gaps": [
+        "G-01"
+      ]
+    },
+    {
+      "id": "A06",
+      "thing": "account",
+      "action": "sign in",
+      "users": [
+        "staff",
+        "family",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "sign-in",
+      "control": "Sign in, sign out, reset password",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-01"
+      ]
+    },
+    {
+      "id": "A07",
+      "thing": "tutor",
+      "action": "create",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "tutor-form",
+      "control": "New tutor on Tutors list",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-02"
+      ]
+    },
+    {
+      "id": "A08",
+      "thing": "tutor",
+      "action": "view list",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "tutors",
+      "control": "Tutors menu",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-02"
+      ]
+    },
+    {
+      "id": "A09",
+      "thing": "tutor",
+      "action": "view one",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "tutor-page",
+      "control": "Row on Tutors list opens the tutor",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-02"
+      ]
+    },
+    {
+      "id": "A10",
+      "thing": "tutor",
+      "action": "view one",
+      "users": [
+        "family"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "match-page",
+      "control": "'Your tutor' card shows name, subjects, bio",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-05"
+      ]
+    },
+    {
+      "id": "A11",
+      "thing": "tutor",
+      "action": "edit",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "tutor-form",
+      "control": "Edit on tutor page",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-02"
+      ]
+    },
+    {
+      "id": "A12",
+      "thing": "tutor",
+      "action": "edit",
+      "users": [
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "my-account",
+      "control": "Edit my free times and contact details",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "requires": [
+        "A06"
+      ],
+      "gaps": [
+        "G-06"
+      ]
+    },
+    {
+      "id": "A13",
+      "thing": "tutor",
+      "action": "delete",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "tutor-page",
+      "control": "Archive tutor",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "effects": [
+        "Matches, future sessions and notes need a stated rule"
+      ],
+      "gaps": [
+        "G-11"
+      ]
+    },
+    {
+      "id": "A14",
+      "thing": "tutor",
+      "action": "find",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "match-form",
+      "control": "Filter tutors by subject, level and free time",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-07"
+      ],
+      "note": "Matching tutors to families (the brief's staff job) needs a way to find a suitable tutor"
+    },
+    {
+      "id": "A15",
+      "thing": "tutor",
+      "action": "change status",
+      "users": [
+        "staff"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "tutor-page",
+      "control": "Active / on leave / left",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-11"
+      ]
+    },
+    {
+      "id": "A16",
+      "thing": "tutor",
+      "action": "restore",
+      "users": [
+        "staff"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "tutors",
+      "control": "Archived filter, Restore",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-11"
+      ]
+    },
+    {
+      "id": "A17",
+      "thing": "family",
+      "action": "create",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "family-form",
+      "control": "New family on Families list",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-03"
+      ]
+    },
+    {
+      "id": "A18",
+      "thing": "family",
+      "action": "view list",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "families",
+      "control": "Families menu",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-03"
+      ]
+    },
+    {
+      "id": "A19",
+      "thing": "family",
+      "action": "view one",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "family-page",
+      "control": "Row on Families list opens the family",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-03"
+      ]
+    },
+    {
+      "id": "A20",
+      "thing": "family",
+      "action": "view one",
+      "users": [
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "match-page",
+      "control": "Family name and contact on the match",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-05"
+      ]
+    },
+    {
+      "id": "A21",
+      "thing": "family",
+      "action": "edit",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "family-form",
+      "control": "Edit on family page",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-03"
+      ]
+    },
+    {
+      "id": "A22",
+      "thing": "family",
+      "action": "edit",
+      "users": [
+        "family"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "my-account",
+      "control": "Edit my contact details",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "requires": [
+        "A06"
+      ],
+      "gaps": [
+        "G-16"
+      ]
+    },
+    {
+      "id": "A23",
+      "thing": "family",
+      "action": "delete",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "family-page",
+      "control": "Archive family",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-11"
+      ]
+    },
+    {
+      "id": "A24",
+      "thing": "family",
+      "action": "restore",
+      "users": [
+        "staff"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "families",
+      "control": "Archived filter, Restore",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-11"
+      ]
+    },
+    {
+      "id": "A25",
+      "thing": "family",
+      "action": "find",
+      "users": [
+        "staff"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "families",
+      "control": "Search by name, filter by status",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-24"
+      ]
+    },
+    {
+      "id": "A26",
+      "thing": "student",
+      "action": "create",
+      "users": [
+        "staff",
+        "family"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "student-form",
+      "control": "Add child on family page",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-18"
+      ]
+    },
+    {
+      "id": "A27",
+      "thing": "student",
+      "action": "view list",
+      "users": [
+        "staff",
+        "family"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "family-page",
+      "control": "Children panel",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-18"
+      ]
+    },
+    {
+      "id": "A28",
+      "thing": "student",
+      "action": "view one",
+      "users": [
+        "staff",
+        "family",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "match-page",
+      "control": "Child's name, school year, needs",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-18"
+      ]
+    },
+    {
+      "id": "A29",
+      "thing": "student",
+      "action": "edit",
+      "users": [
+        "staff",
+        "family"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "student-form",
+      "control": "Edit child",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-18"
+      ]
+    },
+    {
+      "id": "A30",
+      "thing": "student",
+      "action": "delete",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "student-form",
+      "control": "Remove child",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-18"
+      ]
+    },
+    {
+      "id": "A31",
+      "thing": "student",
+      "action": "link",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "student-form",
+      "control": "Child belongs to family",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "target": "family",
+      "gaps": [
+        "G-18"
+      ]
+    },
+    {
+      "id": "A32",
+      "thing": "match",
+      "action": "create",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "present",
+      "screen": "match-form",
+      "control": "Match (pick tutor for a waiting family)",
+      "evidence": "user-flows/work/idea.md:3: 'Office staff match tutors with families'",
+      "requires": [
+        "A07",
+        "A17"
+      ],
+      "lands_on": "match-page",
+      "effects": [
+        "The family can now book with this tutor"
+      ],
+      "gaps": [
+        "G-07"
+      ]
+    },
+    {
+      "id": "A33",
+      "thing": "match",
+      "action": "view list",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "matches",
+      "control": "Matches menu, 'Waiting for a tutor' view",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-05"
+      ]
+    },
+    {
+      "id": "A34",
+      "thing": "match",
+      "action": "view one",
+      "users": [
+        "staff",
+        "family",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "match-page",
+      "control": "From family page, tutor page, family home, tutor home",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-05"
+      ]
+    },
+    {
+      "id": "A35",
+      "thing": "match",
+      "action": "edit",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "match-page",
+      "control": "Edit subject or dates",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-10"
+      ]
+    },
+    {
+      "id": "A36",
+      "thing": "match",
+      "action": "delete",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "match-page",
+      "control": "End match",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "effects": [
+        "Future sessions with this tutor: cancel or move?",
+        "Past sessions and notes kept?"
+      ],
+      "gaps": [
+        "G-10"
+      ]
+    },
+    {
+      "id": "A37",
+      "thing": "match",
+      "action": "move",
+      "users": [
+        "staff"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "match-page",
+      "control": "Change tutor",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-10"
+      ]
+    },
+    {
+      "id": "A38",
+      "thing": "match",
+      "action": "change status",
+      "users": [
+        "staff"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "match-page",
+      "control": "Reopen an ended match",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-21"
+      ]
+    },
+    {
+      "id": "A39",
+      "thing": "match",
+      "action": "link",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "present",
+      "screen": "match-form",
+      "control": "Pick tutor",
+      "evidence": "user-flows/work/idea.md:3",
+      "target": "tutor",
+      "gaps": []
+    },
+    {
+      "id": "A40",
+      "thing": "match",
+      "action": "link",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "present",
+      "screen": "match-form",
+      "control": "Pick family",
+      "evidence": "user-flows/work/idea.md:3",
+      "target": "family",
+      "gaps": []
+    },
+    {
+      "id": "A41",
+      "thing": "match",
+      "action": "link",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "match-form",
+      "control": "Pick which child",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "target": "student",
+      "gaps": [
+        "G-18"
+      ]
+    },
+    {
+      "id": "A42",
+      "thing": "tutor",
+      "action": "see links",
+      "users": [
+        "staff",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "tutor-page",
+      "control": "Families panel on tutor page; 'My families' on tutor home",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "target": "match",
+      "gaps": [
+        "G-05"
+      ]
+    },
+    {
+      "id": "A43",
+      "thing": "family",
+      "action": "see links",
+      "users": [
+        "staff",
+        "family"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "family-page",
+      "control": "Tutor panel on family page; 'Your tutor' on family home",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "target": "match",
+      "gaps": [
+        "G-05"
+      ]
+    },
+    {
+      "id": "A44",
+      "thing": "booking",
+      "action": "create",
+      "users": [
+        "family"
+      ],
+      "needed": "yes",
+      "status": "present",
+      "screen": "booking-form",
+      "control": "Book weekly session",
+      "evidence": "user-flows/work/idea.md:3: 'families book weekly sessions'",
+      "requires": [
+        "A32",
+        "A12"
+      ],
+      "lands_on": "booking-page",
+      "effects": [
+        "Creates a dated session for each coming week"
+      ],
+      "gaps": [
+        "G-15"
+      ]
+    },
+    {
+      "id": "A45",
+      "thing": "booking",
+      "action": "create",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "booking-form",
+      "control": "Book on the family's behalf",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-20"
+      ]
+    },
+    {
+      "id": "A46",
+      "thing": "booking",
+      "action": "view list",
+      "users": [
+        "staff",
+        "family",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "match-page",
+      "control": "Weekly bookings panel",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-04"
+      ]
+    },
+    {
+      "id": "A47",
+      "thing": "booking",
+      "action": "view one",
+      "users": [
+        "staff",
+        "family",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "booking-page",
+      "control": "Open a weekly booking",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-04"
+      ]
+    },
+    {
+      "id": "A48",
+      "thing": "booking",
+      "action": "edit",
+      "users": [
+        "staff",
+        "family"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "booking-form",
+      "control": "Change weekly day or time",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "effects": [
+        "Moves future sessions only; past sessions and notes stay"
+      ],
+      "gaps": [
+        "G-09"
+      ]
+    },
+    {
+      "id": "A49",
+      "thing": "booking",
+      "action": "delete",
+      "users": [
+        "staff",
+        "family"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "booking-page",
+      "control": "Stop weekly booking",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "effects": [
+        "Cancels future sessions; past sessions and notes stay"
+      ],
+      "gaps": [
+        "G-09"
+      ]
+    },
+    {
+      "id": "A50",
+      "thing": "booking",
+      "action": "link",
+      "users": [
+        "family"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "booking-form",
+      "control": "Booking is for the family's matched tutor",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "target": "match",
+      "gaps": [
+        "G-20"
+      ]
+    },
+    {
+      "id": "A51",
+      "thing": "booking",
+      "action": "history",
+      "users": [
+        "staff"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "booking-page",
+      "control": "Who changed the booking and when",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-24"
+      ]
+    },
+    {
+      "id": "A52",
+      "thing": "match",
+      "action": "see links",
+      "users": [
+        "staff",
+        "family",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "match-page",
+      "control": "Weekly bookings panel on the match",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "target": "booking",
+      "gaps": [
+        "G-04"
+      ]
+    },
+    {
+      "id": "A53",
+      "thing": "session",
+      "action": "create",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "booking-page",
+      "control": "Sessions appear for each week of a booking; staff add a one-off make-up session",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-14"
+      ]
+    },
+    {
+      "id": "A54",
+      "thing": "session",
+      "action": "view list",
+      "users": [
+        "staff",
+        "family",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "schedule",
+      "control": "My sessions / all sessions",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-04"
+      ]
+    },
+    {
+      "id": "A55",
+      "thing": "session",
+      "action": "view one",
+      "users": [
+        "staff",
+        "family",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "session-page",
+      "control": "Open a session",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-04"
+      ]
+    },
+    {
+      "id": "A56",
+      "thing": "session",
+      "action": "edit",
+      "users": [
+        "staff",
+        "family"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "session-page",
+      "control": "Move this week",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-08"
+      ]
+    },
+    {
+      "id": "A57",
+      "thing": "session",
+      "action": "delete",
+      "users": [
+        "staff",
+        "family"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "session-page",
+      "control": "Cancel this week (kept, marked cancelled)",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-08"
+      ]
+    },
+    {
+      "id": "A58",
+      "thing": "session",
+      "action": "change status",
+      "users": [
+        "staff",
+        "tutor"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "session-page",
+      "control": "Mark held, no-show",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-21"
+      ]
+    },
+    {
+      "id": "A59",
+      "thing": "session",
+      "action": "restore",
+      "users": [
+        "staff",
+        "family"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "session-page",
+      "control": "Un-cancel a future session",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-21"
+      ]
+    },
+    {
+      "id": "A60",
+      "thing": "session",
+      "action": "find",
+      "users": [
+        "staff"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "schedule",
+      "control": "Filter by tutor, family, date, notes missing",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-24"
+      ]
+    },
+    {
+      "id": "A61",
+      "thing": "session",
+      "action": "export",
+      "users": [
+        "staff"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "schedule",
+      "control": "Download sessions held (for billing or pay)",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-23"
+      ]
+    },
+    {
+      "id": "A62",
+      "thing": "session",
+      "action": "notifications",
+      "users": [
+        "family",
+        "tutor"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "my-account",
+      "control": "Reminders and booking or cancellation emails, with opt-out",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-22"
+      ]
+    },
+    {
+      "id": "A63",
+      "thing": "session",
+      "action": "link",
+      "users": [
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "booking-page",
+      "control": "Each session belongs to its weekly booking",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "target": "booking",
+      "gaps": [
+        "G-14"
+      ]
+    },
+    {
+      "id": "A64",
+      "thing": "note",
+      "action": "create",
+      "users": [
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "present",
+      "screen": "note-form",
+      "control": "Log notes",
+      "evidence": "user-flows/work/idea.md:3: 'tutors log each session's notes'",
+      "requires": [
+        "A55"
+      ],
+      "lands_on": "session-page",
+      "gaps": [
+        "G-17"
+      ]
+    },
+    {
+      "id": "A65",
+      "thing": "note",
+      "action": "view list",
+      "users": [
+        "staff",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "match-page",
+      "control": "Notes history on the match and child",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-12"
+      ]
+    },
+    {
+      "id": "A66",
+      "thing": "note",
+      "action": "view one",
+      "users": [
+        "staff",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "session-page",
+      "control": "Notes on the session page",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-12"
+      ]
+    },
+    {
+      "id": "A67",
+      "thing": "note",
+      "action": "view one",
+      "users": [
+        "family"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "session-page",
+      "control": "Notes (or a family summary) on the family's session page",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-19"
+      ]
+    },
+    {
+      "id": "A68",
+      "thing": "note",
+      "action": "edit",
+      "users": [
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "note-form",
+      "control": "Edit notes",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-13"
+      ]
+    },
+    {
+      "id": "A69",
+      "thing": "note",
+      "action": "delete",
+      "users": [
+        "tutor",
+        "staff"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "note-form",
+      "control": "Delete notes",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-13"
+      ]
+    },
+    {
+      "id": "A70",
+      "thing": "note",
+      "action": "link",
+      "users": [
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "present",
+      "screen": "note-form",
+      "control": "Notes are logged from the session",
+      "evidence": "user-flows/work/idea.md:3",
+      "target": "session",
+      "gaps": []
+    },
+    {
+      "id": "A71",
+      "thing": "session",
+      "action": "see links",
+      "users": [
+        "staff",
+        "tutor"
+      ],
+      "needed": "yes",
+      "status": "unknown",
+      "screen": "session-page",
+      "control": "Notes on the session; 'missing notes' flag on lists",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "target": "note",
+      "gaps": [
+        "G-12"
+      ]
+    },
+    {
+      "id": "A72",
+      "thing": "note",
+      "action": "notifications",
+      "users": [
+        "family"
+      ],
+      "needed": "undecided",
+      "status": "unknown",
+      "screen": "my-account",
+      "control": "Email the family when notes are logged",
+      "evidence": "user-flows/work/idea.md:5 (that is the whole brief)",
+      "gaps": [
+        "G-22"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "F1",
+      "user": "staff",
+      "title": "Add a new family",
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Sign in",
+          "status": "missing",
+          "screen": "sign-in",
+          "action": "A06",
+          "gap": "G-01"
+        },
+        {
+          "id": "s2",
+          "label": "Open Families",
+          "status": "missing",
+          "screen": "families",
+          "action": "A18",
+          "gap": "G-03"
+        },
+        {
+          "id": "s3",
+          "label": "Click New family",
+          "status": "missing",
+          "screen": "family-form",
+          "action": "A17",
+          "gap": "G-03"
+        },
+        {
+          "id": "s4",
+          "label": "Enter parent contact and needs",
+          "status": "missing",
+          "screen": "family-form",
+          "action": "A17",
+          "gap": "G-03"
+        },
+        {
+          "id": "s5",
+          "label": "Click Save",
+          "status": "missing",
+          "screen": "family-form",
+          "action": "A17",
+          "gap": "G-03",
+          "next": [
+            "s6",
+            "s5b",
+            "s5c"
+          ],
+          "next_labels": {
+            "s6": "Saved",
+            "s5b": "Required field empty",
+            "s5c": "Cancel"
+          }
+        },
+        {
+          "id": "s5b",
+          "label": "Show what is wrong, keep what was typed",
+          "status": "missing",
+          "screen": "family-form",
+          "gap": "G-03",
+          "next": [
+            "s4"
+          ]
+        },
+        {
+          "id": "s5c",
+          "label": "Back to Families, nothing saved",
+          "status": "missing",
+          "screen": "families",
+          "gap": "G-03",
+          "next": []
+        },
+        {
+          "id": "s6",
+          "label": "Family page; family shows on Waiting for a tutor",
+          "status": "missing",
+          "screen": "family-page",
+          "action": "A19",
+          "gap": "G-05"
+        },
+        {
+          "id": "s7",
+          "label": "Add each child",
+          "status": "missing",
+          "screen": "student-form",
+          "action": "A26",
+          "gap": "G-18"
+        },
+        {
+          "id": "s8",
+          "label": "Click Invite to sign in",
+          "status": "missing",
+          "screen": "family-page",
+          "action": "A01",
+          "gap": "G-01",
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "user": "staff",
+      "title": "Match a waiting family with a tutor",
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Open Waiting for a tutor",
+          "status": "missing",
+          "screen": "matches",
+          "action": "A33",
+          "gap": "G-05",
+          "next": [
+            "s2",
+            "s1b"
+          ],
+          "next_labels": {
+            "s2": "Families waiting",
+            "s1b": "Nobody waiting"
+          }
+        },
+        {
+          "id": "s1b",
+          "label": "Empty state: every family has a tutor",
+          "status": "missing",
+          "screen": "matches",
+          "gap": "G-05",
+          "next": []
+        },
+        {
+          "id": "s2",
+          "label": "Open the family",
+          "status": "missing",
+          "screen": "family-page",
+          "action": "A19",
+          "gap": "G-03"
+        },
+        {
+          "id": "s3",
+          "label": "Click Find a tutor",
+          "status": "missing",
+          "screen": "match-form",
+          "action": "A14",
+          "gap": "G-07"
+        },
+        {
+          "id": "s4",
+          "label": "See tutors filtered by subject, level, free time",
+          "status": "missing",
+          "screen": "match-form",
+          "action": "A14",
+          "gap": "G-07",
+          "next": [
+            "s5",
+            "s4b"
+          ],
+          "next_labels": {
+            "s5": "Tutors fit",
+            "s4b": "No tutor fits"
+          }
+        },
+        {
+          "id": "s4b",
+          "label": "Family stays waiting with a note; widen the filters",
+          "status": "missing",
+          "screen": "match-form",
+          "gap": "G-07",
+          "next": []
+        },
+        {
+          "id": "s5",
+          "label": "Pick a tutor and the child, click Match",
+          "status": "present",
+          "screen": "match-form",
+          "action": "A32",
+          "next": [
+            "s6",
+            "s5b"
+          ],
+          "next_labels": {
+            "s6": "Matched",
+            "s5b": "Cancel"
+          }
+        },
+        {
+          "id": "s5b",
+          "label": "Back to the family page, nothing changed",
+          "status": "missing",
+          "screen": "family-page",
+          "gap": "G-05",
+          "next": []
+        },
+        {
+          "id": "s6",
+          "label": "Match page shows tutor, family and child",
+          "status": "missing",
+          "screen": "match-page",
+          "action": "A34",
+          "gap": "G-05"
+        },
+        {
+          "id": "s7",
+          "label": "Family and tutor are told",
+          "status": "missing",
+          "screen": "match-page",
+          "action": "A62",
+          "gap": "G-22",
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "user": "family",
+      "title": "Book a weekly session",
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Sign in from the invite",
+          "status": "missing",
+          "screen": "sign-in",
+          "action": "A06",
+          "gap": "G-01"
+        },
+        {
+          "id": "s2",
+          "label": "Open family home",
+          "status": "missing",
+          "screen": "family-home",
+          "action": "A34",
+          "gap": "G-05",
+          "next": [
+            "s3",
+            "s2b"
+          ],
+          "next_labels": {
+            "s3": "Matched",
+            "s2b": "Not matched yet"
+          }
+        },
+        {
+          "id": "s2b",
+          "label": "We are finding you a tutor",
+          "status": "missing",
+          "screen": "family-home",
+          "gap": "G-15",
+          "next": []
+        },
+        {
+          "id": "s3",
+          "label": "Click Book weekly session",
+          "status": "present",
+          "screen": "booking-form",
+          "action": "A44"
+        },
+        {
+          "id": "s4",
+          "label": "See the tutor's free weekly slots",
+          "status": "missing",
+          "screen": "booking-form",
+          "action": "A12",
+          "gap": "G-06",
+          "next": [
+            "s5",
+            "s4b"
+          ],
+          "next_labels": {
+            "s5": "Slots free",
+            "s4b": "No free slots"
+          }
+        },
+        {
+          "id": "s4b",
+          "label": "No free slots: contact the office",
+          "status": "missing",
+          "screen": "booking-form",
+          "gap": "G-15",
+          "next": []
+        },
+        {
+          "id": "s5",
+          "label": "Pick a slot, place and first week",
+          "status": "present",
+          "screen": "booking-form",
+          "action": "A44"
+        },
+        {
+          "id": "s6",
+          "label": "Click Book",
+          "status": "present",
+          "screen": "booking-form",
+          "action": "A44",
+          "next": [
+            "s7",
+            "s6b",
+            "s6c"
+          ],
+          "next_labels": {
+            "s7": "Booked",
+            "s6b": "Slot taken meanwhile",
+            "s6c": "Cancel"
+          }
+        },
+        {
+          "id": "s6b",
+          "label": "Say the slot went, keep choices, show other slots",
+          "status": "missing",
+          "screen": "booking-form",
+          "gap": "G-15",
+          "next": [
+            "s4"
+          ]
+        },
+        {
+          "id": "s6c",
+          "label": "Back to family home, nothing booked",
+          "status": "missing",
+          "screen": "family-home",
+          "gap": "G-15",
+          "next": []
+        },
+        {
+          "id": "s7",
+          "label": "Booking page lists the coming sessions",
+          "status": "missing",
+          "screen": "booking-page",
+          "action": "A47",
+          "gap": "G-04"
+        },
+        {
+          "id": "s8",
+          "label": "Tutor is told",
+          "status": "missing",
+          "screen": "booking-page",
+          "action": "A62",
+          "gap": "G-22",
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "user": "tutor",
+      "title": "Log notes after a session",
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Sign in",
+          "status": "missing",
+          "screen": "sign-in",
+          "action": "A06",
+          "gap": "G-01"
+        },
+        {
+          "id": "s2",
+          "label": "Open tutor home: sessions waiting for notes",
+          "status": "missing",
+          "screen": "tutor-home",
+          "action": "A54",
+          "gap": "G-04",
+          "next": [
+            "s3",
+            "s2b"
+          ],
+          "next_labels": {
+            "s3": "Notes owed",
+            "s2b": "None owed"
+          }
+        },
+        {
+          "id": "s2b",
+          "label": "Empty state: all notes logged",
+          "status": "missing",
+          "screen": "tutor-home",
+          "gap": "G-04",
+          "next": []
+        },
+        {
+          "id": "s3",
+          "label": "Open the session",
+          "status": "missing",
+          "screen": "session-page",
+          "action": "A55",
+          "gap": "G-04"
+        },
+        {
+          "id": "s4",
+          "label": "Click Log notes",
+          "status": "present",
+          "screen": "note-form",
+          "action": "A64"
+        },
+        {
+          "id": "s5",
+          "label": "Write topics, homework, progress",
+          "status": "present",
+          "screen": "note-form",
+          "action": "A64"
+        },
+        {
+          "id": "s6",
+          "label": "Click Save",
+          "status": "missing",
+          "screen": "note-form",
+          "action": "A64",
+          "gap": "G-17",
+          "next": [
+            "s7",
+            "s6b",
+            "s6c"
+          ],
+          "next_labels": {
+            "s7": "Saved",
+            "s6b": "Save failed",
+            "s6c": "Leave with unsaved text"
+          }
+        },
+        {
+          "id": "s6b",
+          "label": "Show error, keep the text",
+          "status": "missing",
+          "screen": "note-form",
+          "gap": "G-17",
+          "next": [
+            "s6"
+          ]
+        },
+        {
+          "id": "s6c",
+          "label": "Ask before discarding",
+          "status": "missing",
+          "screen": "note-form",
+          "gap": "G-17",
+          "next": [
+            "s5"
+          ]
+        },
+        {
+          "id": "s7",
+          "label": "Session page shows the notes",
+          "status": "missing",
+          "screen": "session-page",
+          "action": "A66",
+          "gap": "G-12"
+        },
+        {
+          "id": "s8",
+          "label": "Spot a typo: click Edit notes",
+          "status": "missing",
+          "screen": "note-form",
+          "action": "A68",
+          "gap": "G-13",
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "user": "family",
+      "title": "Cancel or move one week",
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Open upcoming sessions",
+          "status": "missing",
+          "screen": "schedule",
+          "action": "A54",
+          "gap": "G-04"
+        },
+        {
+          "id": "s2",
+          "label": "Open the session",
+          "status": "missing",
+          "screen": "session-page",
+          "action": "A55",
+          "gap": "G-04"
+        },
+        {
+          "id": "s3",
+          "label": "Click Cancel this week or Move this week",
+          "status": "missing",
+          "screen": "session-page",
+          "action": "A57",
+          "gap": "G-08",
+          "next": [
+            "s4",
+            "s3b"
+          ],
+          "next_labels": {
+            "s4": "Within the notice rule",
+            "s3b": "Too late"
+          }
+        },
+        {
+          "id": "s3b",
+          "label": "Explain the rule, offer to contact the office",
+          "status": "missing",
+          "screen": "session-page",
+          "gap": "G-08",
+          "next": []
+        },
+        {
+          "id": "s4",
+          "label": "Pick a new slot or give a reason, confirm",
+          "status": "missing",
+          "screen": "session-page",
+          "action": "A56",
+          "gap": "G-08",
+          "next": [
+            "s5",
+            "s4b"
+          ],
+          "next_labels": {
+            "s5": "Confirmed",
+            "s4b": "Back out"
+          }
+        },
+        {
+          "id": "s4b",
+          "label": "Session unchanged",
+          "status": "missing",
+          "screen": "session-page",
+          "gap": "G-08",
+          "next": []
+        },
+        {
+          "id": "s5",
+          "label": "Session shows Cancelled or the new time; tutor told",
+          "status": "missing",
+          "screen": "session-page",
+          "action": "A62",
+          "gap": "G-22"
+        },
+        {
+          "id": "s6",
+          "label": "Changed mind: un-cancel",
+          "status": "missing",
+          "screen": "session-page",
+          "action": "A59",
+          "gap": "G-21",
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "user": "staff",
+      "title": "Change a family's tutor",
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Open the family",
+          "status": "missing",
+          "screen": "family-page",
+          "action": "A19",
+          "gap": "G-03"
+        },
+        {
+          "id": "s2",
+          "label": "Open the match, click Change tutor",
+          "status": "missing",
+          "screen": "match-page",
+          "action": "A37",
+          "gap": "G-10"
+        },
+        {
+          "id": "s3",
+          "label": "Find a new tutor",
+          "status": "missing",
+          "screen": "match-form",
+          "action": "A14",
+          "gap": "G-07"
+        },
+        {
+          "id": "s4",
+          "label": "Review future sessions: move to new tutor's slots or cancel",
+          "status": "missing",
+          "screen": "match-page",
+          "action": "A36",
+          "gap": "G-10",
+          "next": [
+            "s5",
+            "s4b"
+          ],
+          "next_labels": {
+            "s5": "Confirm",
+            "s4b": "Cancel"
+          }
+        },
+        {
+          "id": "s4b",
+          "label": "Nothing changes",
+          "status": "missing",
+          "screen": "match-page",
+          "gap": "G-10",
+          "next": []
+        },
+        {
+          "id": "s5",
+          "label": "Old match ended; past notes kept and readable by new tutor",
+          "status": "missing",
+          "screen": "match-page",
+          "action": "A65",
+          "gap": "G-10"
+        },
+        {
+          "id": "s6",
+          "label": "Family and both tutors told",
+          "status": "missing",
+          "screen": "match-page",
+          "action": "A62",
+          "gap": "G-22",
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "user": "tutor",
+      "title": "Keep my free times up to date",
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Open My details",
+          "status": "missing",
+          "screen": "my-account",
+          "action": "A12",
+          "gap": "G-06"
+        },
+        {
+          "id": "s2",
+          "label": "Change weekly free times",
+          "status": "missing",
+          "screen": "my-account",
+          "action": "A12",
+          "gap": "G-06"
+        },
+        {
+          "id": "s3",
+          "label": "Click Save",
+          "status": "missing",
+          "screen": "my-account",
+          "action": "A12",
+          "gap": "G-06",
+          "next": [
+            "s4",
+            "s3b"
+          ],
+          "next_labels": {
+            "s4": "Saved",
+            "s3b": "Clashes with booked sessions"
+          }
+        },
+        {
+          "id": "s3b",
+          "label": "Warn and list the clashing sessions; ask the office",
+          "status": "missing",
+          "screen": "my-account",
+          "gap": "G-06",
+          "next": []
+        },
+        {
+          "id": "s4",
+          "label": "Families now see the new slots",
+          "status": "missing",
+          "screen": "booking-form",
+          "action": "A44",
+          "gap": "G-06",
+          "next": []
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G-01",
+      "title": "Nobody can sign in, and there is no way to give families and tutors a login",
+      "kind": "missing-action",
+      "what": "All three kinds of user act in the app, but the brief never says how anyone signs in, how a family or tutor gets an account, or who switches access off.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #1, #12",
+        "user-flows/work/checker-owner.md #9",
+        "user-flows/work/checker-data.md #13"
+      ],
+      "confidence": "not-given",
+      "severity": "blocker",
+      "rank": 1,
+      "fix": "Office staff invite a tutor or family from their record page (Invite to sign in). The invite email sets a password. Everyone gets sign in, sign out and reset password. A Logins page lets staff invite other staff, change roles and switch off sign-in. The login uses the email stored on the tutor or family record (one copy), and archiving the record switches off the login.",
+      "status": "open",
+      "also_kinds": [
+        "no-way-in"
+      ],
+      "checks": [
+        1,
+        4
+      ],
+      "question": "Do families and tutors get a login by invite from office staff, or can they sign up themselves (for example, a 'Request a tutor' form for new families)? Is there an admin role separate from office staff?",
+      "recommend": "Staff add tutors and families and send an invite; all office staff manage logins. A public 'Request a tutor' form can come later. It keeps staff in control of who is matched and avoids unvetted tutors.",
+      "fields": [
+        "account.email",
+        "account.role",
+        "account.linked tutor or family",
+        "account.last signed in"
+      ],
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06"
+      ]
+    },
+    {
+      "id": "G-02",
+      "title": "Office staff cannot add, list, open or edit tutors, so there is nobody to match",
+      "kind": "no-way-in",
+      "what": "Matching needs tutor records, but the brief never says who adds tutors or where they are kept and changed. This is the first missing link before matching and booking.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #1",
+        "user-flows/work/checker-owner.md #1"
+      ],
+      "confidence": "not-given",
+      "severity": "blocker",
+      "rank": 2,
+      "fix": "Add a Tutors list (count, empty state 'Add your first tutor') with a New tutor button. Each row opens a Tutor page with Edit. The form holds first name, last name, email, phone, subjects, levels taught, weekly free times, the most families they can take, and a short bio; every field can be cleared.",
+      "status": "open",
+      "also_kinds": [
+        "missing-action"
+      ],
+      "checks": [
+        1,
+        4
+      ],
+      "common": 7,
+      "fields": [
+        "tutor.first name",
+        "tutor.last name",
+        "tutor.email",
+        "tutor.phone",
+        "tutor.subjects",
+        "tutor.levels taught",
+        "tutor.max families",
+        "tutor.bio"
+      ],
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A07",
+        "A08",
+        "A09",
+        "A11"
+      ]
+    },
+    {
+      "id": "G-03",
+      "title": "Office staff cannot add, list, open or edit families",
+      "kind": "no-way-in",
+      "what": "Matching needs family records, but the brief never says who adds families or where their details and needs are kept.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #1",
+        "user-flows/work/checker-owner.md #1"
+      ],
+      "confidence": "not-given",
+      "severity": "blocker",
+      "rank": 3,
+      "fix": "Add a Families list (count, empty state) with a New family button. Each row opens a Family page with Edit. The form holds parent first and last name, email, phone, address, what they need (subjects, level, preferred times, in person or online) and office-only notes. A failed save keeps what was typed.",
+      "status": "open",
+      "also_kinds": [
+        "missing-action"
+      ],
+      "checks": [
+        1,
+        4
+      ],
+      "common": 10,
+      "fields": [
+        "family.parent first name",
+        "family.parent last name",
+        "family.email",
+        "family.phone",
+        "family.address",
+        "family.needs (subjects, level, preferred times, in person or online)",
+        "family.office notes"
+      ],
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A17",
+        "A18",
+        "A19",
+        "A21"
+      ]
+    },
+    {
+      "id": "G-04",
+      "title": "Nobody can see the sessions that were booked, so tutors cannot reach a session to log notes",
+      "kind": "missing-screen",
+      "what": "The brief says families book weekly sessions and tutors log notes for each one, but no one is given a view of booked sessions. Tutors cannot find the session to write notes on, families cannot check their next session, and staff cannot see the week.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #3",
+        "user-flows/work/checker-owner.md #2, #8"
+      ],
+      "confidence": "not-given",
+      "severity": "blocker",
+      "rank": 4,
+      "fix": "Add a Sessions list: tutors and families see their own (Upcoming and Past tabs); staff see all. Past sessions with no notes are flagged with a 'Log notes' button for the tutor. Each row opens a Session page showing date, time, place, status, the weekly booking it belongs to, and its notes. The match page lists its weekly bookings, and each booking page lists its sessions. Empty state: 'No sessions booked yet'.",
+      "status": "open",
+      "also_kinds": [
+        "no-way-in"
+      ],
+      "checks": [
+        3,
+        4
+      ],
+      "common": 8,
+      "fields": [
+        "session.date",
+        "session.start time",
+        "session.length",
+        "session.place",
+        "booking.weekday",
+        "booking.start time",
+        "booking.length",
+        "booking.place (home, online, centre)",
+        "booking.first week",
+        "booking.last week",
+        "booking.status"
+      ],
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A46",
+        "A47",
+        "A52",
+        "A54",
+        "A55"
+      ]
+    },
+    {
+      "id": "G-05",
+      "title": "Matches cannot be seen: no list of families waiting for a tutor, and families and tutors cannot see who they are matched with",
+      "kind": "one-sided-link",
+      "what": "Only making a match is named. Staff have no list of matches or of families still waiting; the family does not see its tutor and the tutor does not see their families. A family cannot book without knowing its tutor.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #2",
+        "user-flows/work/checker-owner.md #4",
+        "user-flows/work/checker-data.md #1"
+      ],
+      "confidence": "not-given",
+      "severity": "blocker",
+      "rank": 5,
+      "fix": "Add a Matches list with a 'Waiting for a tutor' view (empty state 'Every family has a tutor'). Show the match on the Family page (Tutor panel), the Tutor page (Families panel), the family home ('Your tutor': name, subjects, bio) and the tutor home ('My families': names and contact details). Each opens the match page.",
+      "status": "open",
+      "also_kinds": [
+        "missing-action"
+      ],
+      "checks": [
+        1,
+        2
+      ],
+      "common": 3,
+      "fields": [
+        "match.subject",
+        "match.start date",
+        "match.status",
+        "match.matched by"
+      ],
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A10",
+        "A20",
+        "A33",
+        "A34",
+        "A42",
+        "A43"
+      ]
+    },
+    {
+      "id": "G-06",
+      "title": "Families cannot see when their tutor is free, so there is nothing to book",
+      "kind": "no-way-in",
+      "what": "Booking a weekly session needs to know the tutor's free weekly times. The brief never says where those times come from or who keeps them up to date.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #4",
+        "user-flows/work/checker-owner.md #3",
+        "user-flows/work/checker-data.md #12"
+      ],
+      "confidence": "not-given",
+      "severity": "blocker",
+      "rank": 6,
+      "fix": "Tutors keep their weekly free times on My details (staff can edit them on the Tutor page). The family's booking screen offers only the matched tutor's free slots that are not already booked. Changing free times warns about any booked sessions that clash.",
+      "status": "open",
+      "also_kinds": [
+        "missing-state"
+      ],
+      "checks": [
+        4,
+        6
+      ],
+      "question": "Where do bookable times come from: tutors keeping weekly free times, office-set slots, or families requesting a time that the tutor confirms?",
+      "recommend": "Tutors keep their weekly free times, and families pick from their matched tutor's open slots. It lets families book without the office in the loop.",
+      "fields": [
+        "tutor.weekly availability"
+      ],
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A12"
+      ]
+    },
+    {
+      "id": "G-07",
+      "title": "When matching, staff have no help finding a suitable tutor",
+      "kind": "missing-action",
+      "what": "Matching means picking a tutor who teaches the right subject and level, is free at the family's preferred times and has room. The brief gives no way to find such a tutor or says what happens when none fits.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #2"
+      ],
+      "confidence": "not-given",
+      "severity": "major",
+      "rank": 1,
+      "fix": "On the match screen, list tutors filtered by the family's subject, level and preferred times, showing each tutor's free slots and how many families they have against their limit. Each has a Match button. If no tutor fits, the family stays on 'Waiting for a tutor' with a note, and staff can clear the filters to widen the search.",
+      "status": "open",
+      "checks": [
+        1,
+        6
+      ],
+      "common": 14,
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A14",
+        "A32"
+      ]
+    },
+    {
+      "id": "G-08",
+      "title": "Families and staff cannot cancel or move a single week's session",
+      "kind": "missing-action",
+      "what": "Weekly sessions get missed for holidays, illness and clashes. Only booking is named; there is no way to cancel or move one week, and no rule on notice.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #6",
+        "user-flows/work/checker-owner.md #5"
+      ],
+      "confidence": "not-given",
+      "severity": "major",
+      "rank": 2,
+      "fix": "On each future session page, offer 'Cancel this week' and 'Move this week' (to another free slot of the same tutor). Show the notice rule before the user confirms. Keep cancelled sessions in the list, marked Cancelled with a reason, and tell the tutor.",
+      "status": "open",
+      "also_kinds": [
+        "no-undo"
+      ],
+      "checks": [
+        1,
+        6
+      ],
+      "common": 15,
+      "question": "Who may cancel or move a single session (family, staff, tutor), and is there a notice period, such as 24 hours?",
+      "recommend": "Families and staff can cancel or move a session up to 24 hours ahead; after that only staff can. Tutors ask the office. A clear rule avoids disputes.",
+      "fields": [
+        "session.status",
+        "session.cancel reason"
+      ],
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A56",
+        "A57"
+      ]
+    },
+    {
+      "id": "G-09",
+      "title": "A weekly booking cannot be changed or stopped, and the effect on its sessions is not stated",
+      "kind": "knock-on",
+      "what": "Families change their weekly time or stop tutoring. The brief does not say whether they can, or what happens to sessions already in the calendar and their notes.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #6"
+      ],
+      "confidence": "not-given",
+      "severity": "major",
+      "rank": 3,
+      "fix": "On the weekly booking page, offer 'Change day or time' and 'Stop booking' (families and staff). Changing moves future sessions only; stopping cancels future sessions after a confirmation that names how many. Past sessions and their notes never change.",
+      "status": "open",
+      "also_kinds": [
+        "missing-action"
+      ],
+      "checks": [
+        1,
+        5
+      ],
+      "common": 9,
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A48",
+        "A49"
+      ]
+    },
+    {
+      "id": "G-10",
+      "title": "A match cannot be ended or moved to another tutor, and nothing says what happens to sessions and notes",
+      "kind": "knock-on",
+      "what": "Families change tutors and tutors leave, but there is no way to end a match or change its tutor, and no rule for the family's future sessions or past notes.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #5",
+        "user-flows/work/checker-owner.md #4, #13",
+        "user-flows/work/checker-data.md #1, #3"
+      ],
+      "confidence": "not-given",
+      "severity": "major",
+      "rank": 4,
+      "fix": "On the match page, give staff 'Change tutor' and 'End match'. Before confirming, list the future sessions affected and offer to cancel them or move them to the new tutor's free slots. Past sessions and notes stay on the family's history, labelled with the tutor who wrote them; the new tutor can read them. Tell both the family and the tutor.",
+      "status": "open",
+      "also_kinds": [
+        "missing-action",
+        "no-undo"
+      ],
+      "checks": [
+        1,
+        2,
+        5
+      ],
+      "common": 4,
+      "question": "When a family changes tutor, should their weekly booking move to the new tutor or be cancelled? Can the new tutor read the old tutor's notes?",
+      "recommend": "Offer to move future sessions to the new tutor's free slots, otherwise cancel them; let the new tutor read the history. Continuity is what families expect.",
+      "fields": [
+        "match.end date"
+      ],
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A35",
+        "A36",
+        "A37"
+      ]
+    },
+    {
+      "id": "G-11",
+      "title": "Removing a tutor or family has no stated effect on their matches, sessions and notes, and no way back",
+      "kind": "knock-on",
+      "what": "A tutor who leaves or a family who stops has matches, future sessions and notes. Deleting them could silently remove that history or leave sessions with nobody.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #8",
+        "user-flows/work/checker-owner.md #13",
+        "user-flows/work/checker-data.md #4"
+      ],
+      "confidence": "not-given",
+      "severity": "major",
+      "rank": 5,
+      "fix": "Use Archive instead of delete for tutors and families. Archiving first lists the future sessions it will cancel and any families left without a tutor (who go back on 'Waiting for a tutor'), switches off their sign-in, and keeps past sessions and notes readable. Tutors and Families lists get an Archived filter with Restore. Allow hard delete only for records with no sessions.",
+      "status": "open",
+      "also_kinds": [
+        "no-undo"
+      ],
+      "checks": [
+        1,
+        5,
+        6
+      ],
+      "common": 2,
+      "fields": [
+        "tutor.status",
+        "family.status"
+      ],
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A13",
+        "A15",
+        "A16",
+        "A23",
+        "A24"
+      ]
+    },
+    {
+      "id": "G-12",
+      "title": "Logged notes cannot be read back: no notes history, and no list of sessions still missing notes",
+      "kind": "missing-action",
+      "what": "Tutors log notes, but nobody is given a way to read them later. A tutor preparing next week cannot see past notes; staff cannot check that notes are being logged.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)"
+      ],
+      "confidence": "not-given",
+      "severity": "major",
+      "rank": 6,
+      "fix": "Show the notes on each session page, a notes history (newest first) on the match page and the child's page, and a 'Notes missing' filter on the staff Sessions list and the tutor home. Each note shows who wrote it, when it was logged and when it was last edited.",
+      "status": "open",
+      "also_kinds": [
+        "one-sided-link"
+      ],
+      "checks": [
+        1,
+        2
+      ],
+      "fields": [
+        "note.topics covered",
+        "note.homework set",
+        "note.progress comment",
+        "note.written by",
+        "note.logged at",
+        "note.last edited at"
+      ],
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A65",
+        "A66",
+        "A71"
+      ]
+    },
+    {
+      "id": "G-13",
+      "title": "A tutor cannot correct or remove notes after saving them",
+      "kind": "no-undo",
+      "what": "Only logging notes is named. Typos and notes saved on the wrong session cannot be fixed.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #7",
+        "user-flows/work/checker-owner.md #7",
+        "user-flows/work/checker-data.md #5"
+      ],
+      "confidence": "not-given",
+      "severity": "major",
+      "rank": 7,
+      "fix": "Give saved notes an Edit button (the tutor who wrote them, and staff) with 'last edited' shown, and a Delete with confirmation. Tutors cannot see or edit notes on sessions that are not theirs.",
+      "status": "open",
+      "also_kinds": [
+        "missing-action",
+        "permission"
+      ],
+      "checks": [
+        1,
+        6
+      ],
+      "common": 15,
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A68",
+        "A69"
+      ]
+    },
+    {
+      "id": "G-14",
+      "title": "It is not stated how a weekly booking turns into dated sessions",
+      "kind": "knock-on",
+      "what": "'Weekly sessions' and 'each session's notes' imply a standing weekly booking plus a dated session per week. The brief does not say how far ahead sessions exist, what term breaks do, or whether staff can add a one-off make-up session.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-owner.md #6",
+        "user-flows/work/checker-data.md #2",
+        "user-flows/work/checker-new-user.md #9"
+      ],
+      "confidence": "not-given",
+      "severity": "major",
+      "rank": 8,
+      "fix": "Store a Weekly booking and generate a dated Session for each week (for example, eight weeks ahead, topped up weekly). Editing the booking changes future sessions only. Staff can add a one-off make-up session to a booking.",
+      "status": "open",
+      "also_kinds": [
+        "missing-action"
+      ],
+      "checks": [
+        1,
+        2,
+        5
+      ],
+      "question": "Is a weekly booking one standing record that repeats until stopped, with a separate dated session for each week? Should term breaks or holidays skip weeks automatically?",
+      "recommend": "Yes: a standing weekly booking that creates each week's session, with staff able to mark holiday weeks as skipped. It keeps notes attached to a real date and saves families from rebooking.",
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A53",
+        "A63"
+      ]
+    },
+    {
+      "id": "G-15",
+      "title": "Booking has no rules or messages for the cases where it cannot go ahead",
+      "kind": "missing-state",
+      "what": "The brief does not say what a family sees before they are matched, when the tutor has no free slots, when a slot is taken while they are booking, or what rules apply (session length, start date, how many a week).",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #4, #9",
+        "user-flows/work/checker-data.md #7"
+      ],
+      "confidence": "not-given",
+      "severity": "major",
+      "rank": 9,
+      "fix": "Before a match, the family home says 'We are finding you a tutor'. With no free slots, say so and give the office's contact. If a slot is taken while booking, say so, keep the family's other choices and show the remaining slots. Show session length, place and start date before the family confirms.",
+      "status": "open",
+      "checks": [
+        6
+      ],
+      "common": 8,
+      "question": "What are the booking rules: session length, one or several sessions a week, start and end of a booking, and what happens if two families try to take the same slot?",
+      "recommend": "Fixed-length sessions (say 60 minutes), one weekly slot per child per match, repeating until stopped; first come first served on slots. The simplest rule set that covers everyday use.",
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A44"
+      ]
+    },
+    {
+      "id": "G-16",
+      "title": "Families cannot update their own contact details",
+      "kind": "missing-action",
+      "what": "Only staff are assumed to edit families. Families who change phone number or email have to call the office.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)"
+      ],
+      "confidence": "not-given",
+      "severity": "minor",
+      "rank": 1,
+      "fix": "Give families a My details page to edit their contact details and children's details; staff see the change on the Family page.",
+      "status": "open",
+      "checks": [
+        1
+      ],
+      "common": 12,
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A22"
+      ]
+    },
+    {
+      "id": "G-17",
+      "title": "A failed save or leaving the notes form could lose what the tutor wrote",
+      "kind": "missing-state",
+      "what": "The brief does not say what happens to the tutor's text if saving fails or they leave the page.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #7"
+      ],
+      "confidence": "not-given",
+      "severity": "minor",
+      "rank": 2,
+      "fix": "A failed save keeps the text and shows a plain error; leaving with unsaved text asks before discarding. Sessions marked cancelled do not ask for notes.",
+      "status": "open",
+      "checks": [
+        6
+      ],
+      "common": 10,
+      "settle": "An owner answer or a spec section covering this.",
+      "actions": [
+        "A64"
+      ]
+    },
+    {
+      "id": "G-18",
+      "title": "Should each child be a record of its own, under the family?",
+      "kind": "unasked",
+      "what": "Tutoring is for a child, and a family may have several children with different tutors or subjects. The brief matches tutors with families only.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #11",
+        "user-flows/work/checker-owner.md #10",
+        "user-flows/work/checker-data.md #10"
+      ],
+      "confidence": "inferred",
+      "severity": "question",
+      "rank": 1,
+      "fix": "Add Student under Family; match tutors to a student and subject; weekly bookings, sessions and notes then belong to that student.",
+      "status": "open",
+      "checks": [
+        2,
+        7
+      ],
+      "question": "Can a family have several children, each with its own tutor and subject? Should the app keep a record per child?",
+      "recommend": "Yes, add a child record under each family. Siblings with different tutors are common, notes belong to a learner, and it is hard to add later.",
+      "things": [
+        "student"
+      ],
+      "screens": [
+        "student-form"
+      ],
+      "fields": [
+        "student.first name",
+        "student.last name",
+        "student.school year",
+        "student.subjects needing help",
+        "student.learning notes"
+      ],
+      "actions": [
+        "A26",
+        "A27",
+        "A28",
+        "A29",
+        "A30",
+        "A31",
+        "A41"
+      ]
+    },
+    {
+      "id": "G-19",
+      "title": "Can families read the tutor's session notes?",
+      "kind": "permission",
+      "what": "The brief does not say who reads session notes.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #10",
+        "user-flows/work/checker-owner.md #7",
+        "user-flows/work/checker-data.md #9"
+      ],
+      "confidence": "inferred",
+      "severity": "question",
+      "rank": 2,
+      "fix": "Split notes into a 'summary for the family' (shown on the family's session page) and private notes for staff and tutors.",
+      "status": "open",
+      "checks": [
+        6
+      ],
+      "question": "Should families read the notes their tutor logs for each session, or only office staff and tutors?",
+      "recommend": "Families see a family summary; tutors and staff also see private notes. Families expect progress updates, and tutors need somewhere to write candidly.",
+      "actions": [
+        "A67"
+      ]
+    },
+    {
+      "id": "G-20",
+      "title": "Can families book only their matched tutor, and can staff book for them?",
+      "kind": "permission",
+      "what": "The brief gives booking to families. It does not say whether a booking must be with the matched tutor, or whether staff can book when a family phones.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-owner.md #8, #12"
+      ],
+      "confidence": "inferred",
+      "severity": "question",
+      "rank": 3,
+      "fix": "Link each weekly booking to its match, offer only the matched tutor, and give staff the same booking controls on the family's behalf.",
+      "status": "open",
+      "checks": [
+        2,
+        6
+      ],
+      "question": "Should a family only be able to book with their matched tutor? Should office staff be able to book, change or cancel on a family's behalf?",
+      "recommend": "Yes to both: the schedule then follows the office's matching, and staff can handle phone calls.",
+      "actions": [
+        "A45",
+        "A50"
+      ]
+    },
+    {
+      "id": "G-21",
+      "title": "Should sessions record whether they were held, and can cancellations and ended matches be undone?",
+      "kind": "no-undo",
+      "what": "Notes per session suggest the office wants to know which sessions took place, but no status is named, and nothing says whether a cancelled session or ended match can be brought back.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #13",
+        "user-flows/work/checker-data.md #6"
+      ],
+      "confidence": "inferred",
+      "severity": "question",
+      "rank": 4,
+      "fix": "Session status: scheduled, held, cancelled by family, cancelled by tutor, no-show. Logging notes marks it held; tutors can mark no-show; staff and families can un-cancel a future session; staff can reopen an ended match.",
+      "status": "open",
+      "checks": [
+        6
+      ],
+      "common": 9,
+      "question": "Should each session have a status (scheduled, held, cancelled, no-show) that can be changed back, and can staff reopen an ended match?",
+      "recommend": "Yes. Without it, staff cannot tell missed weeks from missing notes, and one-way statuses cause mistakes that cannot be fixed.",
+      "actions": [
+        "A38",
+        "A58",
+        "A59"
+      ]
+    },
+    {
+      "id": "G-22",
+      "title": "Who is told about matches, bookings, cancellations and new notes?",
+      "kind": "other",
+      "what": "Every main job affects another user, but no notices are named, so the other side only finds out by checking the app.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #14",
+        "user-flows/work/checker-owner.md #14"
+      ],
+      "confidence": "inferred",
+      "severity": "question",
+      "rank": 5,
+      "fix": "Email on new match, booking made, changed or cancelled, and notes logged; a day-before reminder; each can be turned off in My details.",
+      "status": "open",
+      "checks": [
+        6,
+        9
+      ],
+      "common": 17,
+      "question": "Should the app email families and tutors about new matches, bookings, changes, cancellations and logged notes, plus reminders? Can people turn these off?",
+      "recommend": "Yes, by email, each with an opt-out. It is the minimum for the other side not to miss a change.",
+      "actions": [
+        "A62",
+        "A72"
+      ]
+    },
+    {
+      "id": "G-23",
+      "title": "Are billing, tutor pay, messaging and reviews out of scope?",
+      "kind": "other",
+      "what": "Tutoring apps often add invoicing, tutor pay, family-tutor messaging and reviews. The brief names none of them.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #15",
+        "user-flows/work/checker-owner.md #15"
+      ],
+      "confidence": "inferred",
+      "severity": "question",
+      "rank": 6,
+      "fix": "Write them into the plan as non-goals for the first version; keep held sessions countable so billing can be added later.",
+      "status": "open",
+      "checks": [
+        7,
+        9
+      ],
+      "common": 21,
+      "question": "Are payments or invoicing, tutor pay, messages between families and tutors, and reviews out of scope for the first version?",
+      "recommend": "Leave all four out and say so in the plan, so nothing is built that nobody asked for. Offer a download of held sessions so billing can be done elsewhere.",
+      "actions": [
+        "A61"
+      ]
+    },
+    {
+      "id": "G-24",
+      "title": "Should staff be able to search records and see who changed a booking?",
+      "kind": "other",
+      "what": "Staff will look up a family when someone phones and may need to know who changed a booking. The brief mentions neither.",
+      "evidence": [
+        "user-flows/work/idea.md:3",
+        "user-flows/work/idea.md:5 (that is the whole brief)",
+        "user-flows/work/checker-new-user.md #15"
+      ],
+      "confidence": "inferred",
+      "severity": "question",
+      "rank": 7,
+      "fix": "Name search on Families and Tutors; filters on Sessions (tutor, family, date, notes missing) that can be cleared; a change history on each weekly booking.",
+      "status": "open",
+      "checks": [
+        1
+      ],
+      "question": "Should staff get search and filters on Families and Sessions, and a change history on weekly bookings?",
+      "recommend": "Add search and filters now (cheap, used daily); leave change history for later unless disputes are common.",
+      "actions": [
+        "A25",
+        "A51",
+        "A60"
+      ]
+    },
+    {
+      "id": "G-25",
+      "title": "Should subjects be a shared list linked to tutors and matches?",
+      "kind": "other",
+      "what": "Matching depends on subject and level. If subjects are free text on tutors and families, staff cannot reliably filter tutors by subject and spellings drift.",
+      "evidence": [
+        "user-flows/work/idea.md:3 ('Office staff match tutors with families': the basis for matching is not named)",
+        "user-flows/work/checker-owner.md #11",
+        "user-flows/work/checker-data.md #11"
+      ],
+      "confidence": "inferred",
+      "severity": "question",
+      "rank": 8,
+      "checks": [
+        2
+      ],
+      "fix": "Keep a short staff-managed Subject list (with levels). Tutors link to the subjects they teach; families' needs and each match pick from the same list.",
+      "question": "Should subjects (and levels) be a fixed list the office keeps, picked on tutors, family needs and matches, rather than typed text?",
+      "recommend": "Yes, a short list staff can edit. It makes the 'find a tutor by subject' filter reliable; free text would not.",
+      "actions": [],
+      "fields": [
+        "tutor.subjects",
+        "tutor.levels taught"
+      ],
+      "status": "open"
+    }
+  ],
+  "decisions": [],
+  "report": {
+    "summary": "The brief covers only three jobs (staff match tutors with families, families book weekly sessions, tutors log notes), so this is a draft of everything around them, not a check of a design. None of the three kinds of user can do their everyday work from the brief alone: nobody can sign in, staff cannot add tutors or families to match, families cannot see when their tutor is free, and nobody can see the sessions that were booked, so tutors cannot reach a session to write notes on. There are 25 open gaps: 6 would stop everyday use, 9 are major, 2 are minor and 8 are questions for the owner, each with a recommended answer. The most important gaps are logins by invitation, tutor and family records, a sessions list for each role, and tutor free times for booking. The planning agent can take the recommended answers as working assumptions; the screens and stored details listed are proposals, not requirements.",
+    "earlier_run": "none found",
+    "first_leads": 7,
+    "checks_run": {
+      "1": {
+        "ran": "yes",
+        "note": "Drafted grid: core jobs for all 8 record types, plus optional jobs as undecided."
+      },
+      "2": {
+        "ran": "yes",
+        "note": "Drafted 7 links and proposed stored details; none are given in the brief."
+      },
+      "3": {
+        "ran": "n/a",
+        "note": "Idea stage: screens are proposals only; reachability was walked on them but not judged as findings."
+      },
+      "4": {
+        "ran": "yes",
+        "note": "Prerequisite chains from the three named jobs back to sign-in."
+      },
+      "5": {
+        "ran": "yes",
+        "note": "Only as rules to decide (delete, end match, change booking); nothing states them yet."
+      },
+      "6": {
+        "ran": "yes",
+        "note": "Partly: rules, reversals and failures for the three named jobs, as gaps and questions."
+      },
+      "7": {
+        "ran": "yes",
+        "note": "Student record and scope guard raised as questions."
+      },
+      "8": {
+        "ran": "n/a",
+        "note": "No plan exists yet."
+      },
+      "9": {
+        "ran": "yes",
+        "note": "Items 13 (bulk), 16 (deleted-record links), 18 (import/export pair), 19 (duplicates) and 20 (squashed fields) could not be judged without screens; first and last names are drafted as separate fields."
+      },
+      "new-user": {
+        "ran": "yes",
+        "mode": "subagents",
+        "child_id": "a964d79f9fb0a745f",
+        "returned_by": "new-user",
+        "gaps_added": [],
+        "note": "All 15 proposals matched the draft; added as evidence."
+      },
+      "owner": {
+        "ran": "yes",
+        "mode": "subagents",
+        "child_id": "a075d9f932f27948a",
+        "returned_by": "owner",
+        "gaps_added": [
+          "G-25"
+        ]
+      },
+      "data": {
+        "ran": "yes",
+        "mode": "subagents",
+        "child_id": "a81e2907020030425",
+        "returned_by": "data",
+        "gaps_added": [],
+        "note": "Subject-list finding also raised by owner; credited there."
+      }
+    },
+    "not_checked": [
+      "No spec, mockups or plan exist: every job not named in the one-sentence brief is not-given, and statuses are idea-stage only.",
+      "The screens in the action list are proposals to give the planner a starting point, not designs.",
+      "Stored details (fields) on every record are assumptions drafted from the starter list and the checkers; the brief names none.",
+      "Nobody was available to answer, so all 8 questions remain open with recommended answers."
+    ]
+  }
+}

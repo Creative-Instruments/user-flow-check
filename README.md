@@ -41,7 +41,7 @@ Each run writes a `user-flows/` folder beside your spec or plan:
 
 ## Example: a CRM plan
 
-One example run, on a CRM. The same check works on any of the kinds of app above.
+A run on a planned CRM, checking a spec, mockups and a build plan.
 
 [`examples/crm/`](examples/crm/) is a real run on the plan for stage 2 of a small agency's CRM: a written spec, 11 mockup screens and a build plan split into 10 pull requests. Company and people names are changed; everything else is as the skill wrote it.
 
@@ -68,6 +68,24 @@ The check found 47 gaps. Six block everyday use: for example, nobody could add a
 ![Gaps tab](examples/crm/screenshots/gaps.png)
 
 To see the full page, download [`examples/crm/user-flows.html`](examples/crm/user-flows.html) and open it in a browser. It works offline.
+
+## Example: a tutoring app, from a one-line idea
+
+[`examples/acme-tutors/`](examples/acme-tutors/) starts from nothing but this brief: "Office staff match tutors with families, families book weekly sessions, and tutors log each session's notes." Acme Tutors is a made-up company.
+
+With no spec or mockups, the skill drafts everything around those three jobs, so a planning agent can start: the records, the links between them, the screens and buttons each kind of user needs, and the flows. It found 25 gaps, 6 of them blocking (for example, nobody can sign in, staff can't add the tutors and families they need to match, and families can't see when their tutor is free). It also asks 8 questions, each with a recommended answer, such as who may cancel a session and with how much notice.
+
+**Map tab:** what the app stores and how it connects.
+
+![Acme Tutors map tab](examples/acme-tutors/screenshots/map.png)
+
+**Flows tab:** every step is still missing, because nothing is designed yet.
+
+![Acme Tutors flows tab](examples/acme-tutors/screenshots/flows.png)
+
+**Gaps tab:**
+
+![Acme Tutors gaps tab](examples/acme-tutors/screenshots/gaps.png)
 
 ## Install
 
