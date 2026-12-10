@@ -1,7 +1,7 @@
 {
   "name": "user-flow-check",
   "owner": {
-    "name": "user-flow-check authors"
+    "name": "Creative Instruments"
   },
   "metadata": {
     "description": "The user-flow-check skill for Claude Code: finds the everyday jobs users can't do in an app plan, before it is built."
