@@ -1,0 +1,5994 @@
+{
+ "schema": "user-flow-check/1",
+ "app": "Northwind Agency CRM, Stage 2 (core records and views)",
+ "stage": "plan",
+ "updated": "2026-12-10",
+ "sources": [
+  {
+   "id": "S1",
+   "kind": "spec",
+   "path": "docs/specs/crm-spec.md",
+   "note": "Approved 2026-12-06, incl. 'Change after approval' (two roles)"
+  },
+  {
+   "id": "S2",
+   "kind": "mockups",
+   "path": "mockups/",
+   "note": "11 screens plus CHECKS.md; dashboards and Gmail panel belong to later stages"
+  },
+  {
+   "id": "S3",
+   "kind": "plan",
+   "path": "briefs/S18-plan.md",
+   "note": "S18 Stage 2 plan, 10 PRs, draft 2026-12-07"
+  }
+ ],
+ "users": [
+  {
+   "id": "admin",
+   "name": "Admin (Kim, Ravi)",
+   "note": "Everything, including Settings, keys and finances (spec:328)."
+  },
+  {
+   "id": "member",
+   "name": "Team member (Tess)",
+   "note": "Member role: all records, no cash flow, no Settings (spec:175, spec:328)."
+  }
+ ],
+ "things": [
+  {
+   "id": "person",
+   "name": "Person",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:83",
+   "fields": [
+    {
+     "name": "first_name",
+     "shown": "partial",
+     "changeable": "partial",
+     "evidence": "mockups/people.html:103 (name and job title in one cell), person.html:17 (full name only)",
+     "gaps": [
+      "G-24"
+     ]
+    },
+    {
+     "name": "last_name",
+     "shown": "partial",
+     "changeable": "partial",
+     "evidence": "mockups/people.html:103, person.html:17",
+     "gaps": [
+      "G-24"
+     ]
+    },
+    {
+     "name": "emails",
+     "shown": "present",
+     "changeable": "partial",
+     "evidence": "mockups/person.html:26 (two emails); several values can't be edited in a table cell; no Edit form planned",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "phones",
+     "shown": "present",
+     "changeable": "partial",
+     "evidence": "mockups/person.html:27",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "primary_company",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/person.html:33; briefs/S18-plan.md:125 edit in place"
+    },
+    {
+     "name": "other_companies",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/person.html:33 ('board member'); briefs/S18-plan.md:91 no contacts_companies join",
+     "gaps": [
+      "G-21"
+     ]
+    },
+    {
+     "name": "job_title",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/person.html:34; briefs/S18-plan.md:125"
+    },
+    {
+     "name": "job_function",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/person.html:35"
+    },
+    {
+     "name": "buying_role",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/person.html:36 and deal.html:122 (per deal)",
+     "gaps": [
+      "G-22"
+     ]
+    },
+    {
+     "name": "linkedin_url",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/person.html:28"
+    },
+    {
+     "name": "date_of_birth",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/person.html:29"
+    },
+    {
+     "name": "owner",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/person.html:42; people.html:127 Assign owner"
+    },
+    {
+     "name": "lead_status",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/person.html:41; people.html:105 edit in place"
+    },
+    {
+     "name": "relationship",
+     "shown": "present",
+     "changeable": "partial",
+     "evidence": "mockups/person.html:40 (several values allowed, docs/specs/crm-spec.md:106)",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "lead_source",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/person.html:43",
+     "gaps": [
+      "G-26"
+     ]
+    },
+    {
+     "name": "referred_by",
+     "shown": "present",
+     "changeable": "partial",
+     "evidence": "mockups/person.html:44; a person picker in a table cell is not planned",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "first_engagement_date",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/person.html:48",
+     "system_set": true
+    },
+    {
+     "name": "last_contact_date",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/person.html:49 (from sync)",
+     "system_set": true
+    },
+    {
+     "name": "last_email_in_out",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/person.html:50-51",
+     "system_set": true
+    },
+    {
+     "name": "last_meeting",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/person.html:52",
+     "system_set": true
+    },
+    {
+     "name": "subscriptions",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/person.html:116 (ActiveCampaign panel, Stage 8)",
+     "system_set": true
+    },
+    {
+     "name": "activecampaign_fields",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/person.html:113-118; docs/specs/crm-spec.md:108 read-only",
+     "system_set": true
+    },
+    {
+     "name": "people_file_link",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/person.html:67; set through the connector in Stage 7 (docs/specs/crm-spec.md:312)",
+     "system_set": true
+    },
+    {
+     "name": "personal_details",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/person.html:59-67 read-only copy",
+     "system_set": true
+    }
+   ]
+  },
+  {
+   "id": "company",
+   "name": "Company",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:84",
+   "fields": [
+    {
+     "name": "name",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/company.html header; briefs/S18-plan.md:125"
+    },
+    {
+     "name": "web_domain",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/company.html:26"
+    },
+    {
+     "name": "owner",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/company.html:38"
+    },
+    {
+     "name": "phone",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/company.html:27"
+    },
+    {
+     "name": "city_country",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/company.html:28"
+    },
+    {
+     "name": "industry",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/company.html:29"
+    },
+    {
+     "name": "size_range_and_employees",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/company.html:30"
+    },
+    {
+     "name": "linkedin_url",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/company.html:31"
+    },
+    {
+     "name": "technologies",
+     "shown": "present",
+     "changeable": "partial",
+     "evidence": "mockups/company.html:32 (multi-select)",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "status",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/company.html:36; Closed Won sets Client briefs/S18-plan.md:104"
+    },
+    {
+     "name": "current_client",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/company.html:37 (worked out)",
+     "system_set": true
+    },
+    {
+     "name": "next_renewal_date",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/company.html:40",
+     "system_set": true
+    },
+    {
+     "name": "last_activity_date",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/company.html:46",
+     "system_set": true
+    },
+    {
+     "name": "drive_folder_link",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/company.html:47"
+    },
+    {
+     "name": "counts",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/company.html:44-45",
+     "system_set": true
+    }
+   ]
+  },
+  {
+   "id": "deal",
+   "name": "Deal",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:85, docs/specs/crm-spec.md:118",
+   "fields": [
+    {
+     "name": "name",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:43; no Edit form or deals table in a piece",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "company",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:44",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "amount",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:104",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "expected_close_date",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:109",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "close_date",
+     "shown": "missing",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:101-112 (not on page); set by Won rule briefs/S18-plan.md:104",
+     "gaps": [
+      "G-23"
+     ]
+    },
+    {
+     "name": "contract_start_end",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:111 ('Contract')",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "monthly_amount",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deals.html:105 ('$5,000/mo')",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "category",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:110",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "stage",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/deals.html board; briefs/S18-plan.md:134"
+    },
+    {
+     "name": "deal_type",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:106",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "chance_of_closing",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:105 ('stage default')",
+     "gaps": [
+      "G-35"
+     ]
+    },
+    {
+     "name": "lost_reason",
+     "shown": "partial",
+     "changeable": "partial",
+     "evidence": "mockups/deals.html:127 (board card only); set only on drop briefs/S18-plan.md:134",
+     "gaps": [
+      "G-23"
+     ]
+    },
+    {
+     "name": "lost_at_stage",
+     "shown": "partial",
+     "changeable": "not-needed",
+     "evidence": "mockups/deals.html:127",
+     "system_set": true,
+     "gaps": [
+      "G-37"
+     ]
+    },
+    {
+     "name": "revisit_date",
+     "shown": "partial",
+     "changeable": "missing",
+     "evidence": "mockups/deals.html:127 (board card only)",
+     "gaps": [
+      "G-23"
+     ]
+    },
+    {
+     "name": "revisit_note",
+     "shown": "missing",
+     "changeable": "missing",
+     "evidence": "docs/specs/crm-spec.md:125; shown on no mockup",
+     "gaps": [
+      "G-23"
+     ]
+    },
+    {
+     "name": "in_their_court_since",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:115; editable per docs/specs/crm-spec.md:136",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "renewal_due_date",
+     "shown": "partial",
+     "changeable": "not-needed",
+     "evidence": "renewals view briefs/S18-plan.md:169; not on deal.html",
+     "system_set": true,
+     "gaps": [
+      "G-23"
+     ]
+    },
+    {
+     "name": "lead_source",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:108",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "referred_by",
+     "shown": "missing",
+     "changeable": "missing",
+     "evidence": "briefs/S18-plan.md:91 referred_by_contact_id; not on deal.html",
+     "gaps": [
+      "G-23"
+     ]
+    },
+    {
+     "name": "owner",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:107",
+     "gaps": [
+      "G-08"
+     ]
+    },
+    {
+     "name": "days_to_close",
+     "shown": "missing",
+     "changeable": "not-needed",
+     "evidence": "docs/specs/crm-spec.md:112; briefs/S18-plan.md:107; not on deal.html",
+     "system_set": true,
+     "gaps": [
+      "G-23"
+     ]
+    },
+    {
+     "name": "time_in_each_stage",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/deal.html:127-132",
+     "system_set": true
+    }
+   ]
+  },
+  {
+   "id": "list",
+   "name": "List",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:93",
+   "fields": [
+    {
+     "name": "name",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "briefs/S18-plan.md:125 generic table"
+    },
+    {
+     "name": "kind_hand_picked_or_smart",
+     "shown": "missing",
+     "changeable": "missing",
+     "evidence": "docs/specs/crm-spec.md:93; briefs/S18-plan.md:91 lists table only",
+     "gaps": [
+      "G-20"
+     ]
+    },
+    {
+     "name": "smart_filter",
+     "shown": "missing",
+     "changeable": "missing",
+     "evidence": "docs/specs/crm-spec.md:93",
+     "gaps": [
+      "G-20"
+     ]
+    },
+    {
+     "name": "sync_to_activecampaign",
+     "shown": "missing",
+     "changeable": "missing",
+     "evidence": "docs/specs/crm-spec.md:93, docs/specs/crm-spec.md:201 (sync itself Stage 8)",
+     "gaps": [
+      "G-20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "partner",
+   "name": "Partner",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:90",
+   "fields": [
+    {
+     "name": "name",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "briefs/S18-plan.md:125 generic table"
+    },
+    {
+     "name": "what_a_partner_stores",
+     "shown": "unknown",
+     "changeable": "unknown",
+     "evidence": "docs/specs/crm-spec.md:90; briefs/S18-plan.md:91 lists `partners` with no fields or links",
+     "gaps": [
+      "G-25"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "event",
+   "name": "Event or talk",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:91",
+   "fields": [
+    {
+     "name": "name",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "briefs/S18-plan.md:125"
+    },
+    {
+     "name": "date",
+     "shown": "unknown",
+     "changeable": "unknown",
+     "evidence": "docs/specs/crm-spec.md:91; briefs/S18-plan.md:91 no columns listed",
+     "gaps": [
+      "G-41"
+     ]
+    },
+    {
+     "name": "place",
+     "shown": "unknown",
+     "changeable": "unknown",
+     "evidence": "docs/specs/crm-spec.md:91",
+     "gaps": [
+      "G-41"
+     ]
+    },
+    {
+     "name": "event_or_talk",
+     "shown": "unknown",
+     "changeable": "unknown",
+     "evidence": "docs/specs/crm-spec.md:91 'Events and talks'",
+     "gaps": [
+      "G-41"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "proposal",
+   "name": "Proposal version",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:92",
+   "fields": [
+    {
+     "name": "version",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:126 ('v2 · Nov 24')",
+     "gaps": [
+      "G-06"
+     ]
+    },
+    {
+     "name": "amount",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:126",
+     "gaps": [
+      "G-06"
+     ]
+    },
+    {
+     "name": "date",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:126",
+     "gaps": [
+      "G-06"
+     ]
+    },
+    {
+     "name": "file",
+     "shown": "missing",
+     "changeable": "missing",
+     "evidence": "docs/specs/crm-spec.md:92; deal.html:126 shows no file",
+     "gaps": [
+      "G-06"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "note",
+   "name": "Note",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:86",
+   "fields": [
+    {
+     "name": "body",
+     "shown": "present",
+     "changeable": "missing",
+     "evidence": "mockups/deal.html:65-66",
+     "gaps": [
+      "G-19"
+     ]
+    },
+    {
+     "name": "author_and_date",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/deal.html:65",
+     "system_set": true
+    }
+   ]
+  },
+  {
+   "id": "file",
+   "name": "File",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:87",
+   "fields": [
+    {
+     "name": "file_name",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/deal.html:89-95"
+    },
+    {
+     "name": "from_and_date",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/deal.html:89-95",
+     "system_set": true
+    }
+   ]
+  },
+  {
+   "id": "task",
+   "name": "Task (read-only, from the task tracker)",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:86, docs/specs/crm-spec.md:332",
+   "fields": [
+    {
+     "name": "title_due_owner",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "mockups/person.html:107-108",
+     "system_set": true,
+     "gaps": [
+      "G-36"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saved_view",
+   "name": "Saved view",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:150, docs/specs/crm-spec.md:261",
+   "fields": [
+    {
+     "name": "name_filters_columns",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "mockups/CHECKS.md:28-34; briefs/S18-plan.md:160"
+    },
+    {
+     "name": "pinned_shared_default",
+     "shown": "present",
+     "changeable": "present",
+     "evidence": "briefs/S18-plan.md:160"
+    }
+   ]
+  },
+  {
+   "id": "custom_field",
+   "name": "Custom field (incl. roll-ups)",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:95, docs/specs/crm-spec.md:114",
+   "fields": [
+    {
+     "name": "label",
+     "shown": "present",
+     "changeable": "partial",
+     "evidence": "briefs/S18-plan.md:116 UI only adds",
+     "gaps": [
+      "G-15"
+     ]
+    },
+    {
+     "name": "dropdown_options",
+     "shown": "present",
+     "changeable": "partial",
+     "evidence": "briefs/S18-plan.md:116",
+     "gaps": [
+      "G-15"
+     ]
+    },
+    {
+     "name": "type",
+     "shown": "present",
+     "changeable": "not-needed",
+     "evidence": "briefs/S18-plan.md:116",
+     "system_set": true
+    }
+   ]
+  },
+  {
+   "id": "custom_type",
+   "name": "Custom record type",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:95",
+   "fields": [
+    {
+     "name": "name",
+     "shown": "unknown",
+     "changeable": "missing",
+     "evidence": "briefs/S18-plan.md:116 API only",
+     "gaps": [
+      "G-15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom_record",
+   "name": "Record of a custom type",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:95, docs/specs/crm-spec.md:149",
+   "fields": []
+  },
+  {
+   "id": "deal_settings",
+   "name": "Deal settings (stages, chance defaults, lost reasons, statuses, renewal days)",
+   "asked_for": "yes",
+   "evidence": "docs/specs/crm-spec.md:126, docs/specs/crm-spec.md:130, docs/specs/crm-spec.md:138",
+   "fields": [
+    {
+     "name": "stage_names_and_order",
+     "shown": "missing",
+     "changeable": "missing",
+     "evidence": "docs/specs/crm-spec.md:126; briefs/S18-plan.md:91 values live in the copy file",
+     "gaps": [
+      "G-16"
+     ]
+    },
+    {
+     "name": "chance_defaults",
+     "shown": "missing",
+     "changeable": "missing",
+     "evidence": "docs/specs/crm-spec.md:130",
+     "gaps": [
+      "G-16"
+     ]
+    },
+    {
+     "name": "renewal_notice_days",
+     "shown": "missing",
+     "changeable": "missing",
+     "evidence": "docs/specs/crm-spec.md:138",
+     "gaps": [
+      "G-16"
+     ]
+    },
+    {
+     "name": "lost_reasons_statuses_roles",
+     "shown": "missing",
+     "changeable": "missing",
+     "evidence": "briefs/S18-plan.md:30, briefs/S18-plan.md:91",
+     "gaps": [
+      "G-16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tag",
+   "name": "Tag",
+   "asked_for": "no",
+   "evidence": "briefs/S18-plan.md:91 (`tags` table); no line in the spec",
+   "fields": []
+  }
+ ],
+ "connections": [
+  {
+   "id": "C1",
+   "from": "person",
+   "to": "company",
+   "label": "works at (primary and other companies)",
+   "make": "partial",
+   "see_from_a": "present",
+   "see_from_b": "present",
+   "undo": "partial",
+   "evidence": "docs/specs/crm-spec.md:103; mockups/person.html:33, company.html:95-99; briefs/S18-plan.md:91",
+   "gaps": [
+    "G-21"
+   ]
+  },
+  {
+   "id": "C2",
+   "from": "deal",
+   "to": "company",
+   "label": "is for",
+   "make": "partial",
+   "see_from_a": "present",
+   "see_from_b": "present",
+   "undo": "partial",
+   "evidence": "mockups/deal.html:44, company.html:83-86; change only through an edit nobody builds",
+   "gaps": [
+    "G-08"
+   ]
+  },
+  {
+   "id": "C3",
+   "from": "deal",
+   "to": "person",
+   "label": "people on the deal, with buying role",
+   "make": "missing",
+   "see_from_a": "present",
+   "see_from_b": "present",
+   "undo": "missing",
+   "evidence": "mockups/deal.html:120-124, person.html:101-104; briefs/S18-plan.md:91 contacts_deals; briefs/S18-plan.md:149 view only",
+   "gaps": [
+    "G-04"
+   ]
+  },
+  {
+   "id": "C4",
+   "from": "proposal",
+   "to": "deal",
+   "label": "version of",
+   "make": "missing",
+   "see_from_a": "missing",
+   "see_from_b": "present",
+   "undo": "missing",
+   "evidence": "docs/specs/crm-spec.md:92; briefs/S18-plan.md:149 view only on the deal",
+   "gaps": [
+    "G-06"
+   ]
+  },
+  {
+   "id": "C5",
+   "from": "list",
+   "to": "person",
+   "label": "members",
+   "make": "missing",
+   "see_from_a": "missing",
+   "see_from_b": "missing",
+   "undo": "missing",
+   "evidence": "docs/specs/crm-spec.md:93; briefs/S18-plan.md:91 contacts_lists; no control on any mockup or PR",
+   "gaps": [
+    "G-03"
+   ]
+  },
+  {
+   "id": "C6",
+   "from": "event",
+   "to": "person",
+   "label": "people met there",
+   "make": "missing",
+   "see_from_a": "missing",
+   "see_from_b": "missing",
+   "undo": "missing",
+   "evidence": "docs/specs/crm-spec.md:91; briefs/S18-plan.md:91 contacts_events; no control on any mockup or PR",
+   "gaps": [
+    "G-05"
+   ]
+  },
+  {
+   "id": "C7",
+   "from": "event",
+   "to": "deal",
+   "label": "deals that came from it",
+   "make": "missing",
+   "see_from_a": "missing",
+   "see_from_b": "missing",
+   "undo": "missing",
+   "evidence": "docs/specs/crm-spec.md:91; briefs/S18-plan.md:91 deals_events",
+   "gaps": [
+    "G-05"
+   ]
+  },
+  {
+   "id": "C8",
+   "from": "note",
+   "to": "deal",
+   "label": "note on",
+   "make": "present",
+   "see_from_a": "present",
+   "see_from_b": "present",
+   "undo": "missing",
+   "evidence": "briefs/S18-plan.md:151; mockups/deal.html:52",
+   "gaps": [
+    "G-19"
+   ]
+  },
+  {
+   "id": "C9",
+   "from": "note",
+   "to": "person",
+   "label": "note on",
+   "make": "present",
+   "see_from_a": "present",
+   "see_from_b": "present",
+   "undo": "missing",
+   "evidence": "briefs/S18-plan.md:151; mockups/person.html:83",
+   "gaps": [
+    "G-19"
+   ]
+  },
+  {
+   "id": "C10",
+   "from": "note",
+   "to": "company",
+   "label": "note on",
+   "make": "present",
+   "see_from_a": "present",
+   "see_from_b": "present",
+   "undo": "missing",
+   "evidence": "briefs/S18-plan.md:151; mockups/company.html:68",
+   "gaps": [
+    "G-19"
+   ]
+  },
+  {
+   "id": "C11",
+   "from": "file",
+   "to": "deal",
+   "label": "file on",
+   "make": "present",
+   "see_from_a": "present",
+   "see_from_b": "present",
+   "undo": "missing",
+   "evidence": "briefs/S18-plan.md:147; mockups/deal.html:86-97",
+   "gaps": [
+    "G-19"
+   ]
+  },
+  {
+   "id": "C12",
+   "from": "file",
+   "to": "person",
+   "label": "file on",
+   "make": "present",
+   "see_from_a": "present",
+   "see_from_b": "present",
+   "undo": "missing",
+   "evidence": "briefs/S18-plan.md:147; mockups/person.html:90-96",
+   "gaps": [
+    "G-19"
+   ]
+  },
+  {
+   "id": "C13",
+   "from": "file",
+   "to": "company",
+   "label": "file on",
+   "make": "present",
+   "see_from_a": "present",
+   "see_from_b": "present",
+   "undo": "missing",
+   "evidence": "briefs/S18-plan.md:147; mockups/company.html:72-79",
+   "gaps": [
+    "G-19"
+   ]
+  },
+  {
+   "id": "C14",
+   "from": "task",
+   "to": "person",
+   "label": "task about (read-only)",
+   "make": "not-needed",
+   "see_from_a": "not-needed",
+   "see_from_b": "present",
+   "undo": "not-needed",
+   "evidence": "docs/specs/crm-spec.md:86; mockups/person.html:105-110; briefs/S18-plan.md:148"
+  },
+  {
+   "id": "C15",
+   "from": "deal",
+   "to": "person",
+   "label": "referred by",
+   "make": "missing",
+   "see_from_a": "missing",
+   "see_from_b": "missing",
+   "undo": "missing",
+   "evidence": "docs/specs/crm-spec.md:97; briefs/S18-plan.md:91 referred_by_contact_id; not on deal.html; no list of referrals on the person",
+   "gaps": [
+    "G-23"
+   ]
+  },
+  {
+   "id": "C16",
+   "from": "person",
+   "to": "person",
+   "label": "referred by",
+   "make": "partial",
+   "see_from_a": "present",
+   "see_from_b": "missing",
+   "undo": "partial",
+   "evidence": "docs/specs/crm-spec.md:103; mockups/person.html:44; nothing shows who a person referred",
+   "gaps": [
+    "G-08"
+   ]
+  },
+  {
+   "id": "C17",
+   "from": "proposal",
+   "to": "file",
+   "label": "the version's file",
+   "make": "missing",
+   "see_from_a": "missing",
+   "see_from_b": "missing",
+   "undo": "missing",
+   "evidence": "docs/specs/crm-spec.md:92",
+   "gaps": [
+    "G-06"
+   ]
+  }
+ ],
+ "screens": [
+  {
+   "id": "deals_board",
+   "name": "Deals board",
+   "thing": "deal",
+   "entry": true,
+   "in_menu": true,
+   "menu_asked_for": "yes",
+   "asked_for": "yes",
+   "in_mockups": true,
+   "plan_piece": [
+    "P5"
+   ],
+   "leads_to": [
+    "deal_page",
+    "view_menu",
+    "lost_prompt",
+    "new_record_form",
+    "csv_import"
+   ],
+   "evidence": "mockups/deals.html; docs/specs/crm-spec.md:246"
+  },
+  {
+   "id": "deals_table",
+   "name": "Deals table (Board/Table switch)",
+   "thing": "deal",
+   "reached_from": [
+    "deals_board"
+   ],
+   "leads_to": [
+    "deal_page"
+   ],
+   "asked_for": "yes",
+   "in_mockups": false,
+   "plan_piece": [
+    "P5"
+   ],
+   "evidence": "mockups/deals.html:68 (switch drawn, table not drawn); briefs/S18-plan.md:134"
+  },
+  {
+   "id": "people_table",
+   "name": "People table",
+   "thing": "person",
+   "entry": true,
+   "in_menu": true,
+   "menu_asked_for": "yes",
+   "asked_for": "yes",
+   "in_mockups": true,
+   "plan_piece": [
+    "P4"
+   ],
+   "leads_to": [
+    "person_page",
+    "company_page",
+    "view_menu",
+    "new_record_form",
+    "csv_import"
+   ],
+   "evidence": "mockups/people.html"
+  },
+  {
+   "id": "companies_table",
+   "name": "Companies table",
+   "thing": "company",
+   "entry": true,
+   "in_menu": true,
+   "menu_asked_for": "yes",
+   "asked_for": "yes",
+   "in_mockups": true,
+   "plan_piece": [
+    "P4"
+   ],
+   "leads_to": [
+    "company_page",
+    "view_menu",
+    "new_record_form",
+    "csv_import"
+   ],
+   "evidence": "mockups/people.html#companies"
+  },
+  {
+   "id": "person_page",
+   "name": "Person record",
+   "thing": "person",
+   "reached_from": [
+    "people_table",
+    "company_page",
+    "deal_page",
+    "cmdk"
+   ],
+   "leads_to": [
+    "company_page",
+    "deal_page"
+   ],
+   "asked_for": "yes",
+   "in_mockups": true,
+   "plan_piece": [
+    "P6"
+   ],
+   "evidence": "mockups/person.html"
+  },
+  {
+   "id": "company_page",
+   "name": "Company record",
+   "thing": "company",
+   "reached_from": [
+    "companies_table",
+    "person_page",
+    "deal_page",
+    "cmdk"
+   ],
+   "leads_to": [
+    "person_page",
+    "deal_page"
+   ],
+   "asked_for": "yes",
+   "in_mockups": true,
+   "plan_piece": [
+    "P6"
+   ],
+   "evidence": "mockups/company.html"
+  },
+  {
+   "id": "deal_page",
+   "name": "Deal page",
+   "thing": "deal",
+   "reached_from": [
+    "deals_board",
+    "person_page",
+    "company_page",
+    "cmdk"
+   ],
+   "leads_to": [
+    "company_page",
+    "person_page",
+    "deals_board"
+   ],
+   "asked_for": "yes",
+   "in_mockups": true,
+   "plan_piece": [
+    "P6"
+   ],
+   "evidence": "mockups/deal.html"
+  },
+  {
+   "id": "generic_tables",
+   "name": "Generic tables: partners, events, proposals, lists, custom types",
+   "entry": true,
+   "in_menu": true,
+   "menu_asked_for": "unclear",
+   "asked_for": "yes",
+   "in_mockups": false,
+   "plan_piece": [
+    "P4"
+   ],
+   "leads_to": [
+    "other_record_page"
+   ],
+   "evidence": "briefs/S18-plan.md:125; docs/specs/crm-spec.md:149"
+  },
+  {
+   "id": "other_record_page",
+   "name": "Record page for a partner, event, proposal, list or custom record",
+   "reached_from": [
+    "generic_tables",
+    "cmdk"
+   ],
+   "end": true,
+   "asked_for": "yes",
+   "in_mockups": false,
+   "evidence": "No mockup and no PR; docs/specs/crm-spec.md:149, docs/specs/crm-spec.md:151"
+  },
+  {
+   "id": "view_menu",
+   "name": "Area views list (Deal / People / Company views)",
+   "thing": "saved_view",
+   "reached_from": [
+    "deals_board",
+    "people_table",
+    "companies_table"
+   ],
+   "leads_to": [
+    "deals_board",
+    "people_table",
+    "companies_table"
+   ],
+   "asked_for": "yes",
+   "in_mockups": true,
+   "plan_piece": [
+    "P7"
+   ],
+   "evidence": "mockups/assets/views.js; CHECKS.md:28-34"
+  },
+  {
+   "id": "settings_fields",
+   "name": "Settings → Fields",
+   "thing": "custom_field",
+   "entry": true,
+   "in_menu": true,
+   "menu_asked_for": "yes",
+   "asked_for": "yes",
+   "in_mockups": false,
+   "plan_piece": [
+    "P3"
+   ],
+   "end": true,
+   "evidence": "briefs/S18-plan.md:116; Settings in sidebar mockups/assets/shell.js:61; docs/specs/crm-spec.md:260"
+  },
+  {
+   "id": "deal_settings_screen",
+   "name": "Settings → Deal stages and defaults",
+   "thing": "deal_settings",
+   "reached_from": [
+    "settings_fields"
+   ],
+   "end": true,
+   "asked_for": "yes",
+   "in_mockups": false,
+   "evidence": "docs/specs/crm-spec.md:126; no PR builds it"
+  },
+  {
+   "id": "cmdk",
+   "name": "Cmd-K search",
+   "entry": true,
+   "in_menu": true,
+   "menu_asked_for": "yes",
+   "asked_for": "yes",
+   "in_mockups": false,
+   "plan_piece": [
+    "P8"
+   ],
+   "leads_to": [
+    "person_page",
+    "company_page",
+    "deal_page",
+    "other_record_page"
+   ],
+   "evidence": "mockups/assets/shell.js:58 (Search ⌘K button; results not drawn); briefs/S18-plan.md:169"
+  },
+  {
+   "id": "calendar_view",
+   "name": "Calendar view",
+   "thing": "deal",
+   "asked_for": "yes",
+   "in_mockups": false,
+   "plan_piece": [
+    "P8"
+   ],
+   "leads_to": [
+    "deal_page"
+   ],
+   "evidence": "docs/specs/crm-spec.md:153; briefs/S18-plan.md:169"
+  },
+  {
+   "id": "renewals_view",
+   "name": "Renewals view",
+   "thing": "deal",
+   "asked_for": "yes",
+   "in_mockups": false,
+   "plan_piece": [
+    "P8"
+   ],
+   "leads_to": [
+    "deal_page"
+   ],
+   "evidence": "docs/specs/crm-spec.md:154; briefs/S18-plan.md:169"
+  },
+  {
+   "id": "report_view",
+   "name": "Report view (table as chart)",
+   "end": true,
+   "asked_for": "yes",
+   "in_mockups": false,
+   "plan_piece": [
+    "P8"
+   ],
+   "evidence": "docs/specs/crm-spec.md:116; briefs/S18-plan.md:169; entry control not named"
+  },
+  {
+   "id": "csv_import",
+   "name": "CSV import with preview",
+   "reached_from": [
+    "people_table",
+    "deals_board",
+    "companies_table"
+   ],
+   "end": true,
+   "asked_for": "yes",
+   "in_mockups": false,
+   "plan_piece": [
+    "P9"
+   ],
+   "evidence": "briefs/S18-plan.md:178; Import buttons mockups/people.html:51, deals.html:55"
+  },
+  {
+   "id": "lost_prompt",
+   "name": "Lost-reason prompt on drop",
+   "thing": "deal",
+   "reached_from": [
+    "deals_board"
+   ],
+   "leads_to": [
+    "deals_board"
+   ],
+   "asked_for": "yes",
+   "in_mockups": false,
+   "plan_piece": [
+    "P5"
+   ],
+   "evidence": "mockups/deals.html:82 (described, not drawn); briefs/S18-plan.md:134"
+  },
+  {
+   "id": "new_record_form",
+   "name": "New person / company / deal form",
+   "reached_from": [
+    "people_table",
+    "companies_table",
+    "deals_board"
+   ],
+   "end": true,
+   "asked_for": "yes",
+   "in_mockups": false,
+   "evidence": "mockups/people.html:53 'New person' (no destination), deals.html:57 'New deal' links to an existing deal; no PR"
+  },
+  {
+   "id": "trash",
+   "name": "Trash (deleted records, 30 days)",
+   "end": true,
+   "asked_for": "yes",
+   "in_mockups": false,
+   "evidence": "docs/specs/crm-spec.md:217; no mockup, no PR"
+  }
+ ],
+ "actions": [
+  {
+   "id": "A01",
+   "thing": "person",
+   "action": "create",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "people_table",
+   "control": "New person button (people.html:53) and form",
+   "lands_on": "person_page",
+   "evidence": "mockups/people.html:53 (no form drawn); briefs/S18-plan.md:125 PR 4 parts list has no New person",
+   "gaps": [
+    "G-01"
+   ]
+  },
+  {
+   "id": "A02",
+   "thing": "person",
+   "action": "view list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "people_table",
+   "control": "People in sidebar",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A03",
+   "thing": "person",
+   "action": "view one",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "person_page",
+   "control": "Name link in table row",
+   "evidence": "mockups/people.html:103; CHECKS.md:43; briefs/S18-plan.md:125 link not listed",
+   "plan_piece": [
+    "P6"
+   ],
+   "requires": [
+    "A02"
+   ],
+   "gaps": [
+    "G-07"
+   ]
+  },
+  {
+   "id": "A04",
+   "thing": "person",
+   "action": "edit",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "people_table",
+   "control": "Edit in place (table); Edit button on page not planned",
+   "evidence": "briefs/S18-plan.md:125; mockups/person.html:20 Edit; briefs/S18-plan.md:143 parts list has no Edit",
+   "plan_piece": [
+    "P4"
+   ],
+   "gaps": [
+    "G-08"
+   ]
+  },
+  {
+   "id": "A05",
+   "thing": "person",
+   "action": "delete",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "people_table",
+   "control": "Bulk bar Delete",
+   "evidence": "mockups/CHECKS.md:42; briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ],
+   "effects": [
+    "Removes the person from deals, lists and events (join rows go to trash with them, briefs/S18-plan.md:91)"
+   ]
+  },
+  {
+   "id": "A06",
+   "thing": "person",
+   "action": "restore",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "trash",
+   "control": "Restore in Trash",
+   "evidence": "docs/specs/crm-spec.md:217; briefs/S18-plan.md:92 restore only by API call",
+   "gaps": [
+    "G-11"
+   ]
+  },
+  {
+   "id": "A07",
+   "thing": "person",
+   "action": "find",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "people_table",
+   "control": "Search, filter chips, sort; Cmd-K",
+   "evidence": "briefs/S18-plan.md:125, briefs/S18-plan.md:169",
+   "plan_piece": [
+    "P4",
+    "P8"
+   ]
+  },
+  {
+   "id": "A08",
+   "thing": "person",
+   "action": "bulk",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "people_table",
+   "control": "Bulk-action bar",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A09",
+   "thing": "person",
+   "action": "export",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "people_table",
+   "control": "Export (selected rows only in PR 4); toolbar Export unassigned",
+   "evidence": "briefs/S18-plan.md:125, briefs/S18-plan.md:178",
+   "plan_piece": [
+    "P4",
+    "P9"
+   ],
+   "gaps": [
+    "G-18"
+   ]
+  },
+  {
+   "id": "A10",
+   "thing": "person",
+   "action": "import",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "csv_import",
+   "control": "Import CSV button (people.html:51) not in PR 4's list",
+   "evidence": "briefs/S18-plan.md:178",
+   "plan_piece": [
+    "P9"
+   ],
+   "gaps": [
+    "G-18"
+   ]
+  },
+  {
+   "id": "A11",
+   "thing": "person",
+   "action": "history",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "person_page",
+   "control": "History tab with Restore",
+   "evidence": "docs/specs/crm-spec.md:216; mockups/person.html:71 (Activity and Files only)",
+   "plan_piece": [
+    "P6"
+   ],
+   "gaps": [
+    "G-33"
+   ]
+  },
+  {
+   "id": "A12",
+   "thing": "person",
+   "action": "merge",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "undecided",
+   "status": "missing",
+   "screen": "person_page",
+   "evidence": "docs/specs/crm-spec.md:57 (merge in S9's list)",
+   "gaps": [
+    "G-34"
+   ]
+  },
+  {
+   "id": "A13",
+   "thing": "person",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "target": "company",
+   "screen": "people_table",
+   "control": "Company cell (primary only)",
+   "evidence": "briefs/S18-plan.md:125; mockups/person.html:33",
+   "plan_piece": [
+    "P4"
+   ],
+   "gaps": [
+    "G-21"
+   ]
+  },
+  {
+   "id": "A14",
+   "thing": "person",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "target": "person",
+   "screen": "person_page",
+   "control": "Referred by",
+   "evidence": "mockups/person.html:44",
+   "plan_piece": [
+    "P4"
+   ],
+   "gaps": [
+    "G-08"
+   ]
+  },
+  {
+   "id": "A15",
+   "thing": "company",
+   "action": "create",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "companies_table",
+   "control": "New company button and form",
+   "lands_on": "company_page",
+   "evidence": "mockups/people.html:121 'New company' (no form); briefs/S18-plan.md:125",
+   "gaps": [
+    "G-01"
+   ]
+  },
+  {
+   "id": "A16",
+   "thing": "company",
+   "action": "view list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "companies_table",
+   "control": "Companies in sidebar",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A17",
+   "thing": "company",
+   "action": "view one",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "company_page",
+   "control": "Name link",
+   "evidence": "mockups/people.html:113; briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P6"
+   ],
+   "requires": [
+    "A16"
+   ],
+   "gaps": [
+    "G-07"
+   ]
+  },
+  {
+   "id": "A18",
+   "thing": "company",
+   "action": "edit",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "companies_table",
+   "control": "Edit in place; page Edit not planned",
+   "evidence": "mockups/company.html:20; briefs/S18-plan.md:143",
+   "plan_piece": [
+    "P4"
+   ],
+   "gaps": [
+    "G-08"
+   ]
+  },
+  {
+   "id": "A19",
+   "thing": "company",
+   "action": "delete",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "companies_table",
+   "control": "Bulk bar Delete",
+   "evidence": "briefs/S18-plan.md:125; briefs/S18-plan.md:92",
+   "plan_piece": [
+    "P4"
+   ],
+   "effects": [
+    "Trashes the company's people, deals and notes with it (briefs/S18-plan.md:92)"
+   ],
+   "gaps": [
+    "G-12"
+   ]
+  },
+  {
+   "id": "A20",
+   "thing": "company",
+   "action": "restore",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "trash",
+   "control": "Restore in Trash",
+   "evidence": "docs/specs/crm-spec.md:217",
+   "gaps": [
+    "G-11"
+   ]
+  },
+  {
+   "id": "A21",
+   "thing": "company",
+   "action": "history",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "company_page",
+   "control": "History tab",
+   "evidence": "mockups/company.html:55 (no History tab)",
+   "plan_piece": [
+    "P6"
+   ],
+   "gaps": [
+    "G-33"
+   ]
+  },
+  {
+   "id": "A22",
+   "thing": "company",
+   "action": "export",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "companies_table",
+   "control": "Export",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4",
+    "P9"
+   ],
+   "gaps": [
+    "G-18"
+   ]
+  },
+  {
+   "id": "A23",
+   "thing": "company",
+   "action": "merge",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "undecided",
+   "status": "missing",
+   "evidence": "docs/specs/crm-spec.md:57",
+   "gaps": [
+    "G-34"
+   ]
+  },
+  {
+   "id": "A24",
+   "thing": "deal",
+   "action": "create",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deals_board",
+   "control": "New deal button and lane '+ Add deal'",
+   "lands_on": "deal_page",
+   "evidence": "mockups/deals.html:57 (links to an existing deal), deals.html:132; briefs/S18-plan.md:134 PR 5 list has neither",
+   "requires": [
+    "A15"
+   ],
+   "gaps": [
+    "G-01"
+   ]
+  },
+  {
+   "id": "A25",
+   "thing": "deal",
+   "action": "view list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "deals_board",
+   "control": "Deals in sidebar",
+   "evidence": "briefs/S18-plan.md:134",
+   "plan_piece": [
+    "P5"
+   ]
+  },
+  {
+   "id": "A26",
+   "thing": "deal",
+   "action": "view list (table)",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "deals_table",
+   "control": "Board/Table switch",
+   "evidence": "briefs/S18-plan.md:134 switch; briefs/S18-plan.md:125 generic table excludes deals",
+   "plan_piece": [
+    "P5"
+   ],
+   "gaps": [
+    "G-10"
+   ]
+  },
+  {
+   "id": "A27",
+   "thing": "deal",
+   "action": "view one",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "deal_page",
+   "control": "Card click",
+   "evidence": "mockups/index.html:47; briefs/S18-plan.md:134 not listed",
+   "plan_piece": [
+    "P6"
+   ],
+   "requires": [
+    "A25"
+   ],
+   "gaps": [
+    "G-07"
+   ]
+  },
+  {
+   "id": "A28",
+   "thing": "deal",
+   "action": "edit",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deal_page",
+   "control": "Edit deal button (deal.html:101); deals table cells",
+   "evidence": "mockups/deal.html:101; briefs/S18-plan.md:143 PR 6 parts have no Edit; deals table has no piece",
+   "plan_piece": [
+    "P6"
+   ],
+   "requires": [
+    "A27"
+   ],
+   "gaps": [
+    "G-08",
+    "G-10"
+   ]
+  },
+  {
+   "id": "A29",
+   "thing": "deal",
+   "action": "change status",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "deals_board",
+   "control": "Drag card; stage dropdown on deal page not planned",
+   "evidence": "briefs/S18-plan.md:134; mockups/deal.html:45 stage dropdown; CHECKS.md:63",
+   "plan_piece": [
+    "P2",
+    "P5"
+   ],
+   "effects": [
+    "In their court since, chance, close date, lost-at stage and company status change by rule (briefs/S18-plan.md:100-briefs/S18-plan.md:106)"
+   ],
+   "gaps": [
+    "G-08",
+    "G-13"
+   ]
+  },
+  {
+   "id": "A30",
+   "thing": "deal",
+   "action": "mark lost",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "lost_prompt",
+   "control": "Drop into Closed Lost, pick reason",
+   "evidence": "briefs/S18-plan.md:134, briefs/S18-plan.md:102",
+   "plan_piece": [
+    "P2",
+    "P5"
+   ],
+   "gaps": [
+    "G-37"
+   ]
+  },
+  {
+   "id": "A31",
+   "thing": "deal",
+   "action": "delete",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deals_table",
+   "control": "Bulk Delete in deals table; Delete on deal page",
+   "evidence": "No delete on deals.html or deal.html; deals table has no piece",
+   "gaps": [
+    "G-10"
+   ]
+  },
+  {
+   "id": "A32",
+   "thing": "deal",
+   "action": "restore",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "trash",
+   "control": "Restore in Trash",
+   "evidence": "docs/specs/crm-spec.md:217",
+   "gaps": [
+    "G-11"
+   ]
+  },
+  {
+   "id": "A33",
+   "thing": "deal",
+   "action": "history",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "deal_page",
+   "control": "History tab, Restore per row",
+   "evidence": "briefs/S18-plan.md:146; mockups/deal.html:71-83",
+   "plan_piece": [
+    "P6"
+   ],
+   "gaps": [
+    "G-13"
+   ]
+  },
+  {
+   "id": "A34",
+   "thing": "deal",
+   "action": "find",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "deals_board",
+   "control": "Board filters; Cmd-K",
+   "evidence": "briefs/S18-plan.md:134, briefs/S18-plan.md:169",
+   "plan_piece": [
+    "P5",
+    "P8"
+   ]
+  },
+  {
+   "id": "A35",
+   "thing": "deal",
+   "action": "export",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deals_board",
+   "control": "Export button (deals.html:56)",
+   "evidence": "mockups/deals.html:55-56; briefs/S18-plan.md:134 not listed",
+   "gaps": [
+    "G-18"
+   ]
+  },
+  {
+   "id": "A36",
+   "thing": "deal",
+   "action": "view calendar",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "calendar_view",
+   "control": "none named",
+   "evidence": "briefs/S18-plan.md:169",
+   "plan_piece": [
+    "P8"
+   ],
+   "gaps": [
+    "G-17"
+   ]
+  },
+  {
+   "id": "A37",
+   "thing": "deal",
+   "action": "view renewals",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "renewals_view",
+   "control": "none named",
+   "evidence": "briefs/S18-plan.md:169",
+   "plan_piece": [
+    "P8"
+   ],
+   "gaps": [
+    "G-17"
+   ]
+  },
+  {
+   "id": "A38",
+   "thing": "deal",
+   "action": "view as chart",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "report_view",
+   "control": "none named",
+   "evidence": "docs/specs/crm-spec.md:116; briefs/S18-plan.md:169",
+   "plan_piece": [
+    "P8"
+   ],
+   "gaps": [
+    "G-17"
+   ]
+  },
+  {
+   "id": "A39",
+   "thing": "deal",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "target": "company",
+   "screen": "deal_page",
+   "control": "Company chosen at create; change via edit",
+   "evidence": "mockups/deal.html:44",
+   "plan_piece": [
+    "P1"
+   ],
+   "gaps": [
+    "G-08"
+   ]
+  },
+  {
+   "id": "A40",
+   "thing": "deal",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "target": "person",
+   "screen": "deal_page",
+   "control": "Add person with buying role",
+   "evidence": "mockups/deal.html:120-124 (view only); briefs/S18-plan.md:149",
+   "gaps": [
+    "G-04"
+   ]
+  },
+  {
+   "id": "A41",
+   "thing": "deal",
+   "action": "see links",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "target": "person",
+   "screen": "deal_page",
+   "control": "Referred by on deal page",
+   "evidence": "briefs/S18-plan.md:91 referred_by_contact_id",
+   "gaps": [
+    "G-23"
+   ]
+  },
+  {
+   "id": "A42",
+   "thing": "deal",
+   "action": "edit chance override",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deal_page",
+   "control": "Reset to stage default",
+   "evidence": "mockups/deal.html:105; briefs/S18-plan.md:103",
+   "gaps": [
+    "G-35"
+   ]
+  },
+  {
+   "id": "A43",
+   "thing": "partner",
+   "action": "create",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "generic_tables",
+   "control": "New partner",
+   "evidence": "briefs/S18-plan.md:125 generic table: no New",
+   "gaps": [
+    "G-02"
+   ]
+  },
+  {
+   "id": "A44",
+   "thing": "partner",
+   "action": "view list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Sidebar link",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A45",
+   "thing": "partner",
+   "action": "view one",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "other_record_page",
+   "control": "Row opens record",
+   "evidence": "briefs/S18-plan.md:143 PR 6 builds person, company and deal pages only",
+   "gaps": [
+    "G-02"
+   ]
+  },
+  {
+   "id": "A46",
+   "thing": "partner",
+   "action": "edit",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Edit in place",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A47",
+   "thing": "partner",
+   "action": "delete",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Bulk Delete",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A48",
+   "thing": "partner",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "undecided",
+   "status": "missing",
+   "target": "deal",
+   "screen": "other_record_page",
+   "control": "Referred in / referred out deals",
+   "evidence": "docs/specs/crm-spec.md:90",
+   "gaps": [
+    "G-25"
+   ]
+  },
+  {
+   "id": "A49",
+   "thing": "event",
+   "action": "create",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "generic_tables",
+   "control": "New event",
+   "evidence": "briefs/S18-plan.md:125",
+   "gaps": [
+    "G-02"
+   ]
+  },
+  {
+   "id": "A50",
+   "thing": "event",
+   "action": "view list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Sidebar link",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A51",
+   "thing": "event",
+   "action": "view one",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "other_record_page",
+   "control": "Row opens record",
+   "evidence": "briefs/S18-plan.md:143",
+   "gaps": [
+    "G-02"
+   ]
+  },
+  {
+   "id": "A52",
+   "thing": "event",
+   "action": "edit",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Edit in place",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A53",
+   "thing": "event",
+   "action": "delete",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Bulk Delete",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A54",
+   "thing": "event",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "target": "person",
+   "screen": "other_record_page",
+   "control": "Add people met there",
+   "evidence": "docs/specs/crm-spec.md:91; briefs/S18-plan.md:91 contacts_events",
+   "requires": [
+    "A49"
+   ],
+   "gaps": [
+    "G-05"
+   ]
+  },
+  {
+   "id": "A55",
+   "thing": "event",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "target": "deal",
+   "screen": "other_record_page",
+   "control": "Add deals that came from it",
+   "evidence": "docs/specs/crm-spec.md:91; briefs/S18-plan.md:91 deals_events",
+   "requires": [
+    "A49"
+   ],
+   "gaps": [
+    "G-05"
+   ]
+  },
+  {
+   "id": "A56",
+   "thing": "proposal",
+   "action": "create",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deal_page",
+   "control": "Add version in Proposals panel",
+   "evidence": "mockups/deal.html:125-126 (view only); briefs/S18-plan.md:149",
+   "requires": [
+    "A27"
+   ],
+   "gaps": [
+    "G-06"
+   ]
+  },
+  {
+   "id": "A57",
+   "thing": "proposal",
+   "action": "view list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "deal_page",
+   "control": "Proposals panel; generic table",
+   "evidence": "briefs/S18-plan.md:149, briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4",
+    "P6"
+   ]
+  },
+  {
+   "id": "A58",
+   "thing": "proposal",
+   "action": "view one",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deal_page",
+   "control": "Open a version and its file",
+   "evidence": "mockups/deal.html:126 (plain text)",
+   "gaps": [
+    "G-06"
+   ]
+  },
+  {
+   "id": "A59",
+   "thing": "proposal",
+   "action": "edit",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Edit in place in generic table",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A60",
+   "thing": "proposal",
+   "action": "delete",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Bulk Delete",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A61",
+   "thing": "proposal",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "target": "deal",
+   "screen": "deal_page",
+   "control": "Version belongs to the deal",
+   "evidence": "docs/specs/crm-spec.md:92",
+   "gaps": [
+    "G-06"
+   ]
+  },
+  {
+   "id": "A62",
+   "thing": "proposal",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "target": "file",
+   "screen": "deal_page",
+   "control": "Pick the version's file",
+   "evidence": "docs/specs/crm-spec.md:92",
+   "gaps": [
+    "G-06"
+   ]
+  },
+  {
+   "id": "A63",
+   "thing": "list",
+   "action": "create",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "generic_tables",
+   "control": "New list",
+   "evidence": "briefs/S18-plan.md:125",
+   "gaps": [
+    "G-02"
+   ]
+  },
+  {
+   "id": "A64",
+   "thing": "list",
+   "action": "create smart list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "people_table",
+   "control": "Save filter as a smart list",
+   "evidence": "docs/specs/crm-spec.md:93; briefs/S18-plan.md:91",
+   "gaps": [
+    "G-20"
+   ]
+  },
+  {
+   "id": "A65",
+   "thing": "list",
+   "action": "view list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Sidebar link",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A66",
+   "thing": "list",
+   "action": "view one",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "other_record_page",
+   "control": "Open list to see members",
+   "evidence": "briefs/S18-plan.md:143",
+   "gaps": [
+    "G-02"
+   ]
+  },
+  {
+   "id": "A67",
+   "thing": "list",
+   "action": "edit",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Rename in place",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A68",
+   "thing": "list",
+   "action": "delete",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Bulk Delete",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A69",
+   "thing": "list",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "target": "person",
+   "screen": "people_table",
+   "control": "Add to list / Remove from list",
+   "evidence": "mockups/people.html:127 ('Add to view', no Add to list); briefs/S18-plan.md:91 contacts_lists",
+   "requires": [
+    "A63"
+   ],
+   "gaps": [
+    "G-03"
+   ]
+  },
+  {
+   "id": "A70",
+   "thing": "person",
+   "action": "see links",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "target": "list",
+   "screen": "person_page",
+   "control": "Lists panel",
+   "evidence": "mockups/person.html:115 (ActiveCampaign panel, Stage 8)",
+   "gaps": [
+    "G-03"
+   ]
+  },
+  {
+   "id": "A71",
+   "thing": "note",
+   "action": "create",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "deal_page",
+   "control": "Add note form",
+   "evidence": "briefs/S18-plan.md:151",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "A72",
+   "thing": "note",
+   "action": "view list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "deal_page",
+   "control": "Timeline",
+   "evidence": "briefs/S18-plan.md:145",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "A73",
+   "thing": "note",
+   "action": "view one",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "no",
+   "status": "not-needed",
+   "reason": "Notes are read in full on the record timeline (docs/specs/crm-spec.md:151, deal.html:65-66)"
+  },
+  {
+   "id": "A74",
+   "thing": "note",
+   "action": "edit",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deal_page",
+   "control": "Edit on a note",
+   "evidence": "briefs/S18-plan.md:151 add only",
+   "gaps": [
+    "G-19"
+   ]
+  },
+  {
+   "id": "A75",
+   "thing": "note",
+   "action": "delete",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deal_page",
+   "control": "Delete on a note",
+   "evidence": "briefs/S18-plan.md:151 add only",
+   "gaps": [
+    "G-19"
+   ]
+  },
+  {
+   "id": "A76",
+   "thing": "note",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "target": "deal",
+   "screen": "deal_page",
+   "control": "Add note on the page",
+   "evidence": "briefs/S18-plan.md:151",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "A77",
+   "thing": "note",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "target": "person",
+   "screen": "person_page",
+   "control": "Add note on the page",
+   "evidence": "briefs/S18-plan.md:151",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "A78",
+   "thing": "note",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "target": "company",
+   "screen": "company_page",
+   "control": "Add note on the page",
+   "evidence": "briefs/S18-plan.md:151",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "A79",
+   "thing": "file",
+   "action": "create",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "deal_page",
+   "control": "Upload in Files tab",
+   "evidence": "briefs/S18-plan.md:147",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "A80",
+   "thing": "file",
+   "action": "view list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "deal_page",
+   "control": "Files tab",
+   "evidence": "briefs/S18-plan.md:147",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "A81",
+   "thing": "file",
+   "action": "view one",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "deal_page",
+   "control": "Download",
+   "evidence": "briefs/S18-plan.md:147",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "A82",
+   "thing": "file",
+   "action": "edit",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "no",
+   "status": "not-needed",
+   "reason": "Files are a dated trail of what was sent (docs/specs/crm-spec.md:187); marking Final is Stage 4 (docs/specs/crm-spec.md:296)"
+  },
+  {
+   "id": "A83",
+   "thing": "file",
+   "action": "delete",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deal_page",
+   "control": "Delete a file",
+   "evidence": "briefs/S18-plan.md:147 upload and download only",
+   "gaps": [
+    "G-19"
+   ]
+  },
+  {
+   "id": "A84",
+   "thing": "file",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "target": "deal",
+   "screen": "deal_page",
+   "control": "Upload on the page",
+   "evidence": "briefs/S18-plan.md:147",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "A85",
+   "thing": "file",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "target": "person",
+   "screen": "person_page",
+   "control": "Upload on the page",
+   "evidence": "briefs/S18-plan.md:147",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "A86",
+   "thing": "file",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "target": "company",
+   "screen": "company_page",
+   "control": "Upload on the page",
+   "evidence": "briefs/S18-plan.md:147",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "A87",
+   "thing": "task",
+   "action": "create",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "no",
+   "status": "not-needed",
+   "reason": "The CRM never creates or changes a task (docs/specs/crm-spec.md:86, docs/specs/crm-spec.md:332)"
+  },
+  {
+   "id": "A88",
+   "thing": "task",
+   "action": "edit",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "no",
+   "status": "not-needed",
+   "reason": "The CRM never creates or changes a task (docs/specs/crm-spec.md:86, docs/specs/crm-spec.md:332)"
+  },
+  {
+   "id": "A89",
+   "thing": "task",
+   "action": "delete",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "no",
+   "status": "not-needed",
+   "reason": "The CRM never creates or changes a task (docs/specs/crm-spec.md:86, docs/specs/crm-spec.md:332)"
+  },
+  {
+   "id": "A90",
+   "thing": "task",
+   "action": "view list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "person_page",
+   "control": "Tasks panel (read-only)",
+   "evidence": "briefs/S18-plan.md:148; mockups/person.html:105",
+   "plan_piece": [
+    "P6"
+   ],
+   "gaps": [
+    "G-36"
+   ]
+  },
+  {
+   "id": "A91",
+   "thing": "task",
+   "action": "view one",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "no",
+   "status": "not-needed",
+   "reason": "Tasks are opened in the task tracker (mockups/person.html:109)"
+  },
+  {
+   "id": "A92",
+   "thing": "task",
+   "action": "link",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "no",
+   "status": "not-needed",
+   "target": "person",
+   "reason": "Links are set by the task tracker, read-only here (docs/specs/crm-spec.md:86)"
+  },
+  {
+   "id": "A93",
+   "thing": "saved_view",
+   "action": "create",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "view_menu",
+   "control": "Save as new",
+   "evidence": "briefs/S18-plan.md:160; mockups/CHECKS.md:34",
+   "plan_piece": [
+    "P7"
+   ]
+  },
+  {
+   "id": "A94",
+   "thing": "saved_view",
+   "action": "view list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "view_menu",
+   "control": "Area views list",
+   "evidence": "briefs/S18-plan.md:160; mockups/CHECKS.md:34",
+   "plan_piece": [
+    "P7"
+   ]
+  },
+  {
+   "id": "A95",
+   "thing": "saved_view",
+   "action": "view one",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "view_menu",
+   "control": "Pinned tab",
+   "evidence": "briefs/S18-plan.md:160; mockups/CHECKS.md:34",
+   "plan_piece": [
+    "P7"
+   ]
+  },
+  {
+   "id": "A96",
+   "thing": "saved_view",
+   "action": "edit",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "view_menu",
+   "control": "Save view / Manage views",
+   "evidence": "briefs/S18-plan.md:160; mockups/CHECKS.md:34",
+   "plan_piece": [
+    "P7"
+   ]
+  },
+  {
+   "id": "A97",
+   "thing": "saved_view",
+   "action": "delete",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "view_menu",
+   "control": "Manage views",
+   "evidence": "briefs/S18-plan.md:160; mockups/CHECKS.md:34",
+   "plan_piece": [
+    "P7"
+   ]
+  },
+  {
+   "id": "A98",
+   "thing": "saved_view",
+   "action": "share",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "view_menu",
+   "control": "Share with the team; Admins set defaults",
+   "evidence": "briefs/S18-plan.md:160",
+   "plan_piece": [
+    "P7"
+   ]
+  },
+  {
+   "id": "A99",
+   "thing": "saved_view",
+   "action": "view list (other record types)",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "undecided",
+   "status": "missing",
+   "screen": "generic_tables",
+   "evidence": "docs/specs/crm-spec.md:150 per area Deals, People, Companies",
+   "gaps": [
+    "G-34"
+   ]
+  },
+  {
+   "id": "A100",
+   "thing": "custom_field",
+   "action": "create",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "settings_fields",
+   "control": "Add field",
+   "evidence": "briefs/S18-plan.md:116",
+   "plan_piece": [
+    "P3"
+   ],
+   "gaps": [
+    "G-29"
+   ]
+  },
+  {
+   "id": "A101",
+   "thing": "custom_field",
+   "action": "view list",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "settings_fields",
+   "control": "Fields list",
+   "evidence": "briefs/S18-plan.md:116",
+   "plan_piece": [
+    "P3"
+   ]
+  },
+  {
+   "id": "A102",
+   "thing": "custom_field",
+   "action": "view one",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "settings_fields",
+   "control": "Field row",
+   "evidence": "briefs/S18-plan.md:116",
+   "plan_piece": [
+    "P3"
+   ]
+  },
+  {
+   "id": "A103",
+   "thing": "custom_field",
+   "action": "edit",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "settings_fields",
+   "control": "Rename, change options",
+   "evidence": "briefs/S18-plan.md:116 API rename; UI only adds",
+   "plan_piece": [
+    "P3"
+   ],
+   "gaps": [
+    "G-15"
+   ]
+  },
+  {
+   "id": "A104",
+   "thing": "custom_field",
+   "action": "delete",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "settings_fields",
+   "control": "Trash field",
+   "evidence": "briefs/S18-plan.md:116",
+   "plan_piece": [
+    "P3"
+   ],
+   "gaps": [
+    "G-15"
+   ]
+  },
+  {
+   "id": "A105",
+   "thing": "custom_field",
+   "action": "restore",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "settings_fields",
+   "control": "Restore field",
+   "evidence": "briefs/S18-plan.md:116 restore brings values back (API)",
+   "plan_piece": [
+    "P3"
+   ],
+   "gaps": [
+    "G-15"
+   ]
+  },
+  {
+   "id": "A106",
+   "thing": "custom_field",
+   "action": "set value",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "deal_page",
+   "control": "Field on record and in table",
+   "evidence": "briefs/S18-plan.md:117",
+   "plan_piece": [
+    "P3",
+    "P6"
+   ]
+  },
+  {
+   "id": "A107",
+   "thing": "custom_type",
+   "action": "create",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "settings_fields",
+   "control": "Settings → Record types",
+   "evidence": "briefs/S18-plan.md:116 API create/rename/trash; UI only adds fields",
+   "plan_piece": [
+    "P3"
+   ],
+   "gaps": [
+    "G-15"
+   ]
+  },
+  {
+   "id": "A108",
+   "thing": "custom_type",
+   "action": "view list",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "settings_fields",
+   "control": "Settings → Record types",
+   "evidence": "briefs/S18-plan.md:116 API create/rename/trash; UI only adds fields",
+   "plan_piece": [
+    "P3"
+   ],
+   "gaps": [
+    "G-15"
+   ]
+  },
+  {
+   "id": "A109",
+   "thing": "custom_type",
+   "action": "view one",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "settings_fields",
+   "control": "Settings → Record types",
+   "evidence": "briefs/S18-plan.md:116 API create/rename/trash; UI only adds fields",
+   "plan_piece": [
+    "P3"
+   ],
+   "gaps": [
+    "G-15"
+   ]
+  },
+  {
+   "id": "A110",
+   "thing": "custom_type",
+   "action": "edit",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "settings_fields",
+   "control": "Settings → Record types",
+   "evidence": "briefs/S18-plan.md:116 API create/rename/trash; UI only adds fields",
+   "plan_piece": [
+    "P3"
+   ],
+   "gaps": [
+    "G-15"
+   ]
+  },
+  {
+   "id": "A111",
+   "thing": "custom_type",
+   "action": "delete",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "partial",
+   "screen": "settings_fields",
+   "control": "Settings → Record types",
+   "evidence": "briefs/S18-plan.md:116 API create/rename/trash; UI only adds fields",
+   "plan_piece": [
+    "P3"
+   ],
+   "gaps": [
+    "G-15"
+   ]
+  },
+  {
+   "id": "A112",
+   "thing": "custom_record",
+   "action": "create",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "generic_tables",
+   "control": "New <type>",
+   "evidence": "briefs/S18-plan.md:125",
+   "gaps": [
+    "G-02"
+   ]
+  },
+  {
+   "id": "A113",
+   "thing": "custom_record",
+   "action": "view list",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Sidebar link",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A114",
+   "thing": "custom_record",
+   "action": "view one",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "other_record_page",
+   "control": "Row opens record",
+   "evidence": "briefs/S18-plan.md:143",
+   "gaps": [
+    "G-02"
+   ]
+  },
+  {
+   "id": "A115",
+   "thing": "custom_record",
+   "action": "edit",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Edit in place",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A116",
+   "thing": "custom_record",
+   "action": "delete",
+   "users": [
+    "admin",
+    "member"
+   ],
+   "needed": "yes",
+   "status": "present",
+   "screen": "generic_tables",
+   "control": "Bulk Delete",
+   "evidence": "briefs/S18-plan.md:125",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "A117",
+   "thing": "deal_settings",
+   "action": "create",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deal_settings_screen",
+   "control": "Settings → Deals",
+   "evidence": "docs/specs/crm-spec.md:126; briefs/S18-plan.md:91 values in config/copies",
+   "gaps": [
+    "G-16"
+   ]
+  },
+  {
+   "id": "A118",
+   "thing": "deal_settings",
+   "action": "view list",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deal_settings_screen",
+   "control": "Settings → Deals",
+   "evidence": "docs/specs/crm-spec.md:126; briefs/S18-plan.md:91 values in config/copies",
+   "gaps": [
+    "G-16"
+   ]
+  },
+  {
+   "id": "A119",
+   "thing": "deal_settings",
+   "action": "edit",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deal_settings_screen",
+   "control": "Settings → Deals",
+   "evidence": "docs/specs/crm-spec.md:126; briefs/S18-plan.md:91 values in config/copies",
+   "gaps": [
+    "G-16"
+   ]
+  },
+  {
+   "id": "A120",
+   "thing": "deal_settings",
+   "action": "delete",
+   "users": [
+    "admin"
+   ],
+   "needed": "yes",
+   "status": "missing",
+   "screen": "deal_settings_screen",
+   "control": "Settings → Deals",
+   "evidence": "docs/specs/crm-spec.md:126; briefs/S18-plan.md:91 values in config/copies",
+   "gaps": [
+    "G-16"
+   ]
+  },
+  {
+   "id": "A121",
+   "thing": "deal_settings",
+   "action": "view one",
+   "users": [
+    "admin"
+   ],
+   "needed": "no",
+   "status": "not-needed",
+   "reason": "One settings page lists every value; no page per value is implied (docs/specs/crm-spec.md:126)"
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "user": "admin",
+   "title": "Add a new prospect after booking a first call",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "Open People",
+     "status": "present",
+     "screen": "people_table",
+     "action": "A02"
+    },
+    {
+     "id": "s2",
+     "label": "Click New person",
+     "status": "missing",
+     "action": "A01",
+     "gap": "G-01"
+    },
+    {
+     "id": "s3",
+     "label": "Type name and email; create the company inline",
+     "status": "missing",
+     "action": "A15",
+     "gap": "G-01"
+    },
+    {
+     "id": "s4",
+     "label": "Open the Deals board",
+     "status": "present",
+     "screen": "deals_board",
+     "action": "A25"
+    },
+    {
+     "id": "s5",
+     "label": "Click + Add deal in Discovery call scheduled",
+     "status": "missing",
+     "action": "A24",
+     "gap": "G-01"
+    },
+    {
+     "id": "s6",
+     "label": "Accept the suggested deal type",
+     "status": "missing",
+     "gap": "G-01",
+     "note": "PR 2 returns a suggestion through the API only (briefs/S18-plan.md:106)"
+    },
+    {
+     "id": "s7",
+     "label": "Add the person to the deal as Decision maker",
+     "status": "missing",
+     "action": "A40",
+     "gap": "G-04"
+    },
+    {
+     "id": "s8",
+     "label": "Open the new deal page",
+     "status": "partial",
+     "action": "A27",
+     "gap": "G-07"
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "user": "member",
+   "title": "Move deals forward and mark one lost",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "Open the Deals board",
+     "status": "present",
+     "screen": "deals_board",
+     "action": "A25"
+    },
+    {
+     "id": "s2",
+     "label": "Drag a card from Scoping to Proposal sent",
+     "status": "present",
+     "action": "A29"
+    },
+    {
+     "id": "s3",
+     "label": "Card shows In their court since today",
+     "status": "present"
+    },
+    {
+     "id": "s4",
+     "label": "Drag another card into Closed Lost",
+     "status": "present",
+     "action": "A30"
+    },
+    {
+     "id": "s5",
+     "label": "Pick a lost reason",
+     "status": "present",
+     "screen": "lost_prompt",
+     "next": [
+      "s6",
+      "s7",
+      "s8"
+     ],
+     "next_labels": {
+      "s6": "Reason picked",
+      "s7": "No reason given",
+      "s8": "Cancelled"
+     }
+    },
+    {
+     "id": "s6",
+     "label": "Card shows Lost at · reason",
+     "status": "present",
+     "next": []
+    },
+    {
+     "id": "s7",
+     "label": "Refused: plain message, prompt stays open",
+     "status": "partial",
+     "gap": "G-37",
+     "next": [
+      "s5"
+     ],
+     "note": "API refuses with validation_failed (briefs/S18-plan.md:109); UI message not specified"
+    },
+    {
+     "id": "s8",
+     "label": "Card goes back to its old lane",
+     "status": "missing",
+     "gap": "G-37",
+     "next": []
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "user": "admin",
+   "title": "Kim's check: restore a stage from History",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "Open the deal from its card",
+     "status": "partial",
+     "action": "A27",
+     "gap": "G-07"
+    },
+    {
+     "id": "s2",
+     "label": "Open the History tab",
+     "status": "present",
+     "screen": "deal_page",
+     "action": "A33"
+    },
+    {
+     "id": "s3",
+     "label": "Click Restore on the stage row",
+     "status": "present",
+     "next": [
+      "s4",
+      "s5"
+     ],
+     "next_labels": {
+      "s4": "Stage put back",
+      "s5": "Rules not re-run"
+     }
+    },
+    {
+     "id": "s4",
+     "label": "Stage is Scoping again, new history row",
+     "status": "present",
+     "next": []
+    },
+    {
+     "id": "s5",
+     "label": "In their court since, chance and company status stay as they were",
+     "status": "missing",
+     "gap": "G-13",
+     "next": []
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "user": "admin",
+   "title": "Kim's check: add a custom field",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "Open Settings → Fields",
+     "status": "present",
+     "screen": "settings_fields"
+    },
+    {
+     "id": "s2",
+     "label": "Add 'Retainer tier' (select) to Deals",
+     "status": "present",
+     "action": "A100"
+    },
+    {
+     "id": "s3",
+     "label": "Save the field",
+     "status": "present",
+     "next": [
+      "s4",
+      "s5"
+     ],
+     "next_labels": {
+      "s4": "Saved",
+      "s5": "Invalid name or options"
+     }
+    },
+    {
+     "id": "s4",
+     "label": "Field shows on a deal and can be filtered",
+     "status": "present"
+    },
+    {
+     "id": "s5",
+     "label": "Error says what to fix, input kept",
+     "status": "unknown",
+     "next": [
+      "s3"
+     ],
+     "note": "Field-type validation is tested (briefs/S18-plan.md:118); form errors not specified"
+    },
+    {
+     "id": "s6",
+     "label": "Rename the field or change its options later",
+     "status": "missing",
+     "gap": "G-15"
+    },
+    {
+     "id": "s7",
+     "label": "Remove the field, then restore it",
+     "status": "missing",
+     "gap": "G-15",
+     "next": []
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "user": "member",
+   "title": "Record who we met at an event",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "Open Events from the sidebar",
+     "status": "present",
+     "screen": "generic_tables",
+     "action": "A50"
+    },
+    {
+     "id": "s2",
+     "label": "Click New event; enter name, date, place",
+     "status": "missing",
+     "action": "A49",
+     "gap": "G-02"
+    },
+    {
+     "id": "s3",
+     "label": "Open the event",
+     "status": "missing",
+     "action": "A51",
+     "gap": "G-02"
+    },
+    {
+     "id": "s4",
+     "label": "Add the people met there",
+     "status": "missing",
+     "action": "A54",
+     "gap": "G-05"
+    },
+    {
+     "id": "s5",
+     "label": "Link the deal that came from it",
+     "status": "missing",
+     "action": "A55",
+     "gap": "G-05"
+    },
+    {
+     "id": "s6",
+     "label": "See the event on the person's page",
+     "status": "missing",
+     "gap": "G-05"
+    },
+    {
+     "id": "s7",
+     "label": "Find it on the calendar view",
+     "status": "partial",
+     "action": "A36",
+     "gap": "G-17"
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "user": "admin",
+   "title": "Build a hand-picked list and add people",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "Open Lists from the sidebar",
+     "status": "present",
+     "screen": "generic_tables",
+     "action": "A65"
+    },
+    {
+     "id": "s2",
+     "label": "Click New list",
+     "status": "missing",
+     "action": "A63",
+     "gap": "G-02"
+    },
+    {
+     "id": "s3",
+     "label": "Open People and tick rows",
+     "status": "present",
+     "screen": "people_table",
+     "action": "A08"
+    },
+    {
+     "id": "s4",
+     "label": "Click Add to list, pick the list",
+     "status": "missing",
+     "action": "A69",
+     "gap": "G-03"
+    },
+    {
+     "id": "s5",
+     "label": "Open the list to see its members",
+     "status": "missing",
+     "action": "A66",
+     "gap": "G-02"
+    },
+    {
+     "id": "s6",
+     "label": "See the person's lists on their page",
+     "status": "missing",
+     "action": "A70",
+     "gap": "G-03"
+    },
+    {
+     "id": "s7",
+     "label": "Save a filter as a smart list",
+     "status": "missing",
+     "action": "A64",
+     "gap": "G-20"
+    }
+   ]
+  },
+  {
+   "id": "F7",
+   "user": "admin",
+   "title": "Record a new proposal version on a deal",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "Open the deal",
+     "status": "partial",
+     "action": "A27",
+     "gap": "G-07"
+    },
+    {
+     "id": "s2",
+     "label": "Upload the proposal PDF in Files",
+     "status": "present",
+     "action": "A79"
+    },
+    {
+     "id": "s3",
+     "label": "Click Add version in Proposals",
+     "status": "missing",
+     "action": "A56",
+     "gap": "G-06"
+    },
+    {
+     "id": "s4",
+     "label": "Enter amount and date, pick the file",
+     "status": "missing",
+     "action": "A62",
+     "gap": "G-06"
+    },
+    {
+     "id": "s5",
+     "label": "See the new version listed on the deal",
+     "status": "present",
+     "action": "A57"
+    }
+   ]
+  },
+  {
+   "id": "F8",
+   "user": "member",
+   "title": "Undo a person deleted by mistake",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "Tick the person in People",
+     "status": "present",
+     "screen": "people_table"
+    },
+    {
+     "id": "s2",
+     "label": "Click Delete",
+     "status": "present",
+     "action": "A05",
+     "next": [
+      "s3",
+      "s4"
+     ],
+     "next_labels": {
+      "s3": "Deleted",
+      "s4": "Cancelled"
+     }
+    },
+    {
+     "id": "s3",
+     "label": "Person leaves the table",
+     "status": "present",
+     "next": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s4",
+     "label": "Nothing changes",
+     "status": "unknown",
+     "next": [],
+     "note": "Confirm or undo toast not specified"
+    },
+    {
+     "id": "s5",
+     "label": "Open Trash",
+     "status": "missing",
+     "gap": "G-11"
+    },
+    {
+     "id": "s6",
+     "label": "Restore the person with their notes and links",
+     "status": "missing",
+     "action": "A06",
+     "gap": "G-11",
+     "next": []
+    }
+   ]
+  },
+  {
+   "id": "F9",
+   "user": "admin",
+   "title": "Delete a company that went quiet",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "Open Companies, tick the company",
+     "status": "present",
+     "screen": "companies_table"
+    },
+    {
+     "id": "s2",
+     "label": "Click Delete",
+     "status": "present",
+     "action": "A19",
+     "next": [
+      "s3",
+      "s4"
+     ],
+     "next_labels": {
+      "s3": "Confirmed",
+      "s4": "Warned first"
+     }
+    },
+    {
+     "id": "s3",
+     "label": "Company, its people, deals and notes all go to trash",
+     "status": "present",
+     "gap": "G-12",
+     "next": [],
+     "note": "briefs/S18-plan.md:92"
+    },
+    {
+     "id": "s4",
+     "label": "Warning lists the people and deals that would go too",
+     "status": "missing",
+     "gap": "G-12",
+     "next": []
+    }
+   ]
+  },
+  {
+   "id": "F10",
+   "user": "member",
+   "title": "Find anything fast with Cmd-K",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "Press Cmd-K and type",
+     "status": "present",
+     "screen": "cmdk",
+     "action": "A07",
+     "next": [
+      "s2",
+      "s3",
+      "s4"
+     ],
+     "next_labels": {
+      "s2": "Person, company or deal",
+      "s3": "Partner, event, proposal or list",
+      "s4": "No results"
+     }
+    },
+    {
+     "id": "s2",
+     "label": "Open the record page",
+     "status": "present",
+     "next": []
+    },
+    {
+     "id": "s3",
+     "label": "Result opens nothing: no page for it",
+     "status": "missing",
+     "gap": "G-02",
+     "next": []
+    },
+    {
+     "id": "s4",
+     "label": "Clear 'no results' message",
+     "status": "missing",
+     "gap": "G-31",
+     "next": []
+    }
+   ]
+  },
+  {
+   "id": "F11",
+   "user": "admin",
+   "title": "Change stage names or chance defaults",
+   "steps": [
+    {
+     "id": "s1",
+     "label": "Open Settings",
+     "status": "present",
+     "screen": "settings_fields"
+    },
+    {
+     "id": "s2",
+     "label": "Open Deal stages and defaults",
+     "status": "missing",
+     "screen": "deal_settings_screen",
+     "gap": "G-16"
+    },
+    {
+     "id": "s3",
+     "label": "Rename a stage, change its chance",
+     "status": "missing",
+     "gap": "G-16"
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "G-01",
+   "rank": 1,
+   "severity": "blocker",
+   "kind": "split-plan-missing",
+   "title": "Nobody can add a person, company or deal on screen",
+   "what": "The CRM starts empty, but no PR builds a New person, New company or New deal button or form. PR 4 builds the People and Companies tables 'following CHECKS section 2' but its parts list leaves out the New button. PR 5's board list has no New deal or '+ Add deal'. In the mockups, New person has no form and New deal links to an existing deal. Only the API (curl) and CSV import can create records. The deal-type suggestion (PR 2) has no screen to appear on.",
+   "evidence": [
+    "docs/specs/crm-spec.md:223 (starts empty)",
+    "mockups/people.html:53 (New person, no form)",
+    "mockups/deals.html:57 (New deal links to deal.html)",
+    "mockups/deals.html:132 ('+ Add deal' is plain text)",
+    "mockups/CHECKS.md:44 (New person button expected)",
+    "briefs/S18-plan.md:125 (PR 4 parts list)",
+    "briefs/S18-plan.md:134 (PR 5 parts list)",
+    "briefs/S18-plan.md:106 (suggested deal type, API only)"
+   ],
+   "confidence": "seen",
+   "fix": "Add to PR 4 a New person and New company button opening a create form, and to PR 5 a New deal button plus '+ Add deal' in each open lane (stage preset). Person form: first name, last name, email, company (pick, or create inline), owner. Deal form: name, company (pick or create inline), amount, expected close, stage, deal type pre-filled from PR 2's suggestion, owner, people. Save lands on the new record page. A failed save keeps what was typed. Cancel creates nothing. Draw the forms before building.",
+   "status": "open",
+   "also_kinds": [
+    "missing-action",
+    "missing-screen"
+   ],
+   "checks": [
+    1,
+    3,
+    4,
+    6,
+    8,
+    9
+   ],
+   "common": 5,
+   "screens": [
+    "new_record_form"
+   ],
+   "plan_piece": [
+    "P4",
+    "P5"
+   ],
+   "actions": [
+    "A01",
+    "A15",
+    "A24"
+   ]
+  },
+  {
+   "id": "G-02",
+   "rank": 2,
+   "severity": "blocker",
+   "kind": "missing-screen",
+   "title": "Partners, events, proposals, lists and custom records can't be added or opened",
+   "what": "PR 4 gives these types a generic table with 'the same toolbar', which has no New button. PR 6 builds pages for people, companies and deals only, so a row in the generic table, or a Cmd-K result for one of these types, opens nothing. Without a page, users have nowhere to see an event's people, a list's members or a partner's referrals, and nowhere to add notes and files 'on any record'.",
+   "evidence": [
+    "docs/specs/crm-spec.md:86-93 (notes and files on any record; partners, events, proposals, lists)",
+    "docs/specs/crm-spec.md:149 (table for every record type)",
+    "docs/specs/crm-spec.md:151 (record page)",
+    "briefs/S18-plan.md:125 (generic table)",
+    "briefs/S18-plan.md:143 (PR 6: person, company and deal pages only)",
+    "briefs/S18-plan.md:169 (Cmd-K across every record type)"
+   ],
+   "confidence": "seen",
+   "fix": "Add a New button to the generic table (PR 4) and build one generic record page from the registry (PR 6): fields with Edit, linked records both ways with Add and Remove, notes, files, History with Restore, and Delete. Make each generic table row and each Cmd-K result open it.",
+   "status": "open",
+   "also_kinds": [
+    "split-plan-missing",
+    "missing-action",
+    "dead-end"
+   ],
+   "checks": [
+    1,
+    3,
+    8,
+    9
+   ],
+   "common": 7,
+   "screens": [
+    "other_record_page",
+    "generic_tables"
+   ],
+   "plan_piece": [
+    "P4",
+    "P6"
+   ],
+   "actions": [
+    "A43",
+    "A45",
+    "A49",
+    "A51",
+    "A63",
+    "A66",
+    "A112",
+    "A114"
+   ]
+  },
+  {
+   "id": "G-03",
+   "rank": 3,
+   "severity": "blocker",
+   "kind": "missing-action",
+   "title": "Nobody can put a person on a list or see who is on it",
+   "what": "Lists are a Stage 2 record type and PR 1 creates the contacts_lists join, but no screen adds or removes members. The People bulk bar offers 'Add to view', not 'Add to list'. The person page shows lists only inside the ActiveCampaign panel, which arrives in Stage 8.",
+   "evidence": [
+    "docs/specs/crm-spec.md:93",
+    "docs/specs/crm-spec.md:284 (lists in Stage 2)",
+    "briefs/S18-plan.md:91 (contacts_lists)",
+    "mockups/CHECKS.md:42 (bulk bar: 'Add to view')",
+    "mockups/people.html:127",
+    "mockups/person.html:115 (lists in the ActiveCampaign panel)"
+   ],
+   "confidence": "seen",
+   "fix": "In PR 4, add 'Add to list' and 'Remove from list' to the People bulk bar (pick a list or create one inline). In PR 6, add a Lists panel with Add and Remove to the person page, and list the members, each with Remove, on the list's page (see G-02).",
+   "status": "open",
+   "also_kinds": [
+    "one-sided-link",
+    "split-plan-missing"
+   ],
+   "checks": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "common": 3,
+   "question": "Was the bulk 'Add to view' button meant to be 'Add to list'?",
+   "recommend": "Yes: rename it 'Add to list'. A saved view is a filter, so you can't add people to it.",
+   "plan_piece": [
+    "P4",
+    "P6"
+   ],
+   "actions": [
+    "A69",
+    "A70"
+   ]
+  },
+  {
+   "id": "G-04",
+   "rank": 4,
+   "severity": "blocker",
+   "kind": "missing-action",
+   "title": "Nobody can put a person on a deal or set their buying role",
+   "what": "The deal page lists people with their buying roles, and PR 1 stores this in contacts_deals, but no control adds a person to a deal, changes their role or removes them. PR 6 only shows them.",
+   "evidence": [
+    "mockups/deal.html:120-124 (People panel, no Add)",
+    "mockups/person.html:101-104 (Deals panel, no Add)",
+    "briefs/S18-plan.md:91 (contacts_deals with buying role)",
+    "briefs/S18-plan.md:149 (PR 6 shows buying roles)"
+   ],
+   "confidence": "seen",
+   "fix": "In PR 6, add 'Add person' to the deal page's People panel: search people, or create one inline, then pick a buying role. Make the role editable on each row and add Remove. Add 'Add to deal' on the person page's Deals panel. All of it writes contacts_deals through the one write path, so it can be undone.",
+   "status": "open",
+   "also_kinds": [
+    "split-plan-missing"
+   ],
+   "checks": [
+    1,
+    2,
+    6,
+    8
+   ],
+   "plan_piece": [
+    "P6"
+   ],
+   "actions": [
+    "A40"
+   ]
+  },
+  {
+   "id": "G-05",
+   "rank": 5,
+   "severity": "blocker",
+   "kind": "one-sided-link",
+   "title": "Events can't be linked to the people met there or the deals that came from them",
+   "what": "The spec links events and talks to people and deals, and PR 1 creates contacts_events and deals_events, but no screen makes, shows or removes either link. Person and deal pages have no Events panel. An event has no page.",
+   "evidence": [
+    "docs/specs/crm-spec.md:91",
+    "briefs/S18-plan.md:91 (contacts_events, deals_events)",
+    "briefs/S18-plan.md:143-151 (PR 6 parts: no events)",
+    "mockups/person.html (no Events panel)",
+    "mockups/deal.html (no Events panel)"
+   ],
+   "confidence": "seen",
+   "fix": "On the event page (G-02), add 'Add people met' and 'Add deal', with Remove on each row. In PR 6, add an Events panel listing linked events to the person and deal pages, each opening the event.",
+   "status": "open",
+   "also_kinds": [
+    "missing-action",
+    "split-plan-missing"
+   ],
+   "checks": [
+    1,
+    2,
+    8,
+    9
+   ],
+   "common": 3,
+   "plan_piece": [
+    "P6"
+   ],
+   "actions": [
+    "A54",
+    "A55"
+   ]
+  },
+  {
+   "id": "G-06",
+   "rank": 6,
+   "severity": "blocker",
+   "kind": "missing-action",
+   "title": "Nobody can record a new proposal version on a deal",
+   "what": "Each proposal version has an amount, a date and a file and belongs to the deal. The deal page lists versions as plain text with no file and no 'Add version'. PR 6 only shows them, and nothing designs creating one from the generic proposals table (picking the deal and the file).",
+   "evidence": [
+    "docs/specs/crm-spec.md:92",
+    "mockups/deal.html:125-126 (versions, no file, no add)",
+    "mockups/deal.html:90-92 (the proposal PDFs sit in Files)",
+    "briefs/S18-plan.md:149 (PR 6 shows proposal versions)"
+   ],
+   "confidence": "seen",
+   "fix": "In PR 6, add 'Add version' to the deal page's Proposals panel: amount, date, and a file picked from the deal's Files (upload as a fallback). Each version opens its file. State whether saving a version offers to update the deal amount (deal.html:79 shows the amount changing with v2).",
+   "status": "open",
+   "also_kinds": [
+    "split-plan-missing",
+    "one-sided-link"
+   ],
+   "checks": [
+    1,
+    2,
+    6,
+    8
+   ],
+   "plan_piece": [
+    "P1",
+    "P6"
+   ],
+   "actions": [
+    "A56",
+    "A58",
+    "A61",
+    "A62"
+   ]
+  },
+  {
+   "id": "G-07",
+   "rank": 1,
+   "severity": "major",
+   "kind": "split-plan-missing",
+   "title": "No PR says that table rows and board cards open the record",
+   "what": "PR 6 builds the person, company and deal pages, but PR 4 doesn't list 'a name opens its record' (CHECKS 2.6), and PR 5 doesn't list 'a card opens the deal'. Because each PR covers only the parts it lists, the pages could ship with no way in except Cmd-K.",
+   "evidence": [
+    "mockups/CHECKS.md:43 (a name opens the record)",
+    "mockups/index.html:47 (click any card)",
+    "briefs/S18-plan.md:125 (PR 4 parts list)",
+    "briefs/S18-plan.md:134 (PR 5 parts list)"
+   ],
+   "confidence": "inferred",
+   "fix": "Add to PR 4: a person's name and company name open their pages. Add to PR 5: clicking a card (not dragging it) opens the deal page. Add both to the PR 10 verify checks.",
+   "status": "open",
+   "checks": [
+    3,
+    4,
+    8,
+    9
+   ],
+   "common": 7,
+   "plan_piece": [
+    "P4",
+    "P5"
+   ],
+   "actions": [
+    "A03",
+    "A17",
+    "A27"
+   ]
+  },
+  {
+   "id": "G-08",
+   "rank": 2,
+   "severity": "major",
+   "kind": "split-plan-missing",
+   "title": "Record pages lose their Edit buttons and the deal-stage dropdown",
+   "what": "The mockups draw Edit on the person and company pages, Edit deal and a stage dropdown on the deal page. PR 6's parts list has none of them. People and companies can still be edited in table cells, but fields with several values (emails, phones, relationship, technologies), links (company, referred by) and most deal fields have no editor. 'In their court since' is meant to be editable. The design for the forms (required fields, error that keeps input, cancel) is not given.",
+   "evidence": [
+    "mockups/person.html:20 (Edit)",
+    "mockups/company.html:20 (Edit)",
+    "mockups/deal.html:101 (Edit deal)",
+    "mockups/deal.html:45 and CHECKS.md:63 (stage dropdown)",
+    "briefs/S18-plan.md:143-151 (PR 6 parts list)",
+    "docs/specs/crm-spec.md:136 (in their court since editable)"
+   ],
+   "confidence": "seen",
+   "fix": "Add to PR 6: an Edit form on each record page covering every user-owned field, with several values (emails, phones, relationship, technologies) and pickers (company, referred by, owner). It shows inline errors that keep input, has Cancel, and writes history. Add the deal page's stage dropdown, calling move_stage and opening the same lost-reason dialog as the board (G-37).",
+   "status": "open",
+   "also_kinds": [
+    "missing-action",
+    "hidden-detail"
+   ],
+   "checks": [
+    1,
+    2,
+    6,
+    8,
+    9
+   ],
+   "common": 10,
+   "distinct_from": [
+    "G-10",
+    "G-13"
+   ],
+   "plan_piece": [
+    "P6"
+   ],
+   "actions": [
+    "A04",
+    "A14",
+    "A18",
+    "A28",
+    "A29",
+    "A39"
+   ]
+  },
+  {
+   "id": "G-10",
+   "rank": 3,
+   "severity": "major",
+   "kind": "split-plan-missing",
+   "title": "No PR builds the Deals table",
+   "what": "The spec asks for a table for every record type, and the board has a Board/Table switch. PR 4's generic table lists partners, events, proposals, lists and custom types, not deals. PR 5 builds only the switch. Without a Deals table, deals have no edit in place, bulk edit, bulk delete or export. No other screen deletes a deal either.",
+   "evidence": [
+    "docs/specs/crm-spec.md:149",
+    "mockups/deals.html:68 (Board/Table switch)",
+    "briefs/S18-plan.md:125 (generic table list leaves out deals)",
+    "briefs/S18-plan.md:134 (PR 5 builds the switch)"
+   ],
+   "confidence": "seen",
+   "fix": "Name the Deals table in PR 5. Give it the People table's toolbar, filters, columns, edit in place, and a bulk bar with Edit, Assign owner, Export and Delete. Also add Delete to the deal page's menu (PR 6).",
+   "status": "open",
+   "also_kinds": [
+    "missing-action",
+    "missing-screen"
+   ],
+   "checks": [
+    1,
+    3,
+    8
+   ],
+   "distinct_from": [
+    "G-08",
+    "G-18"
+   ],
+   "screens": [
+    "deals_table"
+   ],
+   "plan_piece": [
+    "P5",
+    "P6"
+   ],
+   "actions": [
+    "A26",
+    "A28",
+    "A31"
+   ]
+  },
+  {
+   "id": "G-11",
+   "rank": 4,
+   "severity": "major",
+   "kind": "missing-screen",
+   "title": "Deleted records can't be found or restored on screen",
+   "what": "The spec keeps deleted records, deleted fields and bulk deletes restorable for 30 days. Stage 1 built the trash and restore code, but no mockup or Stage 2 PR builds a Trash screen or an Undo after Delete. PR 1 restores only with curl. A Member who bulk-deletes the wrong people has no way back.",
+   "evidence": [
+    "docs/specs/crm-spec.md:217-218",
+    "briefs/S18-plan.md:20 (Stage 1 write path; no screen named)",
+    "briefs/S18-plan.md:92 (restore by curl)",
+    "mockups/assets/shell.js:42-47 (no Trash in the sidebar)"
+   ],
+   "confidence": "not-given",
+   "fix": "Show an Undo toast after every delete and bulk delete. Add a Trash screen (sidebar foot or Settings) listing deleted records and fields by type, with who deleted them, when, and what went with them, plus Restore and bulk Restore. Build it in PR 6 or a new PR.",
+   "status": "open",
+   "also_kinds": [
+    "no-undo",
+    "split-plan-missing",
+    "no-way-in-screen"
+   ],
+   "checks": [
+    3,
+    6,
+    8,
+    9
+   ],
+   "common": 1,
+   "settle": "Confirm whether Stage 1 shipped a Trash screen. If not, name the PR that builds it.",
+   "screens": [
+    "trash"
+   ],
+   "plan_piece": [
+    "P6"
+   ],
+   "actions": [
+    "A06",
+    "A20",
+    "A32"
+   ]
+  },
+  {
+   "id": "G-12",
+   "rank": 5,
+   "severity": "major",
+   "kind": "knock-on",
+   "title": "Deleting a company quietly deletes all its people and deals",
+   "what": "PR 1's expected result trashes a company together with its people, deals and notes. The spec doesn't ask for this. A person can belong to other companies, and won deals feed revenue, so tidying up a duplicate company can remove contacts and won deals with no warning. Nothing designs a confirm step.",
+   "evidence": [
+    "briefs/S18-plan.md:92 (its people, deals and notes go with it)",
+    "docs/specs/crm-spec.md:103 (other companies)",
+    "mockups/person.html:33 (person at two companies)",
+    "mockups/CHECKS.md:42 (bulk Delete, no confirm described)"
+   ],
+   "confidence": "seen",
+   "fix": "Recommended: deleting a company keeps its people and deals and clears their company, or a confirm lists the people and deals and lets the user keep them. Only the company's own notes and files go with it. Change PR 1's trash.dependents and test.",
+   "status": "open",
+   "checks": [
+    5,
+    6,
+    9
+   ],
+   "common": 2,
+   "question": "When a company is deleted, should its people and deals be deleted with it?",
+   "recommend": "No. Keep the people and deals and clear their company link; delete only the company's own notes and files.",
+   "plan_piece": [
+    "P1"
+   ],
+   "actions": [
+    "A19"
+   ]
+  },
+  {
+   "id": "G-13",
+   "rank": 6,
+   "severity": "major",
+   "kind": "knock-on",
+   "title": "Stage changes made outside the board skip the deal rules",
+   "what": "Only move_stage runs the rules (in their court since, chance, lost reason, stage visits, company to Client). A stage can also change through a generic PATCH, a table cell, bulk Edit, CSV import or History Restore, which PR 6 says 'writes an update'. Kim's own check restores Proposal sent back to Scoping. The 'in their court since' and 50% chance stay on a Scoping deal, and no stage visit is recorded. History draws separate Restore buttons for the stage and the fields the rule set. One undo (PR 2) puts them all back; Restore may not.",
+   "evidence": [
+    "briefs/S18-plan.md:100-108 (rules run in move_stage)",
+    "briefs/S18-plan.md:91 (generic PATCH and bulk_update)",
+    "briefs/S18-plan.md:146 and briefs/S18-plan.md:153 (Restore writes an update)",
+    "mockups/deal.html:76-78 (separate Restore rows)",
+    "briefs/S18-plan.md:13 (Kim's check step 3)"
+   ],
+   "confidence": "inferred",
+   "fix": "Send every stage change (PATCH, edit in place, bulk edit, import, History Restore) through move_stage. Make Restore on a stage row also put back the fields the rule changed in the same change set, as one undo does. Add a PR 2/PR 6 test: restore Scoping, and 'in their court since' is cleared.",
+   "status": "open",
+   "checks": [
+    5,
+    6
+   ],
+   "plan_piece": [
+    "P2",
+    "P6"
+   ],
+   "actions": [
+    "A29",
+    "A33"
+   ]
+  },
+  {
+   "id": "G-14",
+   "rank": 7,
+   "severity": "major",
+   "kind": "no-undo",
+   "title": "Moving a deal backwards, or reopening a won or lost one, leaves stale facts",
+   "what": "The rules only set values on entering a stage. Moving Proposal sent back to Scoping keeps 'in their court since', so the sweep keeps reading it. A deal dragged out of Closed Won or Closed Lost keeps its close date, lost reason, stage at loss and revisit date, and the company Closed Won made a Client stays a Client. Won and Lost lanes show only the last 90 days, and the deal-page stage dropdown isn't planned (G-08), so an older lost deal can't be reopened on screen.",
+   "evidence": [
+    "docs/specs/crm-spec.md:123-125",
+    "docs/specs/crm-spec.md:136, docs/specs/crm-spec.md:142 (the sweep reads these facts)",
+    "briefs/S18-plan.md:101-104 (set on entry only, none for leaving)",
+    "mockups/deals.html:82 (lanes show last 90 days)"
+   ],
+   "confidence": "not-given",
+   "fix": "Add PR 2 exit rules in the same change set. Leaving an in-their-court stage for an earlier open stage clears in_their_court_since_date. Reopening a lost deal clears lost reason and stage at loss, and asks about the revisit date. Leaving Closed Won clears close date and asks whether to put the company's status back. Reach older deals through the deal page's stage dropdown.",
+   "status": "open",
+   "also_kinds": [
+    "knock-on"
+   ],
+   "checks": [
+    5,
+    6,
+    9
+   ],
+   "common": 9,
+   "settle": "A PR 2 rule for leaving an is_won or is_lost stage.",
+   "plan_piece": [
+    "P2"
+   ]
+  },
+  {
+   "id": "G-15",
+   "rank": 8,
+   "severity": "major",
+   "kind": "missing-screen",
+   "title": "In Settings, fields can only be added; record types can't be created at all",
+   "what": "PR 3 builds create, rename and trash in the API, but Settings → Fields is described only as 'adds a field'. Nothing gives a screen for creating a custom record type (the spec says in Settings), renaming a field, changing its dropdown options, deleting it, or restoring it within 30 days. Settings isn't drawn (the sidebar link goes nowhere).",
+   "evidence": [
+    "docs/specs/crm-spec.md:95 (record types and fields in Settings)",
+    "docs/specs/crm-spec.md:218 (deleted fields restorable)",
+    "briefs/S18-plan.md:116 (UI 'adds a field')",
+    "mockups/assets/shell.js:61 (Settings href '#')"
+   ],
+   "confidence": "not-given",
+   "fix": "In PR 3, make Settings → Fields list fields per record type, with Add, Rename, Edit options and Delete (the confirm says the values go to trash), plus a 'Deleted fields' section with Restore. Add Settings → Record types with New, Rename and Delete. Draw both.",
+   "status": "open",
+   "checks": [
+    1,
+    3,
+    6,
+    9
+   ],
+   "common": 1,
+   "settle": "A Settings mockup or PR 3 text naming the record-type, rename, delete and restore controls.",
+   "screens": [
+    "settings_fields"
+   ],
+   "plan_piece": [
+    "P3"
+   ],
+   "actions": [
+    "A103",
+    "A104",
+    "A105",
+    "A107",
+    "A108",
+    "A109",
+    "A110",
+    "A111"
+   ]
+  },
+  {
+   "id": "G-16",
+   "rank": 9,
+   "severity": "major",
+   "kind": "split-plan-missing",
+   "title": "Stage names, chance defaults, lost reasons and renewal days can't be changed in Settings",
+   "what": "The spec makes stage names and order, chance-of-closing defaults and renewal-notice days editable in Settings. The plan keeps these values in config/defaults.ts and the copy file, and no PR (and no later stage) builds a screen for them. Changing a stage would need a code release.",
+   "evidence": [
+    "docs/specs/crm-spec.md:126",
+    "docs/specs/crm-spec.md:130",
+    "docs/specs/crm-spec.md:138",
+    "briefs/S18-plan.md:30 (getSettings())",
+    "briefs/S18-plan.md:91 (values in the copy file)"
+   ],
+   "confidence": "inferred",
+   "fix": "Add an Admin-only Settings → Deals screen to PR 3, or a new PR. It covers stages (name, order, chance, won, lost and in-their-court flags), deal types, lost reasons, company and lead statuses, and renewal days. It writes the settings table, not the copy file.",
+   "status": "open",
+   "also_kinds": [
+    "missing-screen"
+   ],
+   "checks": [
+    1,
+    3,
+    8
+   ],
+   "settle": "Confirm whether Stage 1's settings screen already edits these values.",
+   "screens": [
+    "deal_settings_screen"
+   ],
+   "plan_piece": [
+    "P3"
+   ],
+   "actions": [
+    "A117",
+    "A118",
+    "A119",
+    "A120"
+   ]
+  },
+  {
+   "id": "G-17",
+   "rank": 10,
+   "severity": "major",
+   "kind": "no-way-in-screen",
+   "title": "Calendar, Renewals and Report views have no way in and no design",
+   "what": "PR 8 builds a calendar view, a renewals view and a report view (any table as a chart). The approved sidebar holds only Deals, People, Companies, Dashboards and Settings. No PR says where the views are opened from, and none is drawn; nor are Cmd-K's results. It's also unclear how the Renewals view differs from the Clients and renewals dashboard and the 'Renewals due in 90 days' deal view.",
+   "evidence": [
+    "briefs/S18-plan.md:169",
+    "docs/specs/crm-spec.md:116",
+    "docs/specs/crm-spec.md:153-154",
+    "docs/specs/crm-spec.md:260 (sidebar contents)",
+    "mockups/assets/shell.js:42-48",
+    "mockups/clients.html:23-29 (renewals table)",
+    "mockups/deals.html:90 ('Renewals due in 90 days' view)"
+   ],
+   "confidence": "seen",
+   "fix": "Put Calendar and Renewals beside Board/Table on the Deals page, and 'Chart' as a layout on every table. Draw the three, with each item opening its deal or event, and name the entry points in PR 8.",
+   "status": "open",
+   "also_kinds": [
+    "missing-screen"
+   ],
+   "checks": [
+    3,
+    4,
+    7
+   ],
+   "screens": [
+    "calendar_view",
+    "renewals_view",
+    "report_view",
+    "cmdk"
+   ],
+   "plan_piece": [
+    "P8"
+   ],
+   "actions": [
+    "A36",
+    "A37",
+    "A38"
+   ]
+  },
+  {
+   "id": "G-18",
+   "rank": 11,
+   "severity": "major",
+   "kind": "split-plan-missing",
+   "title": "No PR owns the Import and Export buttons",
+   "what": "PR 4 builds only 'Export of the selected rows'. PR 9 builds the import and export code in src/csv. The toolbar Import and Export buttons drawn on People, Companies and Deals belong to neither PR. Import's preview, its result screen, and the control for 'undo the import in one step' aren't drawn. Nothing says what happens to a row whose company doesn't exist yet.",
+   "evidence": [
+    "mockups/people.html:51-52",
+    "mockups/deals.html:55-56",
+    "briefs/S18-plan.md:125 (PR 4: export of selected rows)",
+    "briefs/S18-plan.md:178-179 (preview, undo)",
+    "docs/specs/crm-spec.md:225"
+   ],
+   "confidence": "seen",
+   "fix": "Name in PR 9 the toolbar Import and Export buttons on every table and the board. Draw import as upload → mapping preview (with 'create missing companies') → result ('20 added, 2 skipped', Undo import, links to the new rows).",
+   "status": "open",
+   "also_kinds": [
+    "missing-screen",
+    "no-undo"
+   ],
+   "checks": [
+    3,
+    6,
+    8
+   ],
+   "screens": [
+    "csv_import"
+   ],
+   "distinct_from": [
+    "G-10"
+   ],
+   "plan_piece": [
+    "P9"
+   ],
+   "actions": [
+    "A09",
+    "A10",
+    "A22",
+    "A35"
+   ]
+  },
+  {
+   "id": "G-19",
+   "rank": 12,
+   "severity": "major",
+   "kind": "missing-action",
+   "title": "Notes can't be edited or deleted; files can't be deleted",
+   "what": "PR 6 adds a small 'Add note' form and file upload and download. Nothing lets the author fix a typo, delete a note posted on the wrong record, or delete a wrong file. The Files tabs in the mockups don't draw an Upload button either.",
+   "evidence": [
+    "docs/specs/crm-spec.md:86, docs/specs/crm-spec.md:87",
+    "briefs/S18-plan.md:147 (upload and download)",
+    "briefs/S18-plan.md:151 (Add note only)",
+    "mockups/deal.html:86-97 (Files tab, no Upload or Delete)"
+   ],
+   "confidence": "seen",
+   "fix": "In PR 6, give each note Edit and Delete (author and Admins), marked 'edited' in history. Say which of PR 1's three note tables (contact_notes, deal_notes, notes) each page writes, and that a deal's notes also show on its people's and company's timelines. Give each file Delete (to trash) and 'Move to another record', and draw an Upload button on every Files tab with an error for too-large or failed uploads.",
+   "status": "open",
+   "also_kinds": [
+    "split-plan-missing"
+   ],
+   "checks": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "common": 15,
+   "plan_piece": [
+    "P6"
+   ],
+   "actions": [
+    "A74",
+    "A75",
+    "A83"
+   ]
+  },
+  {
+   "id": "G-20",
+   "rank": 13,
+   "severity": "major",
+   "kind": "split-plan-missing",
+   "title": "Smart lists and the 'sync to ActiveCampaign' setting aren't in the plan",
+   "what": "Lists can be hand-picked or smart (a saved filter that keeps itself up to date), and any list can be set to sync to ActiveCampaign. PR 1 creates only a lists table and contacts_lists. No piece builds smart lists or the sync flag. The mockups also show list-like saved views ('Nurture list', 'Newsletter subscribers'), so it's unclear how a smart list differs from a saved People view.",
+   "evidence": [
+    "docs/specs/crm-spec.md:93",
+    "docs/specs/crm-spec.md:201",
+    "briefs/S18-plan.md:91",
+    "mockups/people.html:98 ('Nurture list', 'Newsletter subscribers' as saved views)"
+   ],
+   "confidence": "seen",
+   "fix": "Add a list kind (hand-picked or smart) and a sync-to-ActiveCampaign flag to PR 1's lists table. Add 'Save as smart list' next to 'Save as new' on People (PR 7). Show a smart list's members read-only on its page.",
+   "status": "open",
+   "checks": [
+    1,
+    7,
+    8
+   ],
+   "question": "Is a smart list a saved People view marked as a list, or a separate thing?",
+   "recommend": "A list of kind 'smart' that points at a saved People view, so one filter tool serves both and the list can be marked for ActiveCampaign.",
+   "plan_piece": [
+    "P1",
+    "P7"
+   ],
+   "actions": [
+    "A64"
+   ]
+  },
+  {
+   "id": "G-21",
+   "rank": 14,
+   "severity": "major",
+   "kind": "one-sided-link",
+   "title": "A person's other companies, such as 'board member', have nowhere to be stored",
+   "what": "People have a primary company and other companies. The person mockup shows a second company with a role. None of PR 1's join tables links people to companies, so other companies have no store, no editor, and don't show on the company page.",
+   "evidence": [
+    "docs/specs/crm-spec.md:103",
+    "mockups/person.html:33 (Harbor Funders Network · board member)",
+    "briefs/S18-plan.md:91 (join tables listed)"
+   ],
+   "confidence": "inferred",
+   "fix": "Add a contacts_companies join with a role label in PR 1. In PR 6, add 'Add company' and Remove on the person page, and an 'Also connected' list on the company page.",
+   "status": "open",
+   "also_kinds": [
+    "hidden-detail",
+    "missing-action"
+   ],
+   "checks": [
+    1,
+    2,
+    9
+   ],
+   "common": 4,
+   "plan_piece": [
+    "P1",
+    "P6"
+   ],
+   "actions": [
+    "A13"
+   ]
+  },
+  {
+   "id": "G-33",
+   "rank": 15,
+   "severity": "major",
+   "kind": "missing-screen",
+   "title": "Person and company pages have no History tab",
+   "what": "Every record's history must be viewable and restorable. Only the deal mockup has a History tab. Person and company pages show Activity and Files only, and CHECKS 2b and 2c (which PR 10 verifies) describe them that way. PR 6 lists 'a History tab' without saying which pages get it.",
+   "evidence": [
+    "docs/specs/crm-spec.md:216",
+    "mockups/person.html:71",
+    "mockups/company.html:55",
+    "mockups/CHECKS.md:52",
+    "briefs/S18-plan.md:146"
+   ],
+   "confidence": "inferred",
+   "fix": "In PR 6, add the History tab with Restore to the person and company pages, and update CHECKS 2b and 2c to match.",
+   "status": "open",
+   "checks": [
+    3,
+    6
+   ],
+   "plan_piece": [
+    "P6",
+    "P10"
+   ],
+   "actions": [
+    "A11",
+    "A21"
+   ]
+  },
+  {
+   "id": "G-36",
+   "rank": 16,
+   "severity": "major",
+   "kind": "permission",
+   "title": "The tasks table can be written, though the CRM must never change a task",
+   "what": "Kim decided tasks live in the task tracker: the CRM shows them read-only and never creates or changes one. PR 1 creates a tasks table, and its generic create, PATCH and delete routes cover every registry table, so tasks become writable through the app and later the API. The plan also doesn't say how task-tracker tasks reach the CRM, so the Tasks panels stay empty in Stage 2.",
+   "evidence": [
+    "docs/specs/crm-spec.md:86",
+    "docs/specs/crm-spec.md:332",
+    "briefs/S18-plan.md:91 (tasks table; generic routes for every resource)",
+    "briefs/S18-plan.md:148 (tasks shown read-only)"
+   ],
+   "confidence": "seen",
+   "fix": "Register tasks as read-only (no create, PATCH or delete routes, refused at the server for users and keys). Name the feed or live read that fills them from the task tracker, or show 'Tasks arrive from the task tracker in Stage 5' as an empty state.",
+   "status": "open",
+   "also_kinds": [
+    "split-plan-extra"
+   ],
+   "checks": [
+    6,
+    7,
+    8
+   ],
+   "plan_piece": [
+    "P1"
+   ],
+   "actions": [
+    "A90"
+   ]
+  },
+  {
+   "id": "G-41",
+   "rank": 17,
+   "severity": "major",
+   "kind": "hidden-detail",
+   "title": "The plan doesn't list the fields for events, proposals and lists",
+   "what": "PR 1 says 'every spec field for people and companies is included', but lists only table names for events, proposals and lists. The spec gives events a date and place (and talks are a kind of event), proposals an amount, date and file, and lists a kind and a sync flag. The builder would invent them.",
+   "evidence": [
+    "docs/specs/crm-spec.md:91-93",
+    "briefs/S18-plan.md:91 (table names only)"
+   ],
+   "confidence": "inferred",
+   "fix": "Name the columns in PR 1: events (name, kind event or talk, date, place), proposals (deal, version, amount, date, file), lists (name, kind, smart filter, sync flag).",
+   "status": "open",
+   "checks": [
+    2
+   ],
+   "fields": [
+    "event.date",
+    "event.place",
+    "event.event_or_talk"
+   ],
+   "things": [
+    "event",
+    "proposal",
+    "list"
+   ],
+   "plan_piece": [
+    "P1"
+   ]
+  },
+  {
+   "id": "G-23",
+   "rank": 1,
+   "severity": "minor",
+   "kind": "hidden-detail",
+   "title": "The deal page doesn't show close date, referrer or days to close",
+   "what": "PR 1 stores close date, referred_by_contact_id, renewal due date and days to close, but the deal page mockup shows none of them. Renewal due appears only in the renewals view. Nothing shows the deals a person referred (C15).",
+   "evidence": [
+    "briefs/S18-plan.md:91",
+    "briefs/S18-plan.md:107",
+    "mockups/deal.html:103-112 (fields shown)",
+    "docs/specs/crm-spec.md:97"
+   ],
+   "confidence": "seen",
+   "fix": "Show every deal field on the deal page, with blanks as 'Not set': close date, referred by (link), renewal due, days to close. Add a 'Referred' panel on the person page listing the deals and people they referred.",
+   "status": "open",
+   "also_kinds": [
+    "one-sided-link",
+    "split-plan-missing"
+   ],
+   "checks": [
+    2,
+    8,
+    9
+   ],
+   "common": 11,
+   "fields": [
+    "deal.close_date",
+    "deal.referred_by",
+    "deal.renewal_due_date",
+    "deal.days_to_close"
+   ],
+   "plan_piece": [
+    "P6"
+   ],
+   "actions": [
+    "A41"
+   ]
+  },
+  {
+   "id": "G-37",
+   "rank": 2,
+   "severity": "minor",
+   "kind": "missing-state",
+   "title": "The lost-reason prompt has no Cancel, revisit date or note, and appears only on the board",
+   "what": "PR 5 asks for a lost reason only when a card is dropped on Closed Lost, and only for the reason. A lost deal also carries a revisit date and a 'what would reopen it' note, which have no entry point. Nothing says what Cancel does (does the card snap back?). Setting Closed Lost from a table cell or the deal-page dropdown gets PR 2's validation_failed refusal with no designed message. The prompt isn't drawn.",
+   "evidence": [
+    "briefs/S18-plan.md:102",
+    "briefs/S18-plan.md:109",
+    "briefs/S18-plan.md:134",
+    "docs/specs/crm-spec.md:125",
+    "mockups/deals.html:82 (prompt described, not drawn)"
+   ],
+   "confidence": "inferred",
+   "fix": "Use one lost-deal dialog for every stage control: reason (required), revisit date, reopen note, Save and Cancel. Cancel puts the card back in its old lane. Draw it, and show and edit the lost fields on the deal page.",
+   "status": "open",
+   "checks": [
+    2,
+    6
+   ],
+   "also_kinds": [
+    "missing-screen"
+   ],
+   "screens": [
+    "lost_prompt"
+   ],
+   "fields": [
+    "deal.lost_reason",
+    "deal.revisit_date",
+    "deal.revisit_note",
+    "deal.lost_at_stage"
+   ],
+   "plan_piece": [
+    "P5",
+    "P6"
+   ],
+   "actions": [
+    "A30"
+   ]
+  },
+  {
+   "id": "G-24",
+   "rank": 3,
+   "severity": "minor",
+   "kind": "hidden-detail",
+   "title": "First and last name are shown as one",
+   "what": "The People table puts name and job title in one cell, and the person page shows the full name only. First and last name can't be seen or edited separately (the HubSpot import, ActiveCampaign and sorting by last name need them apart).",
+   "evidence": [
+    "docs/specs/crm-spec.md:103",
+    "mockups/CHECKS.md:41 ('Name (with job title)')",
+    "mockups/people.html:103"
+   ],
+   "confidence": "seen",
+   "fix": "Edit first and last name as separate inputs on the person Edit form, and make First name, Last name and Job title selectable columns.",
+   "status": "open",
+   "checks": [
+    2,
+    9
+   ],
+   "common": 20,
+   "fields": [
+    "person.first_name",
+    "person.last_name"
+   ],
+   "plan_piece": [
+    "P4",
+    "P6"
+   ]
+  },
+  {
+   "id": "G-31",
+   "rank": 4,
+   "severity": "minor",
+   "kind": "missing-state",
+   "title": "Empty, no-results and deleted-record states aren't designed",
+   "what": "The CRM starts empty, yet the plan gives an empty state only for the email, meeting and marketing parts. No first-use state is drawn for the board, the tables or the generic tables, there's no Cmd-K 'no results' message, and nothing defines what a link to a deleted record shows.",
+   "evidence": [
+    "docs/specs/crm-spec.md:223",
+    "briefs/S18-plan.md:144",
+    "briefs/S18-plan.md:169"
+   ],
+   "confidence": "not-given",
+   "fix": "Give every list, board and search a first-use state with its New or Import button, a separate 'No matches, clear filters' state, an error with Retry, and a 'This record was deleted, restore it?' page for trashed links.",
+   "status": "open",
+   "checks": [
+    6,
+    9
+   ],
+   "common": 8,
+   "settle": "PR 4, 5, 6 and 8 text on empty, no-match and error states.",
+   "plan_piece": [
+    "P4",
+    "P5",
+    "P6",
+    "P8"
+   ]
+  },
+  {
+   "id": "G-35",
+   "rank": 5,
+   "severity": "minor",
+   "kind": "missing-action",
+   "title": "An overridden chance of closing can't go back to the stage default",
+   "what": "Chance of closing is a stage default that can be overridden per deal, and a stage change resets it only 'without an override'. No control clears the override, so one manual value stays in the weighted pipeline for good.",
+   "evidence": [
+    "docs/specs/crm-spec.md:130",
+    "briefs/S18-plan.md:103",
+    "mockups/deal.html:105 ('stage default')"
+   ],
+   "confidence": "inferred",
+   "fix": "Show 'stage default' or 'overridden' next to the chance, with a 'Use stage default' link. Let date fields (in their court since, revisit, contract dates) be cleared.",
+   "status": "open",
+   "checks": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "common": 6,
+   "also_kinds": [
+    "split-plan-missing"
+   ],
+   "fields": [
+    "deal.chance_of_closing"
+   ],
+   "plan_piece": [
+    "P2",
+    "P6"
+   ],
+   "actions": [
+    "A42"
+   ]
+  },
+  {
+   "id": "G-42",
+   "rank": 6,
+   "severity": "minor",
+   "kind": "one-sided-link",
+   "title": "A custom 'link to another record' field shows on one side only",
+   "what": "PR 3 writes record_links for link fields, but nothing says the linked record's page shows the link back, or how to remove it from there.",
+   "evidence": [
+    "docs/specs/crm-spec.md:95",
+    "briefs/S18-plan.md:116"
+   ],
+   "confidence": "not-given",
+   "fix": "On every record page, list incoming links under 'Linked from', grouped by field, each opening its record and removable.",
+   "status": "open",
+   "checks": [
+    2,
+    9
+   ],
+   "common": 3,
+   "settle": "PR 6 text on showing record_links from the target side.",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "G-43",
+   "rank": 7,
+   "severity": "minor",
+   "kind": "missing-screen",
+   "title": "Manage views, unshare and set-default aren't drawn",
+   "what": "The views list ends with 'Manage views: rename, reorder, delete' and 'Share with the team', and Admins set defaults. No Manage views dialog, Unshare or 'Set as default' control is drawn, and nothing warns when leaving a view marked 'not saved'.",
+   "evidence": [
+    "mockups/assets/views.js:27",
+    "briefs/S18-plan.md:160",
+    "mockups/people.html:60"
+   ],
+   "confidence": "not-given",
+   "fix": "Draw a Manage views dialog: rename, reorder, delete with Undo, share and unshare, and 'Set as default' for Admins. Ask before leaving an unsaved view.",
+   "status": "open",
+   "checks": [
+    3,
+    6
+   ],
+   "settle": "A Manage views mockup or PR 7 text.",
+   "plan_piece": [
+    "P7"
+   ]
+  },
+  {
+   "id": "G-45",
+   "rank": 8,
+   "severity": "minor",
+   "kind": "other",
+   "title": "The plan both says the calendar shows events and that it uses deal dates only",
+   "what": "PR 8 says the calendar shows deals and events and talks. 'What stays unproven' says it uses deal dates only.",
+   "evidence": [
+    "briefs/S18-plan.md:169",
+    "briefs/S18-plan.md:201",
+    "docs/specs/crm-spec.md:153"
+   ],
+   "confidence": "seen",
+   "fix": "Say that the Stage 2 calendar shows event and talk dates from event records, and only meetings wait for Stage 3.",
+   "status": "open",
+   "checks": [
+    8
+   ],
+   "plan_piece": [
+    "P8"
+   ]
+  },
+  {
+   "id": "G-29",
+   "rank": 1,
+   "severity": "question",
+   "kind": "permission",
+   "title": "May Members use Settings → Fields?",
+   "what": "After approval, Kim changed the Member role to have no Settings. PR 3 lets Admins and Members use Settings → Fields 'per shared rules', citing docs/shared-rules.md, which wasn't supplied.",
+   "evidence": [
+    "docs/specs/crm-spec.md:328 (Member: no settings, 2026-12-06)",
+    "briefs/S18-plan.md:116 (Admin and Member)"
+   ],
+   "confidence": "not-given",
+   "fix": "Follow the answer in PR 3's routes, sidebar and permission tests.",
+   "status": "open",
+   "checks": [
+    6
+   ],
+   "settle": "docs/shared-rules.md 'Owner decisions after Stage 0'.",
+   "question": "The spec says Members get no Settings, but the plan lets Members add custom fields there (citing the shared rules). May Tess add fields?",
+   "recommend": "Admin only, per the spec's 2026-12-06 change, unless shared-rules.md records a later decision about fields; if so, cite it in PR 3.",
+   "plan_piece": [
+    "P3"
+   ],
+   "actions": [
+    "A100"
+   ]
+  },
+  {
+   "id": "G-46",
+   "rank": 2,
+   "severity": "question",
+   "kind": "other",
+   "title": "PR 6 adds a note form that PR 10's checks forbid",
+   "what": "The spec allows notes on any record. CHECKS 2b says the person page has 'no note, email, meeting or task composer', and PR 10 verifies CHECKS 2b. PR 6 adds an Add note form anyway, so verify-crm would fail, or the form gets dropped to make it pass.",
+   "evidence": [
+    "docs/specs/crm-spec.md:86",
+    "mockups/CHECKS.md:49",
+    "briefs/S18-plan.md:151",
+    "briefs/S18-plan.md:187"
+   ],
+   "confidence": "seen",
+   "fix": "Apply the answer in PR 6 and update CHECKS 2b and 2c so verify-crm matches.",
+   "status": "open",
+   "checks": [
+    6,
+    8
+   ],
+   "question": "Should people be able to add a note from a person or company page, as on the deal page?",
+   "recommend": "Yes, per 'Notes on any record'; take 'note' out of the CHECKS 2b no-composer line before PR 10.",
+   "plan_piece": [
+    "P6",
+    "P10"
+   ]
+  },
+  {
+   "id": "G-22",
+   "rank": 3,
+   "severity": "question",
+   "kind": "knock-on",
+   "title": "Buying role is stored on both the person and the person-on-deal link",
+   "what": "The spec lists buying role as a person field, and the People table filters by it. PR 1 also stores a buying role on contacts_deals, and the deal page shows a role per deal. The two can disagree.",
+   "evidence": [
+    "docs/specs/crm-spec.md:103",
+    "briefs/S18-plan.md:91",
+    "mockups/person.html:36",
+    "mockups/deal.html:122-123",
+    "mockups/people.html:100"
+   ],
+   "confidence": "inferred",
+   "fix": "Keep one store and say which screens write it.",
+   "status": "open",
+   "checks": [
+    2,
+    5
+   ],
+   "fields": [
+    "person.buying_role"
+   ],
+   "question": "Does a person have one buying role, or a different role on each deal?",
+   "recommend": "Per deal (on the link), with the person page showing their role on each deal.",
+   "plan_piece": [
+    "P1"
+   ]
+  },
+  {
+   "id": "G-25",
+   "rank": 4,
+   "severity": "question",
+   "kind": "other",
+   "title": "What a partner is and what it links to (Partner → Company/Person/Deal)",
+   "what": "Partners are 'agencies or people Kim refers work to or gets it from'. Companies can also have status Partner and people relationship Partner. PR 1 creates a partners table with no fields and no links, and 'Referred by' points only at a person, so referrals in and out can't be tied to a partner.",
+   "evidence": [
+    "docs/specs/crm-spec.md:90",
+    "docs/specs/crm-spec.md:84",
+    "docs/specs/crm-spec.md:106",
+    "docs/specs/crm-spec.md:97",
+    "briefs/S18-plan.md:91",
+    "mockups/people.html:77 ('Referral: Lee Morgan')"
+   ],
+   "confidence": "inferred",
+   "fix": "Apply the answer in PR 1 (partner fields and links) and on the partner page (G-02).",
+   "status": "open",
+   "checks": [
+    2,
+    7
+   ],
+   "fields": [
+    "partner.what_a_partner_stores"
+   ],
+   "question": "Should each partner link to its company or person, and to the deals it referred to you or you referred to it?",
+   "recommend": "Yes: a partner links to one company or person, and 'Referred by' on people and deals can pick a partner, so the partner page lists referrals both ways.",
+   "plan_piece": [
+    "P1"
+   ],
+   "actions": [
+    "A48"
+   ]
+  },
+  {
+   "id": "G-26",
+   "rank": 5,
+   "severity": "question",
+   "kind": "other",
+   "title": "Should an 'Event' lead source pick the event record (Person/Deal → Event)?",
+   "what": "Lead source is free text such as 'Event: Small Business Growth Summit 2026' or 'Talk: Regional Marketing Forum', while events already link to the people and deals that came from them. The same fact would be stored twice.",
+   "evidence": [
+    "mockups/people.html:76-83",
+    "mockups/deal.html:108",
+    "docs/specs/crm-spec.md:91",
+    "briefs/S18-plan.md:91"
+   ],
+   "confidence": "inferred",
+   "fix": "Apply the answer in PR 1 (field type) and PR 6 (picker).",
+   "status": "open",
+   "checks": [
+    2,
+    5
+   ],
+   "question": "When the lead source is an event or talk, should you pick the event record instead of typing its name?",
+   "recommend": "Yes: picking 'Event' as the source asks for the event and writes the event link, so the event page shows what came from it.",
+   "plan_piece": [
+    "P1",
+    "P6"
+   ]
+  },
+  {
+   "id": "G-27",
+   "rank": 6,
+   "severity": "question",
+   "kind": "unasked",
+   "title": "Tags table nobody asked for",
+   "what": "PR 1 creates a tags table, probably carried over from Atomic. No source asks for tags, and relationship, lists and custom multi-select fields cover the same need.",
+   "evidence": [
+    "briefs/S18-plan.md:91 (tags)",
+    "docs/specs/crm-spec.md:79-93 (record types)"
+   ],
+   "confidence": "seen",
+   "fix": "Drop it, or spec where tags are set and shown.",
+   "status": "open",
+   "checks": [
+    7,
+    8
+   ],
+   "common": 21,
+   "things": [
+    "tag"
+   ],
+   "question": "The plan adds Tags. Keep them (and say where they're used) or drop them?",
+   "recommend": "Keep tags internal only (the plan tags sample records 'sample' so unseed can find them, briefs/S18-plan.md:195), with no screen, unless you want to tag records yourself.",
+   "plan_piece": [
+    "P1"
+   ]
+  },
+  {
+   "id": "G-28",
+   "rank": 7,
+   "severity": "question",
+   "kind": "unasked",
+   "title": "Sidebar entries for partners, events, proposals, lists and custom types",
+   "what": "PR 4 links the generic tables 'from the sidebar under each area'. The approved sidebar holds Deals, People, Companies, the dashboards and Settings, and no mockup shows these entries. 'Under each area' isn't defined.",
+   "evidence": [
+    "briefs/S18-plan.md:125",
+    "docs/specs/crm-spec.md:260",
+    "mockups/CHECKS.md:21"
+   ],
+   "confidence": "seen",
+   "fix": "Record the answer, draw the sidebar and update CHECKS 0.1.",
+   "status": "open",
+   "checks": [
+    4,
+    7,
+    8
+   ],
+   "common": 21,
+   "screens": [
+    "generic_tables"
+   ],
+   "question": "Should Partners, Events and talks, Proposals, Lists and your own record types get sidebar entries, and where?",
+   "recommend": "Yes, as one 'More records' group under Companies; they need a way in and this keeps the three main areas uncluttered.",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "G-30",
+   "rank": 8,
+   "severity": "question",
+   "kind": "unasked",
+   "title": "What the bulk 'Email' button does, and whether select-all covers every match",
+   "what": "The People bulk bar has an Email button, though the CRM writes and sends nothing. Select-all on a page showing 8 of 46 people doesn't say whether it picks 8 or 46 before a bulk Delete.",
+   "evidence": [
+    "mockups/CHECKS.md:42",
+    "mockups/people.html:127-129",
+    "docs/specs/crm-spec.md:37"
+   ],
+   "confidence": "seen",
+   "fix": "Record the answer in PR 4; add 'Select all <n> matching' and show the count in the delete confirm.",
+   "status": "open",
+   "checks": [
+    6,
+    7
+   ],
+   "common": 13,
+   "question": "Should the bulk Email button stay, and what should it do? Should select-all offer 'Select all 46 matching'?",
+   "recommend": "Keep Email only as 'open a Gmail draft with these addresses' (the CRM sends nothing), and add 'Select all <n> matching'.",
+   "plan_piece": [
+    "P4"
+   ]
+  },
+  {
+   "id": "G-34",
+   "rank": 9,
+   "severity": "question",
+   "kind": "other",
+   "title": "Optional jobs: merge duplicates, and saved views beyond Deals, People and Companies",
+   "what": "Stage 2 brings CSV import, and later stages bring HubSpot import and email auto-add, which create duplicates. S9 listed 'merge' among the pieces to replace, but no Stage 2 piece builds it. The spec puts saved views on Deals, People and Companies only, while generic tables get the same toolbar.",
+   "evidence": [
+    "docs/specs/crm-spec.md:57",
+    "docs/specs/crm-spec.md:150",
+    "docs/specs/crm-spec.md:225",
+    "briefs/S18-plan.md:7"
+   ],
+   "confidence": "inferred",
+   "fix": "If merge is wanted, add Merge (two selected records, choose values per field, links move, undoable) to the People and Companies bulk bar before the HubSpot import.",
+   "status": "open",
+   "checks": [
+    1,
+    9
+   ],
+   "common": 19,
+   "question": "Should Stage 2 include merging duplicate people and companies? And should partners, events, proposals and lists have saved views too?",
+   "recommend": "Merge: yes, before the Stage 7 HubSpot import, where duplicates start. Saved views: not yet; the spec limits them to the three areas.",
+   "plan_piece": [
+    "P4",
+    "P9"
+   ],
+   "actions": [
+    "A12",
+    "A23",
+    "A99"
+   ]
+  },
+  {
+   "id": "G-48",
+   "rank": 10,
+   "severity": "question",
+   "kind": "unasked",
+   "title": "Company page shows a lead source the spec doesn't ask for",
+   "what": "The spec puts lead source on people and deals. The company mockup also shows one.",
+   "evidence": [
+    "mockups/company.html:39",
+    "docs/specs/crm-spec.md:97"
+   ],
+   "confidence": "seen",
+   "fix": "Drop it, or show it read-only from the company's first person or deal.",
+   "status": "open",
+   "checks": [
+    7
+   ],
+   "question": "Should companies have their own lead source?",
+   "recommend": "Show it read-only, taken from the first person or deal, rather than as a separate field.",
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "G-47",
+   "rank": 18,
+   "severity": "major",
+   "kind": "knock-on",
+   "title": "Restoring a deleted person, deal, event or list may not bring its links back",
+   "what": "Each registry entry has trash.dependents, but the plan names them only for a company. Nothing says whether join rows (people on deals, lists and events, deals at events), record_links, proposals, files or a deal's referrer are hidden with a trashed record and come back on restore, or are lost. Nor does it say what restoring a person whose company is still in trash does.",
+   "evidence": [
+    "briefs/S18-plan.md:29 (trash.dependents per registry entry)",
+    "briefs/S18-plan.md:91 (join tables, referred_by_contact_id)",
+    "briefs/S18-plan.md:93 (restored with dependents)",
+    "briefs/S18-plan.md:116 (record_links)",
+    "docs/specs/crm-spec.md:216-217"
+   ],
+   "confidence": "not-given",
+   "fix": "In PR 1, list trash.dependents for every resource. Join rows and record_links are hidden when either end is trashed and return on restore. A deal whose referrer is in trash shows 'Referred by: <name> (in trash)'. Restoring a person whose company is in trash restores them without the company link, or asks first. Add tests.",
+   "status": "open",
+   "checks": [
+    2,
+    5
+   ],
+   "common": 16,
+   "settle": "PR 1's registry entries listing trash.dependents for every resource, joins included.",
+   "plan_piece": [
+    "P1"
+   ]
+  },
+  {
+   "id": "G-49",
+   "rank": 9,
+   "severity": "minor",
+   "kind": "knock-on",
+   "title": "Deleting a custom field: nothing says what happens to views, roll-ups and lists that use it",
+   "what": "PR 3 hides a trashed field's values and brings them back on restore. It says nothing about saved views that filter or sort on that field, roll-ups built on it, or smart lists using it.",
+   "evidence": [
+    "briefs/S18-plan.md:116",
+    "briefs/S18-plan.md:160",
+    "docs/specs/crm-spec.md:114",
+    "docs/specs/crm-spec.md:218"
+   ],
+   "confidence": "inferred",
+   "fix": "List in the delete confirm the views, roll-ups and lists that use the field. Mark those views 'uses a deleted field', and make them work again when the field is restored.",
+   "status": "open",
+   "checks": [
+    5
+   ],
+   "plan_piece": [
+    "P3"
+   ]
+  },
+  {
+   "id": "G-50",
+   "rank": 10,
+   "severity": "minor",
+   "kind": "hidden-detail",
+   "title": "The deals migration doesn't name the deal's company or owner",
+   "what": "PR 1 spells out the deal columns but lists no company link or owner. Every deal screen shows both, and the 'Closed Won makes the company a Client' rule depends on the company link.",
+   "evidence": [
+    "briefs/S18-plan.md:91 (deal column list)",
+    "briefs/S18-plan.md:103",
+    "mockups/deal.html:44, 107"
+   ],
+   "confidence": "not-given",
+   "fix": "Name deals.company_id and deals.owner_id in migration 0100.",
+   "status": "open",
+   "checks": [
+    2
+   ],
+   "settle": "PR 1 migration 0100 column list.",
+   "plan_piece": [
+    "P1"
+   ]
+  },
+  {
+   "id": "G-51",
+   "rank": 11,
+   "severity": "minor",
+   "kind": "hidden-detail",
+   "title": "The company's 'Active people' count has no rule",
+   "what": "The spec asks for 'counts of active contacts' and the company page shows 'Active people 3', but people have no active or left field, so the count means nothing yet.",
+   "evidence": [
+    "docs/specs/crm-spec.md:110",
+    "mockups/company.html:44"
+   ],
+   "confidence": "seen",
+   "fix": "Define 'active' (not trashed and not marked as having left), or relabel the count 'People'.",
+   "status": "open",
+   "checks": [
+    2
+   ],
+   "fields": [
+    "company.counts"
+   ],
+   "plan_piece": [
+    "P6"
+   ]
+  },
+  {
+   "id": "G-52",
+   "rank": 11,
+   "severity": "question",
+   "kind": "other",
+   "title": "Should a renewal deal link to the deal whose contract it renews (Deal → Deal)?",
+   "what": "The Clients and renewals mockup pairs each ending contract with its renewal deal, or says 'No renewal deal yet'. No stored link between the two deals exists, so the Stage 2 renewals view can't tell whether a renewal is under way.",
+   "evidence": [
+    "mockups/clients.html:25-29 (Contract and Renewal deal columns)",
+    "docs/specs/crm-spec.md:128",
+    "docs/specs/crm-spec.md:138",
+    "briefs/S18-plan.md:169"
+   ],
+   "confidence": "inferred",
+   "fix": "If yes, add deals.renews_deal_id, shown on both deal pages and in the renewals view.",
+   "status": "open",
+   "checks": [
+    2
+   ],
+   "question": "Should each renewal deal link to the deal whose contract it renews?",
+   "recommend": "Yes: a 'Renews' link set when the renewal deal is created, shown on both deals, so the renewals view can flag 'No renewal deal yet'.",
+   "plan_piece": [
+    "P1",
+    "P8"
+   ]
+  },
+  {
+   "id": "G-53",
+   "rank": 12,
+   "severity": "question",
+   "kind": "knock-on",
+   "title": "Company 'Status: Client' and 'Current client' can disagree",
+   "what": "Status is set by hand, or to Client by the won-deal rule. 'Current client' is worked out from won deals with active contracts. When the last contract ends, Current client turns to No but Status stays Client, and nothing ever sets Former client.",
+   "evidence": [
+    "docs/specs/crm-spec.md:84",
+    "docs/specs/crm-spec.md:110",
+    "docs/specs/crm-spec.md:144",
+    "briefs/S18-plan.md:103",
+    "mockups/company.html:36-37"
+   ],
+   "confidence": "inferred",
+   "fix": "Show the mismatch on the company page and as a Companies filter, or add a rule.",
+   "status": "open",
+   "checks": [
+    2,
+    5
+   ],
+   "fields": [
+    "company.status"
+   ],
+   "question": "When a client's last contract ends, should the company's status change to Former client on its own, or stay as you set it?",
+   "recommend": "Leave status in your hands (the CRM stores facts, it doesn't act), but show 'Client · no active contract' on the company page and as a filter.",
+   "plan_piece": [
+    "P6"
+   ]
+  }
+ ],
+ "decisions": [],
+ "plan_pieces": [
+  {
+   "id": "P1",
+   "name": "PR 1: core records",
+   "source": "briefs/S18-plan.md#pr-1-core-records",
+   "actions": [
+    "A39",
+    "A39"
+   ],
+   "extra_work": [
+    {
+     "what": "All record tables, generic list/get/create/PATCH/delete/bulk routes",
+     "traced_to": "A01"
+    },
+    {
+     "what": "tags table",
+     "evidence": "briefs/S18-plan.md:91",
+     "gap": "G-27"
+    },
+    {
+     "what": "Follow-up fixes: undo of undo, purge cap",
+     "in_brief": true,
+     "note": "trash and undo, docs/specs/crm-spec.md:212, docs/specs/crm-spec.md:217"
+    },
+    {
+     "what": "Company trash takes people, deals and notes with it",
+     "traced_to": "A19",
+     "note": "knock-on raised as G-12"
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "name": "PR 2: deal rules and facts",
+   "source": "briefs/S18-plan.md#pr-2-deal-rules-and-facts",
+   "actions": [
+    "A29",
+    "A30"
+   ],
+   "extra_work": [
+    {
+     "what": "Suggested deal type on create",
+     "traced_to": "A24"
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "name": "PR 3: custom fields and record types",
+   "source": "briefs/S18-plan.md#pr-3-custom-fields-and-record-types",
+   "actions": [
+    "A100",
+    "A101",
+    "A102",
+    "A103",
+    "A104",
+    "A105",
+    "A106",
+    "A107",
+    "A108",
+    "A109",
+    "A110",
+    "A111"
+   ]
+  },
+  {
+   "id": "P4",
+   "name": "PR 4: data provider and tables",
+   "source": "briefs/S18-plan.md#pr-4-data-provider-and-tables",
+   "actions": [
+    "A02",
+    "A04",
+    "A05",
+    "A07",
+    "A08",
+    "A09",
+    "A13",
+    "A14",
+    "A16",
+    "A18",
+    "A19",
+    "A22",
+    "A44",
+    "A46",
+    "A47",
+    "A50",
+    "A52",
+    "A53",
+    "A57",
+    "A59",
+    "A60",
+    "A65",
+    "A67",
+    "A68",
+    "A113",
+    "A115",
+    "A116"
+   ],
+   "extra_work": [
+    {
+     "what": "Sidebar entries for partners, events, proposals, lists and custom types",
+     "evidence": "briefs/S18-plan.md:125",
+     "gap": "G-28"
+    },
+    {
+     "what": "verify-crm route-test follow-up",
+     "in_brief": true,
+     "note": "verification of Stage 1 roles, docs/specs/crm-spec.md:280"
+    }
+   ]
+  },
+  {
+   "id": "P5",
+   "name": "PR 5: deals board",
+   "source": "briefs/S18-plan.md#pr-5-deals-board",
+   "actions": [
+    "A25",
+    "A26",
+    "A29",
+    "A30",
+    "A34"
+   ]
+  },
+  {
+   "id": "P6",
+   "name": "PR 6: record pages",
+   "source": "briefs/S18-plan.md#pr-6-record-pages",
+   "actions": [
+    "A03",
+    "A11",
+    "A17",
+    "A21",
+    "A27",
+    "A28",
+    "A33",
+    "A57",
+    "A71",
+    "A72",
+    "A76",
+    "A77",
+    "A78",
+    "A79",
+    "A80",
+    "A81",
+    "A84",
+    "A85",
+    "A86",
+    "A90",
+    "A106"
+   ]
+  },
+  {
+   "id": "P7",
+   "name": "PR 7: saved views",
+   "source": "briefs/S18-plan.md#pr-7-saved-views",
+   "actions": [
+    "A93",
+    "A94",
+    "A95",
+    "A96",
+    "A97",
+    "A98"
+   ]
+  },
+  {
+   "id": "P8",
+   "name": "PR 8: search, calendar, renewals and report view",
+   "source": "briefs/S18-plan.md#pr-8-search-calendar-renewals-and-report-view",
+   "actions": [
+    "A07",
+    "A34",
+    "A36",
+    "A37",
+    "A38"
+   ]
+  },
+  {
+   "id": "P9",
+   "name": "PR 9: CSV import and export",
+   "source": "briefs/S18-plan.md#pr-9-csv-import-and-export",
+   "actions": [
+    "A09",
+    "A10",
+    "A22"
+   ]
+  },
+  {
+   "id": "P10",
+   "name": "PR 10: sample data and verify-crm",
+   "source": "briefs/S18-plan.md#pr-10-sample-data-and-verify-crm-for-stage-2",
+   "actions": [],
+   "extra_work": [
+    {
+     "what": "Invented sample data and seed command",
+     "in_brief": true,
+     "note": "docs/specs/crm-spec.md:284"
+    },
+    {
+     "what": "verify-crm Stage 2 checks",
+     "in_brief": true,
+     "note": "docs/specs/crm-spec.md:242"
+    }
+   ]
+  }
+ ],
+ "report": {
+  "summary": "Not yet. Kim and a team member can open the board, drag deals between stages, and filter, edit and bulk-delete people and companies in the tables, but as planned they cannot do several everyday jobs on screen. Nobody can add a new person, company or deal (the CRM starts empty), put someone on a deal or a list, link people and deals to an event, or record a new proposal version. Partners, events, proposals and lists get a bare table: no New button and no page to open. The check found 47 gaps: 6 block everyday use, 18 are major, 11 minor, and 12 are questions for you. The PR split is where most of this was lost: the mockups draw New, Edit, stage-dropdown and Import buttons, but no PR's parts list includes them, and two surprises need a decision: deleting a company also deletes its people and deals, and restoring a stage from History may leave 'in their court since' behind.",
+  "earlier_run": "none found",
+  "first_leads": 10,
+  "checks_run": {
+   "1": {
+    "ran": "yes",
+    "note": "Grid of 16 record types × jobs for Admin and Member."
+   },
+   "2": {
+    "ran": "yes",
+    "note": "17 links and 90 stored details traced to screens."
+   },
+   "3": {
+    "ran": "yes",
+    "note": "20 screens, from the mockups and the plan."
+   },
+   "4": {
+    "ran": "yes"
+   },
+   "5": {
+    "ran": "yes",
+    "note": "From PR 1's trash rule and PR 2's deal rules."
+   },
+   "6": {
+    "ran": "yes",
+    "note": "Partly: the plan names few error, cancel or empty states."
+   },
+   "7": {
+    "ran": "yes"
+   },
+   "8": {
+    "ran": "yes",
+    "note": "10 PRs; every needed job checked against each PR's own parts list."
+   },
+   "9": {
+    "ran": "yes",
+    "note": "All 21 items checked. Item 17 (notifications) does not apply: the CRM sends none. Item 14 (filters lost on return) is covered by PR 7's 'not saved' marker."
+   },
+   "new-user": {
+    "ran": "yes",
+    "mode": "subagents",
+    "child_id": "ad2e733dd64a63386",
+    "returned_by": "new-user",
+    "gaps_added": [
+     "G-42",
+     "G-43"
+    ],
+    "note": "Started in parallel with the main draft, before the first count (the skill says after it); inputs were only its prompt file and the three source paths, never the draft list or count output."
+   },
+   "owner": {
+    "ran": "yes",
+    "mode": "subagents",
+    "child_id": "a09f1dd914c635d84",
+    "returned_by": "owner",
+    "gaps_added": [
+     "G-45",
+     "G-46",
+     "G-48"
+    ],
+    "note": "Started in parallel with the main draft, before the first count (the skill says after it); inputs were only its prompt file and the three source paths, never the draft list or count output."
+   },
+   "data": {
+    "ran": "yes",
+    "mode": "subagents",
+    "child_id": "a5413aae4442c2d3d",
+    "returned_by": "data",
+    "gaps_added": [
+     "G-47",
+     "G-49",
+     "G-50",
+     "G-51",
+     "G-52",
+     "G-53"
+    ],
+    "note": "Started in parallel with the main draft, before the first count (the skill says after it); inputs were only its prompt file and the three source paths, never the draft list or count output. Its return arrived after the first count, so the 10 first-count leads include none of its findings."
+   }
+  },
+  "not_checked": [
+   "docs/shared-rules.md (cited by the plan and the spec for role and Settings rules) was not in the folder, so the Member-in-Settings conflict (G-29) is left as a question.",
+   "PLAN-BUILD.md, the S18 brief and mockups/NOTE-FOR-OWNER.md were not in the folder.",
+   "Stage 1's screens were not given, so whether a Trash or Settings screen already exists (G-11, G-16) is unconfirmed.",
+   "The dashboards (Stage 6), Gmail panel (Stage 4), email sync (Stage 3), ActiveCampaign (Stage 8) and QuickBooks (Stage 9) are later stages; they were read only as evidence of need, not checked as Stage 2 work.",
+   "No mockup exists for partners, events, proposals, lists, custom types, Settings, Trash, create or edit forms, the Deals table, Cmd-K results, calendar, renewals, report view or CSV import; those findings are about the plan text only.",
+   "Builder, reviewer, cost and release instructions in the plan are process, not user jobs, and were not checked."
+  ]
+ }
+}

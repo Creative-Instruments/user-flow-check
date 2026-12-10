@@ -1,0 +1,22 @@
+{
+  "name": "user-flow-check",
+  "owner": {
+    "name": "user-flow-check authors"
+  },
+  "metadata": {
+    "description": "The user-flow-check skill for Claude Code: finds the everyday jobs users can't do in an app plan, before it is built."
+  },
+  "plugins": [
+    {
+      "name": "user-flow-check",
+      "description": "Check a spec, mockups or build plan for missing user flows: actions with no screen or button, one-sided links, screens nothing leads to, things nobody asked for, and split plans that no longer add up.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./user-flow-check"
+      ]
+    }
+  ]
+}

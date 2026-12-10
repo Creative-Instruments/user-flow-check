@@ -1,0 +1,4 @@
+interface:
+  display_name: "User Flow Check"
+  short_description: "Find what users can't do in an app's spec, mockups or plan"
+  default_prompt: "Use $user-flow-check to check whether each kind of user will be able to do their everyday jobs in this planned app, and list what is missing."
