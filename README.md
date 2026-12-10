@@ -2,7 +2,7 @@
 
 An agent skill for **Claude Code**, **OpenAI Codex** and **Gemini CLI** that plans and checks user flows before you build an app. Give your AI coding agent an app idea, spec, PRD, mockups or build plan, and it finds missing screens, missing CRUD actions, dead-end links and scope drift before you write code.
 
-Code review and automated tests check the code that exists. They don't notice a "New" button that was never planned. This repository exists because a real CRM build passed code review and automated tests, yet most records couldn't be created, edited or deleted, a person couldn't be added to a list, and three record types nobody asked for appeared in the menu.
+AI coding agents build what the plan says. If the plan never mentions a "New" button, an Edit form, a way to add a person to a list or a way to get back something deleted, the agent won't build it. Code review and automated tests won't catch it either, because they only check the code that exists. You find out when someone tries to use the app. This skill checks the plan for those holes first.
 
 ## How it works
 
