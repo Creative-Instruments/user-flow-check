@@ -107,7 +107,14 @@ cp -R user-flow-check/skills/user-flow-check ~/.claude/skills/
 
 ### Codex
 
-Copy the skill folder into your OpenAI Codex skills folder:
+Install as an OpenAI Codex plugin:
+
+```
+codex plugin marketplace add Creative-Instruments/user-flow-check
+codex plugin add user-flow-check@user-flow-check
+```
+
+Or copy the skill folder into your Codex skills folder:
 
 ```
 git clone https://github.com/Creative-Instruments/user-flow-check.git
@@ -115,6 +122,10 @@ cp -R user-flow-check/skills/user-flow-check ~/.agents/skills/
 ```
 
 Older Codex versions read `~/.codex/skills/` instead.
+
+### Cursor
+
+Cursor loads plugins in the Agent Plugins format, which this repository uses (see below). It is not listed in Cursor's plugin marketplace yet.
 
 ### Gemini CLI
 
